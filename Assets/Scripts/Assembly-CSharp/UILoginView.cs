@@ -379,17 +379,38 @@ public class UILoginView : UIWindow
 			return;
 		}
 		InvalidateRoomListJoin();
-		GameRoot.Inst.NetworkType = GameUtility.GetNetworkTypeByCode(joinCode, out var joinCode2);
-		if (GameRoot.Inst.NetworkType == ENetworkType.Edgegap && !MonoSingletonT<NetManager>.Instance.IsEdgegapConfigured)
+		string trimmedCode = joinCode.Trim();
+		ENetworkType parsedType = GameUtility.GetNetworkTypeByCode(trimmedCode, out var joinCode2);
+		if (parsedType == ENetworkType.None && IsLocalAddress(trimmedCode))
 		{
-			NetManager.RecordNetworkJoinPrecheck(ENetworkType.Edgegap, SteamNetworkStat.JoinOtherFailed, JoinFailureDetail.ClientStateFailed);
-			ShowJoinRoomFailure(EdgegapRoomInvite.NotConfiguredMessage);
+			parsedType = ENetworkType.Local;
+			joinCode2 = trimmedCode;
+		}
+		if (parsedType != ENetworkType.Local)
+		{
+			// Android 移植：只支持局域网直连/LC_ 连接码，不走 Steam/UOS 在线校验
+			ShowJoinRoomFailure(SingletonT<LocalizationMgr>.Instance.GetText("RoomError_InvalidCode"));
 			return;
 		}
+		GameRoot.Inst.NetworkType = ENetworkType.Local;
 		GameRoot.Inst.LoadingUI.SafeSetActive(active: true);
 		GameRoot.Inst.GameMode = EGameMode.NewGame;
 		MonoSingletonT<NetManager>.Instance.StartClient(joinCode2, resolveUOSCredentials: true).Forget();
 		SingletonT<UIManager>.Instance.CloseUI(EUIWindowType.Setting);
+	}
+
+	private static bool IsLocalAddress(string code)
+	{
+		if (string.IsNullOrWhiteSpace(code))
+		{
+			return false;
+		}
+		if (string.Equals(code, "localhost", StringComparison.OrdinalIgnoreCase))
+		{
+			return true;
+		}
+		System.Net.IPAddress ip;
+		return System.Net.IPAddress.TryParse(code, out ip) && ip.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork;
 	}
 
 	private string GetJoinCode()
@@ -950,6 +971,7 @@ public class UILoginView : UIWindow
 		mCloseRoomBtn.AddCallback(OnCloseRoomBtnClick);
 		mFullPeopleTog.AddCallback(OnFullPeopleTogClick);
 		mOnlyFriendsTog.AddCallback(OnOnlyFriendsTogClick);
+		if (mOnlyFriendsTog != null) mOnlyFriendsTog.gameObject.SetActive(false);
 		mSearchRoomInput.AddCallback(OnSearchRoomInputClick);
 		if (mPingDropDown != null)
 		{
@@ -1043,7 +1065,7 @@ public class UILoginView : UIWindow
 		double realtimeSinceStartupAsDouble = Time.realtimeSinceStartupAsDouble;
 		if (realtimeSinceStartupAsDouble >= mNextRoomListAutoRefreshTime)
 		{
-			mNextRoomListAutoRefreshTime = realtimeSinceStartupAsDouble + 10.0;
+			mNextRoomListAutoRefreshTime = realtimeSinceStartupAsDouble + 3.0;
 			if (!IsRoomLookupPending)
 			{
 				mRoomQueryQueued = true;
@@ -1170,6 +1192,26 @@ public class UILoginView : UIWindow
 		{
 			UpdateJoinRoomButton();
 			CancellationToken token = cancellation.Token;
+			if (networkType == ENetworkType.Local)
+			{
+				// Android 移植：局域网房间直接按 IP 连接，不做任何大厅/Steam 校验
+				if (!UOSRoomUtility.IsVisibleInRoomList(selectedRoom) || selectedRoom.Status != LobbyRoomStatus.Ready || BlocksManualRoomJoin(selectedRoom))
+				{
+					NetManager.RecordNetworkJoinPrecheck(networkType, SteamNetworkStat.JoinRejected, GetRoomListFailureDetail(selectedRoom), simplifiedChinese);
+					ShowJoinRoomFailure(SingletonT<LocalizationMgr>.Instance.GetText(GetUnavailableRoomTipKey(selectedRoom)));
+					RequestRoomListRefresh();
+					return;
+				}
+				GameRoot.Inst.NetworkType = ENetworkType.Local;
+				GameRoot.Inst.LoadingUI.SafeSetActive(active: true);
+				GameRoot.Inst.GameMode = EGameMode.NewGame;
+				mRoomListJoinCancellation = null;
+				mIsJoiningRoom = false;
+				netManager.StartClient(roomUuid, resolveUOSCredentials: false, simplifiedChinese).Forget();
+				SingletonT<UIManager>.Instance.CloseUI(EUIWindowType.Setting);
+				CloseRoomList();
+				return;
+			}
 			if (networkType == ENetworkType.Edgegap)
 			{
 				if (!netManager.IsEdgegapConfigured)
@@ -1457,7 +1499,7 @@ public class UILoginView : UIWindow
 		for (int i = 0; i < rooms.Count; i++)
 		{
 			LobbyRoom lobbyRoom = rooms[i];
-			if (UOSRoomUtility.IsVisibleInRoomList(lobbyRoom) && mRoomKeys.Add(GetRoomKey(lobbyRoom)))
+			if (UOSRoomUtility.GetNetworkType(lobbyRoom) == ENetworkType.Local && UOSRoomUtility.IsVisibleInRoomList(lobbyRoom) && mRoomKeys.Add(GetRoomKey(lobbyRoom)))
 			{
 				num += lobbyRoom.PlayerCount;
 				mAllRoomInfos.Add(lobbyRoom);
@@ -1475,8 +1517,8 @@ public class UILoginView : UIWindow
 		bool flag = HasRoomBrowserFocus(roomNavigation);
 		string b = ((mSelectedRoomIndex >= 0 && mSelectedRoomIndex < mRoomInfos.Count) ? GetRoomKey(mRoomInfos[mSelectedRoomIndex]) : string.Empty);
 		bool flag2 = mFullPeopleTog != null && mFullPeopleTog.isOn;
-		bool flag3 = mOnlyFriendsTog != null && mOnlyFriendsTog.isOn;
-		bool flag4 = flag3 && SteamManager.Initialized;
+		bool flag3 = false;   // Android 移植：只显示局域网房间，忽略 Steam 好友筛选
+		bool flag4 = false;
 		string text = ((mSearchRoomInput != null) ? mSearchRoomInput.text.Trim() : string.Empty);
 		int selectedPingLimit = GetSelectedPingLimit();
 		mRoomInfos.Clear();
@@ -1521,6 +1563,7 @@ public class UILoginView : UIWindow
 	{
 		return UOSRoomUtility.GetNetworkType(room) switch
 		{
+			ENetworkType.Local => "local:", 
 			ENetworkType.Edgegap => "edgegap:", 
 			ENetworkType.Steam => "steam:", 
 			_ => "uos:", 
@@ -1605,6 +1648,10 @@ public class UILoginView : UIWindow
 		}
 		switch (UOSRoomUtility.GetNetworkType(lobbyRoom))
 		{
+		case ENetworkType.Local:
+			GameRoot.Inst.NetworkType = ENetworkType.Local;
+			joinCode = "LC_" + lobbyRoom.RoomUuid;
+			break;
 		case ENetworkType.Edgegap:
 			GameRoot.Inst.NetworkType = ENetworkType.Edgegap;
 			joinCode = lobbyRoom.RoomUuid;
@@ -1696,8 +1743,10 @@ public class UILoginView : UIWindow
 			ApplyDefaultServerSelection();
 		}
 		UpdateServerOptionColors();
-		BindServerLatencyManager();
-		StartServerLatencyRefresh();
+		if (mServerListDorpDown != null)
+		{
+			mServerListDorpDown.interactable = false;   // 锁定局域网，不允许切换到 CN/Global
+		}
 		if (mNoServerListTipGo != null)
 		{
 			mNoServerListTipGo.SafeSetActive(isActive: false);
@@ -1878,11 +1927,8 @@ public class UILoginView : UIWindow
 
 	private void ApplyDefaultServerSelection(bool keepLocalSelection = false)
 	{
-		int num = ((SingletonT<LocalizationMgr>.Instance.GetCurrentLanguage() != ELanguage.zh) ? 1 : 0);
-		if (keepLocalSelection || IsEditorLocalNetwork())
-		{
-			num = 2;
-		}
+		// Android 移植：只允许局域网联机，默认/强制选择 LOCAL
+		int num = 2;
 		mServerListDorpDown.SetValueWithoutNotify(num);
 		ApplyServerSelection(num);
 	}
@@ -1898,20 +1944,20 @@ public class UILoginView : UIWindow
 
 	private void ApplyServerSelection(int index)
 	{
-		if (index == 0 || index == 1 || index == 2)
+		// Android 移植：无论点哪个选项都锁定局域网模式
+		if (mServerListDorpDown != null && mServerListDorpDown.value != 2)
 		{
-			GameRoot.Inst.NetworkType = GetServerNetworkType(index);
+			mServerListDorpDown.SetValueWithoutNotify(2);
+		}
+		if (GameRoot.Inst != null)
+		{
+			GameRoot.Inst.NetworkType = ENetworkType.Local;
 		}
 	}
 
 	private static ENetworkType GetServerNetworkType(int index)
 	{
-		return index switch
-		{
-			1 => GetGlobalServerNetworkType(), 
-			2 => ENetworkType.Local, 
-			_ => ENetworkType.UOS, 
-		};
+		return ENetworkType.Local;
 	}
 
 	private static ENetworkType GetGlobalServerNetworkType()
@@ -1987,10 +2033,6 @@ public class UILoginView : UIWindow
 
 	private ENetworkType GetSelectedServerNetworkType()
 	{
-		if (mServerListDorpDown == null && IsEditorLocalNetwork())
-		{
-			return ENetworkType.Local;
-		}
-		return GetServerNetworkType((mServerListDorpDown != null) ? mServerListDorpDown.value : 0);
+		return ENetworkType.Local;
 	}
 }

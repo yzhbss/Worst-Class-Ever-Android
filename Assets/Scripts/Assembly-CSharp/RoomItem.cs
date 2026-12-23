@@ -36,6 +36,10 @@ public class RoomItem : MonoBehaviour, IPointerDownHandler, IEventSystemHandler
 		NetManager netManager = (MonoSingletonT<NetManager>.IsSingletonActive() ? MonoSingletonT<NetManager>.Instance : null);
 		switch (UOSRoomUtility.GetNetworkType(roomItemData))
 		{
+		case ENetworkType.Local:
+			mAreaTxt.SetText("局域网");
+			mPingTxt.SetText("LAN");
+			break;
 		case ENetworkType.Edgegap:
 		{
 			mAreaTxt.SetText((netManager != null) ? netManager.GetEdgegapRoomRegionDisplayName(roomItemData) : "--");

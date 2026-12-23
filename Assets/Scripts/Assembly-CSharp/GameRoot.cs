@@ -136,6 +136,8 @@ public class GameRoot : MonoBehaviour
 	private void Awake()
 	{
 		Inst = this;
+		// Android 移植：场景里 NetworkType 原为 Steam，强制改为局域网模式，避免任何 Steam 校验
+		NetworkType = ENetworkType.Local;
 		ApplyDiagnosticOptions(Environment.GetCommandLineArgs());
 		DebugUtil.LogAllow = EnableLog;
 		GameplayPerformanceLog.Tick(mGameplayCpuLog && DebugUtil.IsLogEnabled);
@@ -154,8 +156,8 @@ public class GameRoot : MonoBehaviour
 		}
 		debug_showName = true;
 		Assets.runtimeMode = IsAssetBundleMode;
-		Application.targetFrameRate = 120;
-		QualitySettings.vSyncCount = 1;
+		Application.targetFrameRate = 60;
+		QualitySettings.vSyncCount = 0;
 		Application.runInBackground = true;
 		InputManager.ShowCursorMode = ShowCursorMode;
 		Thread.CurrentThread.CurrentCulture = new CultureInfo("en");

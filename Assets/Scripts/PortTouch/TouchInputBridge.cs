@@ -16,6 +16,10 @@ public static class TouchInputBridge
     /// <summary>InputManager.ReadMovementDirection 的替代值。</summary>
     public static Vector3 MoveDirection => new Vector3(MoveVector.x, 0f, MoveVector.y);
 
+    /// <summary>表情轮盘按住手指的屏幕位置（禁用触摸转鼠标后，轮盘靠它判断方向）。</summary>
+    public static Vector2 PointerPosition;
+    public static bool HasPointerPosition;
+
     /// <summary>按住类按钮的当前状态（供 ReadActionButton 轮询）。</summary>
     private static readonly Dictionary<string, bool> Held = new Dictionary<string, bool>();
     /// <summary>按下/抬起的帧号，用于精确的 Down/Up 边沿。</summary>

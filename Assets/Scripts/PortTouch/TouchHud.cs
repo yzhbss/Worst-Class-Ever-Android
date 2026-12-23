@@ -104,8 +104,9 @@ public class TouchHud : MonoBehaviour
         _circle = MakeCircleSprite(128, false);
         _ring = MakeCircleSprite(128, true);
 
-        // 表情轮盘用 Input.mousePosition 相对轮盘圆心判定方向：触屏上靠它跟随按住表情键的手指
-        Input.simulateMouseWithTouches = true;
+        // 关键：禁止触摸被 Unity 模拟成鼠标。否则手指拖动摇杆/屏幕会驱动 Rewired 鼠标轴，
+        // 导致「摇杆变成转视角」且角色无法移动。触屏输入统一由本 HUD 注入。
+        Input.simulateMouseWithTouches = false;
 
         var canvasGo = new GameObject("TouchCanvas", typeof(RectTransform));
         canvasGo.transform.SetParent(transform, false);
@@ -439,6 +440,9 @@ public class TouchHud : MonoBehaviour
 
             if (!Application.isMobilePlatform) HandleMouse();
             else HandleTouches();
+
+            // 摇杆按住期间每帧广播一次移动轴，驱动 InputComponent.GetAxisInput 读取 MoveVector
+            if (mode == HudMode.Game && _stickFinger >= 0) BroadcastMove();
         }
         catch (System.Exception e)
         {
@@ -490,6 +494,8 @@ public class TouchHud : MonoBehaviour
             _stickFinger = -1;
             _lookFingers.Clear();
             TouchInputBridge.ReleaseAll();
+            TouchInputBridge.HasPointerPosition = false;
+            BroadcastMove();
             if (_stickKnob != null)
                 _stickKnob.anchoredPosition = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
         }
@@ -541,7 +547,12 @@ public class TouchHud : MonoBehaviour
                 }
                 else
                 {
-                    if (b.cmd == eCmdType.ShowAnimations) _exprFinger = id;
+                    if (b.cmd == eCmdType.ShowAnimations)
+                    {
+                        _exprFinger = id;
+                        TouchInputBridge.PointerPosition = pos;
+                        TouchInputBridge.HasPointerPosition = true;
+                    }
                     Press(b);
                 }
                 return;
@@ -585,6 +596,13 @@ public class TouchHud : MonoBehaviour
                 return;
             }
 
+            // 表情键按住期间持续更新轮盘指针位置
+            if (b.cmd == eCmdType.ShowAnimations && id == _exprFinger)
+            {
+                TouchInputBridge.PointerPosition = pos;
+                TouchInputBridge.HasPointerPosition = true;
+            }
+
             // 手指滑出按钮：按住类保持，单击类取消（取消不触发动作）
             if (!b.hold && Vector2.Distance(pos, b.rt.anchoredPosition) > b.rt.sizeDelta.x * 0.75f)
                 Cancel(b);
@@ -607,6 +625,7 @@ public class TouchHud : MonoBehaviour
             _stickFinger = -1;
             TouchInputBridge.MoveVector = Vector2.zero;
             _stickKnob.anchoredPosition = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+            BroadcastMove();
         }
 
         _lookFingers.Remove(id);
@@ -640,6 +659,16 @@ public class TouchHud : MonoBehaviour
 
         _stickKnob.anchoredPosition = sc + d;
         TouchInputBridge.MoveVector = d / radius;
+        BroadcastMove();
+    }
+
+    /// <summary>把摇杆方向同步给 InputManager/InputComponent（移动轴需要事件驱动，单写 MoveVector 不会被读取）。</summary>
+    private void BroadcastMove()
+    {
+        var im = InputManager.Instance;
+        if (im == null) return;
+        im.TouchBroadcastAxis(eCmdType.MoveForward, TouchInputBridge.MoveVector.y);
+        im.TouchBroadcastAxis(eCmdType.MoveRight, TouchInputBridge.MoveVector.x);
     }
 
     private void PushLook(Vector2 delta)
@@ -647,8 +676,10 @@ public class TouchHud : MonoBehaviour
         float y = invertLookY ? -delta.y : delta.y;
         var im = InputManager.Instance;
         if (im == null) return;
-        im.TouchBroadcastAxis(eCmdType.RotateCameraX, delta.x * lookSensitivity);
-        im.TouchBroadcastAxis(eCmdType.RotateCameraY, y * lookSensitivity);
+        // 手机触屏：按屏幕宽度归一化，整屏横向滑动约转 180°，不再叠加鼠标/手柄灵敏度倍率
+        float scale = Mathf.Abs(lookSensitivity) * 180f / Mathf.Max(1, Screen.width);
+        im.TouchBroadcastAxis(eCmdType.RotateCameraX, delta.x * scale);
+        im.TouchBroadcastAxis(eCmdType.RotateCameraY, y * scale);
     }
 
     private void SetBtnAlpha(Btn b, float a)
@@ -712,7 +743,11 @@ public class TouchHud : MonoBehaviour
             InputManager.Instance.TouchSendMsg(cmd, eClickType.Release, held);
         }
 
-        if (b.cmd == eCmdType.ShowAnimations && _exprFinger == fid) _exprFinger = -1;
+        if (b.cmd == eCmdType.ShowAnimations && _exprFinger == fid)
+        {
+            _exprFinger = -1;
+            TouchInputBridge.HasPointerPosition = false;
+        }
     }
 
 }

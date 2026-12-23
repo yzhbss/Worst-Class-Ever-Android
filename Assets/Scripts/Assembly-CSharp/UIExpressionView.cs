@@ -377,7 +377,7 @@ public class UIExpressionView : UIWindow
 	{
 		Camera camera = ((canvas.renderMode == RenderMode.ScreenSpaceOverlay) ? null : canvas.worldCamera);
 		IGamepadTemplate wheelGamepad = WheelGamepad;
-		Vector2 vector5 = Input.mousePosition;
+		Vector2 vector5 = (TouchInputBridge.HasPointerPosition ? TouchInputBridge.PointerPosition : (Vector2)Input.mousePosition);
 		if (wheelGamepad == null && mNextPageBtn != null && mNextPageBtn.gameObject.activeInHierarchy && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)mNextPageBtn.transform, vector5, camera))
 		{
 			SelectItem(null);

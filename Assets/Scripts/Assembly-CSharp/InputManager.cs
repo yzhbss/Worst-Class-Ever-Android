@@ -2345,9 +2345,19 @@ public class InputManager : MonoSingletonT<InputManager>
 	}
 
 	// ===== Android 移植补丁：触屏注入入口 =====
+	internal bool IsTouchInjectedAxis { get; private set; }
+
 	public void TouchBroadcastAxis(eCmdType command, float delta)
 	{
-		BroadcastAxisInput(command, delta);
+		IsTouchInjectedAxis = true;
+		try
+		{
+			BroadcastAxisInput(command, delta);
+		}
+		finally
+		{
+			IsTouchInjectedAxis = false;
+		}
 	}
 
 	public void TouchSendMsg(eCmdType command, eClickType click, float holdTime)

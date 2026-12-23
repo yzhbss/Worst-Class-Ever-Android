@@ -3399,6 +3399,15 @@ public class NetManager : MonoSingletonT<NetManager>
 		mRoomListRandomOrder.Clear();
 		try
 		{
+			if (GameRoot.Inst != null && GameRoot.Inst.NetworkType == ENetworkType.Local)
+			{
+				// Android 移植：局域网模式只显示局域网房间（UDP 广播发现），不查询 UOS/Steam/Edgegap
+				mUOSRoomList = null;
+				mSteamRoomList = null;
+				mEdgegapRoomList = null;
+				mRoomList = PortLanDiscovery.BuildRoomList();
+				return RoomList;
+			}
 			mUOSRoomList = null;
 			mSteamRoomList = null;
 			mEdgegapRoomList = null;

@@ -151,7 +151,7 @@ public static class UOSRoomUtility
 			}
 			return SteamUser.GetSteamID().m_SteamID.ToString();
 		}
-		return string.Empty;
+		return "Player";
 	}
 
 	public static uint GetOccupiedSeats(LobbyRoom room)
@@ -178,6 +178,10 @@ public static class UOSRoomUtility
 		{
 			return ENetworkType.None;
 		}
+		if (IsLocalRoom(room))
+		{
+			return ENetworkType.Local;
+		}
 		if (IsEdgegapRoom(room))
 		{
 			return ENetworkType.Edgegap;
@@ -187,5 +191,22 @@ public static class UOSRoomUtility
 			return ENetworkType.UOS;
 		}
 		return ENetworkType.Steam;
+	}
+
+	public static bool IsLocalRoom(LobbyRoom room)
+	{
+		if (room == null)
+		{
+			return false;
+		}
+		if (room.CustomProperties != null && room.CustomProperties.TryGetValue("networkProvider", out var value) && string.Equals(value, "local", StringComparison.OrdinalIgnoreCase))
+		{
+			return true;
+		}
+		if (!string.IsNullOrWhiteSpace(room.JoinCode) && room.JoinCode.StartsWith("LC_", StringComparison.OrdinalIgnoreCase))
+		{
+			return true;
+		}
+		return false;
 	}
 }

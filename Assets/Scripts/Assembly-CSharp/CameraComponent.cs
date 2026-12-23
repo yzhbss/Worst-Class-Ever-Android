@@ -1787,13 +1787,15 @@ public class CameraComponent : UnitComponent
 		if (!MonoSingletonT<InputManager>.Instance.isCursorShowing)
 		{
 			value *= GetComputerZoomSensitivityFactor();
+			// 触屏注入的角度已按屏幕尺寸归一化，不再乘鼠标/手柄灵敏度（否则灵敏度过高）
+			bool touch = MonoSingletonT<InputManager>.Instance.IsTouchInjectedAxis;
 			switch (dir)
 			{
 			case eCmdType.RotateCameraX:
-				AddControlYawInput(value * GetLookSensitivity(dir).x);
+				AddControlYawInput(touch ? value : value * GetLookSensitivity(dir).x);
 				break;
 			case eCmdType.RotateCameraY:
-				AddControlPitchInput((0f - value) * GetLookSensitivity(dir).y, ConfigManager.MovementSetting.minPitch, ConfigManager.MovementSetting.maxPitch);
+				AddControlPitchInput(touch ? (0f - value) : (0f - value) * GetLookSensitivity(dir).y, ConfigManager.MovementSetting.minPitch, ConfigManager.MovementSetting.maxPitch);
 				break;
 			}
 		}

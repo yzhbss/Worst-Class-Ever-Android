@@ -55,7 +55,7 @@ public class SettingManager : SingletonT<SettingManager>
 
 	private UniversalRenderPipelineAsset runtimeURP;
 
-	private bool taaEnabled = true;
+	private bool taaEnabled = false;
 
 	public float postProcessWeight = 1f;
 
@@ -162,11 +162,7 @@ public class SettingManager : SingletonT<SettingManager>
 			}
 			return "1";
 		case ESettingType.AntiAliasing:
-			if (!(value == "0"))
-			{
-				return "1";
-			}
-			return "0";
+			return "0";   // Android 移植：关闭 TAA（移动端 GLES3 开销过高）
 		default:
 			return value;
 		case ESettingType.FOV:
@@ -203,7 +199,7 @@ public class SettingManager : SingletonT<SettingManager>
 			}
 			return type switch
 			{
-				ESettingType.MaxFrame => Mathf.FloorToInt(Mathf.Clamp(result, 30f, 600f)).ToString(CultureInfo.InvariantCulture), 
+				ESettingType.MaxFrame => Mathf.FloorToInt(Mathf.Clamp(result, 30f, 60f)).ToString(CultureInfo.InvariantCulture), 
 				ESettingType.RenderScale => Mathf.RoundToInt(Mathf.Clamp(result, 60f, 150f)).ToString(CultureInfo.InvariantCulture), 
 				_ => value, 
 			};
@@ -461,23 +457,23 @@ public class SettingManager : SingletonT<SettingManager>
 			SetSetting(ESettingType.Resolution, text);
 			break;
 		case ESettingType.MaxFrame:
-			text = "120";
+			text = "60";
 			SetSetting(ESettingType.MaxFrame, text);
 			break;
 		case ESettingType.RenderScale:
-			text = "100";
+			text = "75";
 			SetSetting(type, text);
 			break;
 		case ESettingType.AntiAliasing:
-			text = "1";
+			text = "0";
 			SetSetting(type, text);
 			break;
 		case ESettingType.VSync:
-			text = "1";
+			text = "0";
 			SetSetting(ESettingType.VSync, text);
 			break;
 		case ESettingType.FrameQuality:
-			text = "1";
+			text = "2";
 			SetSetting(ESettingType.FrameQuality, text);
 			break;
 		case ESettingType.ActiveFrameQuality:
@@ -604,7 +600,8 @@ public class SettingManager : SingletonT<SettingManager>
 
 	public void SetVSync(string value)
 	{
-		QualitySettings.vSyncCount = ((value == "1") ? 1 : 0);
+		// Android 移植：必须关闭 VSync，targetFrameRate 才能在 120Hz 屏幕上生效
+		QualitySettings.vSyncCount = 0;
 	}
 
 	private int GetActiveFrameQuality()
@@ -664,14 +661,14 @@ public class SettingManager : SingletonT<SettingManager>
 		int value2 = Math.Max(value - 1, 0);
 		int num = value switch
 		{
-			1 => 100, 
-			2 => 90, 
-			_ => 80, 
+			1 => 80, 
+			2 => 70, 
+			_ => 60, 
 		};
 		SetRenderScale(num);
 		SetSetting(ESettingType.RenderScale, num);
-		SetTaa(enabled: true);
-		SetSetting(ESettingType.AntiAliasing, 1);
+		SetTaa(enabled: false);
+		SetSetting(ESettingType.AntiAliasing, 0);
 		ChangeShadowQuality(value2.ToString(), isCustomSetting: false);
 		ChangeTextureQuality(value2.ToString(), isCustomSetting: false);
 		ChangePlantQuality(value2.ToString(), isCustomSetting: false);
@@ -688,7 +685,7 @@ public class SettingManager : SingletonT<SettingManager>
 			{
 				uI_GraphicsSettingContainer.shadowQualityItem.AutoSetValue(value2);
 				uI_GraphicsSettingContainer.renderScaleItem.SetInfo(uI_GraphicsSettingContainer);
-				uI_GraphicsSettingContainer.antiAliasingItem.AutoSetValue(1);
+				uI_GraphicsSettingContainer.antiAliasingItem.AutoSetValue(0);
 				uI_GraphicsSettingContainer.textureQualityItem.AutoSetValue(value2);
 				uI_GraphicsSettingContainer.plantQualityItem.AutoSetValue(value2);
 				uI_GraphicsSettingContainer.postProcessQualityItem.AutoSetValue(value2);
@@ -699,12 +696,15 @@ public class SettingManager : SingletonT<SettingManager>
 	private void SetRenderScale(int percent)
 	{
 		CloneCurrentQualitySetting();
-		runtimeURP.renderScale = (float)percent / 100f;
+		// Android 移植：限制最高渲染分辨率比例，避免高分辨率屏 GPU 压力过大
+		runtimeURP.renderScale = Mathf.Clamp(percent, 40, 85) / 100f;
 	}
 
 	private void SetTaa(bool enabled)
 	{
-		taaEnabled = enabled;
+		// Android 移植：强制关闭 TAA/抗锯齿，移动端性能优先
+		enabled = false;
+		taaEnabled = false;
 		CloneCurrentQualitySetting();
 		runtimeURP.msaaSampleCount = 1;
 		if (MonoSingletonT<SceneManager>.IsSingletonActive())
@@ -747,9 +747,9 @@ public class SettingManager : SingletonT<SettingManager>
 		{
 			var (shadowDistance, shadowCascadeCount) = result switch
 			{
-				0 => (40f, 4), 
-				1 => (32f, 2), 
-				_ => (28f, 1), 
+				0 => (28f, 2), 
+				1 => (22f, 1), 
+				_ => (16f, 1), 
 			};
 			CloneCurrentQualitySetting();
 			runtimeURP.shadowDistance = shadowDistance;

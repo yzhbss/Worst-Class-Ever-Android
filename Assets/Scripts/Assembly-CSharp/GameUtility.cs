@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Net;
+using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using UnityEngine;
 
@@ -79,17 +80,60 @@ public class GameUtility
 
 	public static string GetLocalIPv4()
 	{
-		string result = "127.0.0.1";
-		IPAddress[] addressList = Dns.GetHostEntry(Dns.GetHostName()).AddressList;
-		foreach (IPAddress iPAddress in addressList)
+		// Android 上 Dns.GetHostEntry(Dns.GetHostName()) 经常只返回 127.0.0.1，导致局域网联机码不可用。
+		// 优先用 UDP 路由探测拿 Wi-Fi 局域网地址，其次枚举网卡地址。
+		try
 		{
-			if (iPAddress.AddressFamily == AddressFamily.InterNetwork)
+			using (Socket socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp))
 			{
-				result = iPAddress.ToString();
-				break;
+				socket.Connect("8.8.8.8", 65530);
+				if (socket.LocalEndPoint is IPEndPoint local && local.Address != null && !IPAddress.IsLoopback(local.Address))
+				{
+					return local.Address.ToString();
+				}
 			}
 		}
-		return result;
+		catch
+		{
+		}
+		try
+		{
+			NetworkInterface[] nics = NetworkInterface.GetAllNetworkInterfaces();
+			for (int i = 0; i < nics.Length; i++)
+			{
+				NetworkInterface nic = nics[i];
+				if (nic.OperationalStatus != OperationalStatus.Up || nic.NetworkInterfaceType == NetworkInterfaceType.Loopback)
+				{
+					continue;
+				}
+				UnicastIPAddressInformationCollection addrs = nic.GetIPProperties().UnicastAddresses;
+				foreach (UnicastIPAddressInformation ua in addrs)
+				{
+					if (ua.Address.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(ua.Address))
+					{
+						return ua.Address.ToString();
+					}
+				}
+			}
+		}
+		catch
+		{
+		}
+		try
+		{
+			IPAddress[] addressList = Dns.GetHostEntry(Dns.GetHostName()).AddressList;
+			foreach (IPAddress iPAddress in addressList)
+			{
+				if (iPAddress.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(iPAddress))
+				{
+					return iPAddress.ToString();
+				}
+			}
+		}
+		catch
+		{
+		}
+		return "127.0.0.1";
 	}
 
 	public static ENetworkType GetNetworkTypeByCode(string code, out string joinCode)
