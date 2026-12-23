@@ -15,7 +15,7 @@ using UnityEngine.Networking;
 /// </summary>
 public class PortBundleBootstrap : MonoBehaviour
 {
-    private const string BundleVersion = "v120-android-1";
+    private const string BundleVersion = "v120-android-2";
     private const int Workers = 4;
 
     // 构建产物中的全部资源包名（604 个），与 AndroidBuilder 重建出的包一一对应
@@ -77,6 +77,22 @@ public class PortBundleBootstrap : MonoBehaviour
             }
             else
             {
+                // 版本升级后清掉旧版本解压目录，避免 persistentDataPath 里累积多份 600MB+ 资源
+                try
+                {
+                    string parent = Path.GetDirectoryName(_root);
+                    if (!string.IsNullOrEmpty(parent) && Directory.Exists(parent))
+                    {
+                        foreach (string d in Directory.GetDirectories(parent))
+                        {
+                            if (!string.Equals(Path.GetFullPath(d).TrimEnd('/', '\\'), Path.GetFullPath(_root).TrimEnd('/', '\\'), StringComparison.OrdinalIgnoreCase))
+                            {
+                                try { Directory.Delete(d, true); } catch { }
+                            }
+                        }
+                    }
+                }
+                catch { }
                 if (Directory.Exists(_root)) Directory.Delete(_root, true);
                 Directory.CreateDirectory(_root);
                 _baseUrl = Application.streamingAssetsPath;
