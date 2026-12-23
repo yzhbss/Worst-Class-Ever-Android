@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using UnityEngine;
 
@@ -90,29 +89,6 @@ public class GameUtility
 				if (socket.LocalEndPoint is IPEndPoint local && local.Address != null && !IPAddress.IsLoopback(local.Address))
 				{
 					return local.Address.ToString();
-				}
-			}
-		}
-		catch
-		{
-		}
-		try
-		{
-			NetworkInterface[] nics = NetworkInterface.GetAllNetworkInterfaces();
-			for (int i = 0; i < nics.Length; i++)
-			{
-				NetworkInterface nic = nics[i];
-				if (nic.OperationalStatus != OperationalStatus.Up || nic.NetworkInterfaceType == NetworkInterfaceType.Loopback)
-				{
-					continue;
-				}
-				UnicastIPAddressInformationCollection addrs = nic.GetIPProperties().UnicastAddresses;
-				foreach (UnicastIPAddressInformation ua in addrs)
-				{
-					if (ua.Address.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(ua.Address))
-					{
-						return ua.Address.ToString();
-					}
 				}
 			}
 		}

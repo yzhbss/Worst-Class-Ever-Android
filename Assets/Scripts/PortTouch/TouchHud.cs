@@ -104,9 +104,9 @@ public class TouchHud : MonoBehaviour
         _circle = MakeCircleSprite(128, false);
         _ring = MakeCircleSprite(128, true);
 
-        // 关键：禁止触摸被 Unity 模拟成鼠标。否则手指拖动摇杆/屏幕会驱动 Rewired 鼠标轴，
-        // 导致「摇杆变成转视角」且角色无法移动。触屏输入统一由本 HUD 注入。
-        Input.simulateMouseWithTouches = false;
+        // 保留触摸转鼠标（游戏 UI 依赖它点击菜单）；Rewired 的鼠标来源视角轴已在 InputManager 中屏蔽，
+        // 触屏摇杆/视角统一由本 HUD 注入，避免摇杆拖动被当成鼠标移动旋转视角。
+        Input.simulateMouseWithTouches = true;
 
         var canvasGo = new GameObject("TouchCanvas", typeof(RectTransform));
         canvasGo.transform.SetParent(transform, false);

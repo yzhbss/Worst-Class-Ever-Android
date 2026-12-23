@@ -690,6 +690,12 @@ public class InputManager : MonoSingletonT<InputManager>
 		{
 			if (!isUIActionEnable(data, onUIType) && IsCombinationPass(data, modifierKey))
 			{
+				// Android 移植：触屏下 Unity 会把触摸模拟成鼠标移动，驱动 Rewired 鼠标轴导致视角乱转/灵敏度过高；
+				// 触屏视角统一由 TouchHud 注入，这里屏蔽模拟鼠标来源的视角轴（手柄来源仍保留）。
+				if (TouchInputBridge.Active && (eCmdType == eCmdType.RotateCameraX || eCmdType == eCmdType.RotateCameraY) && data.IsCurrentInputSource(ControllerType.Mouse))
+				{
+					return;
+				}
 				float num = data.GetAxisRaw();
 				if (LookAxisFromGamepad(eCmdType))
 				{
@@ -718,6 +724,10 @@ public class InputManager : MonoSingletonT<InputManager>
 		{
 			if (!isUIActionEnable(data, onUIType) && IsCombinationPass(data, modifierKey))
 			{
+				if (TouchInputBridge.Active && (eCmdType == eCmdType.RotateCameraX || eCmdType == eCmdType.RotateCameraY) && data.IsCurrentInputSource(ControllerType.Mouse))
+				{
+					return;
+				}
 				float axis = data.GetAxis();
 				BroadcastAxisInput(eCmdType, axis);
 			}

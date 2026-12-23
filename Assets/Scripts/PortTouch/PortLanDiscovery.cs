@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Text;
 using System.Threading;
@@ -162,33 +161,20 @@ public class PortLanDiscovery : MonoBehaviour
         }
     }
 
-    /// <summary>按各网卡的子网掩码算出定向广播地址（有些路由器会丢弃 255.255.255.255）。</summary>
+    /// <summary>按本机 IPv4 推算 /24 定向广播地址（有些路由器会丢弃 255.255.255.255）。</summary>
     private static List<IPAddress> GetBroadcastAddresses()
     {
         var result = new List<IPAddress>();
         try
         {
-            NetworkInterface[] nics = NetworkInterface.GetAllNetworkInterfaces();
-            for (int i = 0; i < nics.Length; i++)
+            string local = GameUtility.GetLocalIPv4();
+            IPAddress ip;
+            if (IPAddress.TryParse(local, out ip) && ip.AddressFamily == AddressFamily.InterNetwork)
             {
-                NetworkInterface nic = nics[i];
-                if (nic.OperationalStatus != OperationalStatus.Up) continue;
-                if (nic.NetworkInterfaceType == NetworkInterfaceType.Loopback) continue;
-                UnicastIPAddressInformationCollection addrs = nic.GetIPProperties().UnicastAddresses;
-                foreach (UnicastIPAddressInformation ua in addrs)
+                byte[] b = ip.GetAddressBytes();
+                if (b.Length == 4 && b[0] != 127)
                 {
-                    if (ua.Address.AddressFamily != AddressFamily.InterNetwork) continue;
-                    if (ua.IPv4Mask == null) continue;
-                    try
-                    {
-                        byte[] ip = ua.Address.GetAddressBytes();
-                        byte[] mask = ua.IPv4Mask.GetAddressBytes();
-                        if (ip.Length != 4 || mask.Length != 4) continue;
-                        byte[] bcast = new byte[4];
-                        for (int k = 0; k < 4; k++) bcast[k] = (byte)(ip[k] | (byte)~mask[k]);
-                        result.Add(new IPAddress(bcast));
-                    }
-                    catch { }
+                    result.Add(new IPAddress(new byte[] { b[0], b[1], b[2], 255 }));
                 }
             }
         }
