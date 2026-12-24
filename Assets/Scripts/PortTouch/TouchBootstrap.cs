@@ -30,5 +30,6 @@ public static class TouchBootstrap
         NicknamePanel.EnsureCreated();
         PortDiagnostics.EnsureCreated();
         PortLanDiscovery.EnsureCreated();
+        PortAudioListener.EnsureCreated();
     }
 }
