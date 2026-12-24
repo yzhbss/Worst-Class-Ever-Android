@@ -115,7 +115,8 @@ public class AudioManager : MonoSingletonT<AudioManager>
 			mUnavailable = true;
 			mAllTrackers.Clear();
 			mCacheAudioInstance.Clear();
-			UnityEngine.Debug.LogWarning("[Port] 音频初始化失败，已禁用音频输出: " + ex.GetType().Name + ": " + ex.Message);
+			UnityEngine.Debug.LogWarning("[Port] 音频初始化失败，已禁用音频输出: " + ex);
+			if (ex.InnerException != null) UnityEngine.Debug.LogWarning("[Port] 音频初始化内层异常: " + ex.InnerException);
 		}
 		RegisterAction();
 	}
@@ -292,6 +293,8 @@ public class AudioManager : MonoSingletonT<AudioManager>
 		}
 		catch (Exception ex)
 		{
+			UnityEngine.Debug.LogError("[Port] FMOD StudioSystem 初始化异常: " + ex);
+			if (ex.InnerException != null) UnityEngine.Debug.LogError("[Port] FMOD 内层异常: " + ex.InnerException);
 			throw new Exception("FMOD 原生库/系统初始化失败: " + ex.Message, ex);
 		}
 		if (!RuntimeManager.IsInitialized)
