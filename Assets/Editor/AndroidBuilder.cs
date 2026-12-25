@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
@@ -311,6 +312,21 @@ public static class AndroidBuilder
             if (!assetOwner.ContainsKey(ap)) droppedMixed++;
         }
 
+        // 场景引用的辅助资产（AssetRipper 导出的 Assets/Mesh、Assets/Material、Assets/Texture2D 等）
+        // 既不在 Manifest 里、也没有 assetBundleName，之前完全没有进包：运行时 1 万多个
+        // MeshRenderer（桌椅/黑板/大巴等）引用的网格全部丢失，只剩合并过的墙体。
+        // 这里对已打包的场景做 GUID 引用闭包，把未归属的普通资产统一并入场景依赖包 a5c1e9d3。
+        const string SceneExtraBundle = "a5c1e9d3b7f84c2a9e6d0b4f8a2c6e1d.unity3d";
+        int sceneExtraAdded = 0;
+        try
+        {
+            sceneExtraAdded = AddSceneReferenceClosure(SceneExtraBundle, actualByLower.Values, assetOwner, bundleAssets);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Port] 场景引用闭包补充失败: " + e);
+        }
+
         string stubDir = "Assets/PortBundleStub";
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         var emptyBundles = bundleAssets.Where(kv => kv.Value.Count == 0).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -339,7 +355,7 @@ public static class AndroidBuilder
         Directory.CreateDirectory(outDir);
         UnityEngine.Debug.Log("[Port] 开始重建 Android AssetBundle：bundles=" + builds.Length + " assets=" + builds.Sum(b => b.assetNames.Length)
             + "（Manifest 未解析=" + unresolved + "，meta 补充资产=" + metaAdded + "，空包占位=" + emptyBundles.Count
-            + "，跳过编辑器资产=" + editorSkipped + "，场景包冲突转出=" + mixedDeferred + "，转出未归属=" + droppedMixed + "，meta 冲突跳过=" + metaConflictSkipped + "）");
+            + "，跳过编辑器资产=" + editorSkipped + "，场景包冲突转出=" + mixedDeferred + "，转出未归属=" + droppedMixed + "，meta 冲突跳过=" + metaConflictSkipped + "，场景引用闭包补充=" + sceneExtraAdded + "）");
         var sw = System.Diagnostics.Stopwatch.StartNew();
         AssetBundleManifest abm = BuildPipeline.BuildAssetBundles(outDir, builds, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.Android);
         if (abm == null) throw new Exception("BuildPipeline.BuildAssetBundles 返回 null");
@@ -428,9 +444,87 @@ public static class AndroidBuilder
 
     private static bool IsEditorOnlyAsset(string ap)
     {
+        // LightingData.asset / *.lighting 是编辑器专用资产，Unity 不允许打进 AssetBundle；
+        // 烘焙光照改为运行时由 PortLightingRestore 按 PortLightmapMap.txt 还原。
         string n = Path.GetFileName(ap);
         return string.Equals(n, "LightingData.asset", StringComparison.OrdinalIgnoreCase)
             || n.EndsWith(".lighting", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    /// 从已归属（会打包）的场景出发做 GUID 引用闭包，把项目里存在但既不在 Manifest、
+    /// 也没有 assetBundleName 的普通资产（网格/材质/贴图/Shader/NavMesh/ScriptableObject 等）
+    /// 并入指定的非场景 bundle。脚本/DLL/Editor/Resources/StreamingAssets 等不参与。
+    /// </summary>
+    private static int AddSceneReferenceClosure(string bundle, IEnumerable<string> allAssets,
+        Dictionary<string, string> assetOwner, Dictionary<string, HashSet<string>> bundleAssets)
+    {
+        var guidToPath = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (string ap in allAssets)
+        {
+            string g = AssetDatabase.AssetPathToGUID(ap);
+            if (!string.IsNullOrEmpty(g)) guidToPath[g] = ap;
+        }
+
+        var textExts = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ".unity", ".mat", ".prefab", ".asset", ".controller", ".overrideController",
+            ".anim", ".mask", ".shadervariants", ".spriteatlas", ".shader"
+        };
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        var queue = new Queue<string>();
+        foreach (string ap in allAssets)
+        {
+            if (!IsSceneAsset(ap) || !assetOwner.ContainsKey(ap)) continue;
+            if (seen.Add(ap)) queue.Enqueue(ap);
+        }
+
+        if (!bundleAssets.ContainsKey(bundle)) bundleAssets[bundle] = new HashSet<string>();
+        var rx = new Regex("guid: ([0-9a-f]{32})", RegexOptions.Compiled);
+        int added = 0;
+        while (queue.Count > 0)
+        {
+            string cur = queue.Dequeue();
+            string ext = Path.GetExtension(cur);
+            if (!textExts.Contains(ext)) continue;
+            string text;
+            try
+            {
+                var fi = new FileInfo(cur);
+                if (fi.Length > 64L * 1024 * 1024) continue;
+                text = File.ReadAllText(cur);
+            }
+            catch { continue; }
+            if (ext != ".shader" && !text.StartsWith("%YAML", StringComparison.Ordinal)) continue;
+            foreach (Match m in rx.Matches(text))
+            {
+                string p;
+                if (!guidToPath.TryGetValue(m.Groups[1].Value, out p)) continue;
+                if (assetOwner.ContainsKey(p)) continue;
+                if (IsExcludedFromSceneClosure(p)) continue;
+                assetOwner[p] = bundle;
+                bundleAssets[bundle].Add(p);
+                added++;
+                if (seen.Add(p)) queue.Enqueue(p);
+            }
+        }
+        return added;
+    }
+
+    private static bool IsExcludedFromSceneClosure(string ap)
+    {
+        if (IsSceneAsset(ap) || IsEditorOnlyAsset(ap)) return true;
+        string ext = Path.GetExtension(ap);
+        if (string.Equals(ext, ".cs", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(ext, ".dll", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(ext, ".asmdef", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(ext, ".asmref", StringComparison.OrdinalIgnoreCase)) return true;
+        if (ap.StartsWith("Assets/Editor/", StringComparison.OrdinalIgnoreCase)) return true;
+        if (ap.StartsWith("Assets/Scripts/", StringComparison.OrdinalIgnoreCase)) return true;
+        if (ap.StartsWith("Assets/Plugins/", StringComparison.OrdinalIgnoreCase)) return true;
+        if (ap.StartsWith("Assets/StreamingAssets/", StringComparison.OrdinalIgnoreCase)) return true;
+        if (ap.StartsWith("Assets/Resources/", StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
     }
 
     private static string ResolveAssetPath(string logical, Dictionary<string, string> actualByLower)

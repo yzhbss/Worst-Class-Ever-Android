@@ -104,7 +104,8 @@ public class TouchHud : MonoBehaviour
         _circle = MakeCircleSprite(128, false);
         _ring = MakeCircleSprite(128, true);
 
-        // 保留触摸转鼠标（游戏 UI 依赖它点击菜单）；Rewired 的鼠标来源视角轴已在 InputManager 中屏蔽，
+        // 菜单/设置等界面需要触摸转鼠标来点击 UI；进入游戏后会由 ApplyMode 关闭，
+        // 避免触屏被当成鼠标左键触发「使用道具」。Rewired 的鼠标来源视角轴已在 InputManager 中屏蔽，
         // 触屏摇杆/视角统一由本 HUD 注入，避免摇杆拖动被当成鼠标移动旋转视角。
         Input.simulateMouseWithTouches = true;
 
@@ -130,6 +131,8 @@ public class TouchHud : MonoBehaviour
         AddBtn(eCmdType.Crawl, "蹲", true, new Vector2(0.946f, 0.300f), 0.054f);
         AddBtn(eCmdType.Interect1, "互动", false, new Vector2(0.726f, 0.248f), 0.055f);
         AddBtn(eCmdType.UseItem, "道具", true, new Vector2(0.868f, 0.352f), 0.060f);
+        // 鼠标右键动作（使用道具2）：原触屏 HUD 缺失该键，导致右键动作在手机上无法触发
+        AddBtn(eCmdType.UseItem2, "道具2", true, new Vector2(0.868f, 0.505f), 0.055f);
         AddBtn(eCmdType.ThrowItem, "投掷", false, new Vector2(0.952f, 0.452f), 0.052f);
         // 表情轮盘：按住 → Down 打开；拖动 = 鼠标位置改方向；松开 → Release 确认选中项
         AddBtn(eCmdType.ShowAnimations, "表情", true, new Vector2(0.752f, 0.420f), 0.050f);
@@ -457,6 +460,10 @@ public class TouchHud : MonoBehaviour
         if (_modeInit && mode == _mode) return;
         _modeInit = true;
         _mode = mode;
+
+        // 游戏内关闭触摸转鼠标：否则任意触屏（含摇杆/划屏）都会被当作鼠标左键按下，
+        // 与 HUD「道具」按钮叠加成多个动作同时绑定左键；离开游戏画面（菜单/设置）再恢复用于 UI 点击。
+        Input.simulateMouseWithTouches = mode != HudMode.Game;
 
         bool showStick = mode == HudMode.Game;
         bool showActions = mode == HudMode.Game;

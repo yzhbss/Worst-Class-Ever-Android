@@ -286,6 +286,8 @@ public class AudioManager : MonoSingletonT<AudioManager>
 
 	private void Initialize()
 	{
+		// 移植补丁：Android 上先完成 org.fmod.FMOD.init(Activity)，否则 native System.create 返回 ERR_INTERNAL
+		PortFmodJniInit.EnsureInitialized();
 		// 移植补丁：强制触发 FMOD 初始化，失败时把原始异常带给上层日志
 		try
 		{
