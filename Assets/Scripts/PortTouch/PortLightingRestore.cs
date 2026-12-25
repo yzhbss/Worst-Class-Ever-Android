@@ -51,8 +51,8 @@ public static class PortLightingRestore
     {
         if (s_hooked) return;
         s_hooked = true;
-        SceneManager.sceneLoaded -= OnSceneLoaded;
-        SceneManager.sceneLoaded += OnSceneLoaded;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded -= OnSceneLoaded;
+        UnityEngine.SceneManagement.SceneManager.sceneLoaded += OnSceneLoaded;
     }
 
     private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -80,43 +80,43 @@ public static class PortLightingRestore
             yield return null;
             yield return null;
 
-            try
+            bool isLayout = false;
+            try { isLayout = TryApplyLayout(scene); }
+            catch (Exception ex) { Debug.LogWarning("[Port] 恢复布局光照异常: " + ex); }
+            if (isLayout)
             {
-                if (TryApplyLayout(scene))
-                {
-                    Destroy(gameObject);
-                    yield break;
-                }
-
-                List<KeyValuePair<Renderer, Entry>> matched = MatchMainRenderers(scene);
-                if (matched.Count == 0)
-                {
-                    // 菜单/非 13 层场景，无需光照恢复
-                    Destroy(gameObject);
-                    yield break;
-                }
-
-                Texture2D[] lms = s_mainLightmaps;
-                float deadline = Time.realtimeSinceStartup + 5f;
-                while ((lms == null || lms[0] == null || lms[1] == null || lms[2] == null)
-                    && Time.realtimeSinceStartup < deadline)
-                {
-                    lms = FindMainLightmaps();
-                    if (lms == null) yield return null;
-                }
-                if (lms == null || lms[0] == null || lms[1] == null || lms[2] == null)
-                {
-                    Debug.LogWarning("[Port] 未找到烘焙光照贴图（依赖包 " + LightmapBundlePrefix + " 未加载？）");
-                    Destroy(gameObject);
-                    yield break;
-                }
-                s_mainLightmaps = lms;
-                ApplyMain(matched, lms);
+                Destroy(gameObject);
+                yield break;
             }
-            catch (Exception ex)
+
+            List<KeyValuePair<Renderer, Entry>> matched = null;
+            try { matched = MatchMainRenderers(scene); }
+            catch (Exception ex) { Debug.LogWarning("[Port] 扫描主场景渲染器异常: " + ex); }
+            if (matched == null || matched.Count == 0)
             {
-                Debug.LogWarning("[Port] 恢复烘焙光照异常: " + ex);
+                // 菜单/非 13 层场景，无需光照恢复
+                Destroy(gameObject);
+                yield break;
             }
+
+            Texture2D[] lms = s_mainLightmaps;
+            float deadline = Time.realtimeSinceStartup + 5f;
+            while ((lms == null || lms[0] == null || lms[1] == null || lms[2] == null)
+                && Time.realtimeSinceStartup < deadline)
+            {
+                try { lms = FindMainLightmaps(); }
+                catch { lms = null; }
+                if (lms == null) yield return null;
+            }
+            if (lms == null || lms[0] == null || lms[1] == null || lms[2] == null)
+            {
+                Debug.LogWarning("[Port] 未找到烘焙光照贴图（依赖包 " + LightmapBundlePrefix + " 未加载？）");
+                Destroy(gameObject);
+                yield break;
+            }
+            s_mainLightmaps = lms;
+            try { ApplyMain(matched, lms); }
+            catch (Exception ex) { Debug.LogWarning("[Port] 恢复烘焙光照异常: " + ex); }
             Destroy(gameObject);
         }
     }

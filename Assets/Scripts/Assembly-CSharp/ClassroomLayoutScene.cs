@@ -28,7 +28,7 @@ internal static class ClassroomLayoutScene
 		libx.SceneAssetRequestAsync request = null;
 		try
 		{
-			// 移植补丁：原实现直接 SceneManager.LoadSceneAsync(path) 只能加载 Build Settings 里的场景，
+			// 移植补丁：原实现直接 UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(path) 只能加载 Build Settings 里的场景，
 			// 本工程只保留了入口场景 level0，桌椅/校车等布局场景（Assets/Pack/Scenes/LightmapScene/*.unity，
 			// 在资源包 1f9068b6... 中）全部加载失败，导致教室/操场只剩墙体。
 			// 改为通过 libx 先加载对应资源包及其依赖，再从包内加载附加场景。
@@ -85,7 +85,7 @@ internal static class ClassroomLayoutScene
 			}
 			if (result.IsValid() && result.isLoaded)
 			{
-				SceneManager.UnloadSceneAsync(result);
+				UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(result);
 			}
 			return default;
 		}
@@ -100,16 +100,16 @@ internal static class ClassroomLayoutScene
 		string sceneName = Path.GetFileNameWithoutExtension(path);
 		if (!string.IsNullOrEmpty(sceneName))
 		{
-			Scene byName = SceneManager.GetSceneByName(sceneName);
+			Scene byName = UnityEngine.SceneManagement.SceneManager.GetSceneByName(sceneName);
 			if (byName.IsValid() && byName.isLoaded)
 			{
 				return byName;
 			}
 		}
-		int count = SceneManager.sceneCount;
+		int count = UnityEngine.SceneManagement.SceneManager.sceneCount;
 		for (int i = 0; i < count; i++)
 		{
-			Scene scene = SceneManager.GetSceneAt(i);
+			Scene scene = UnityEngine.SceneManagement.SceneManager.GetSceneAt(i);
 			if (!scene.IsValid() || !scene.isLoaded) continue;
 			if (string.Equals(scene.path, path, StringComparison.OrdinalIgnoreCase)
 				|| (!string.IsNullOrEmpty(sceneName) && string.Equals(scene.name, sceneName, StringComparison.OrdinalIgnoreCase)))
@@ -145,7 +145,7 @@ internal static class ClassroomLayoutScene
 		}
 		if (scene.isLoaded)
 		{
-			SceneManager.UnloadSceneAsync(scene);
+			UnityEngine.SceneManagement.SceneManager.UnloadSceneAsync(scene);
 		}
 	}
 }
