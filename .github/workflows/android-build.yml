@@ -73,6 +73,8 @@ jobs:
             Library-Android-70733490199fa57dfd2443884273537c8ee47c7876a8b76bba4e35fffa5edb37-
 
       - name: Build APK with GameCI
+        # 比 job 上限 (300 分钟) 提前 30 分钟超时，保证后面的「杀 Unity 进程 + 保存 Library 缓存」步骤还有时间跑完
+        timeout-minutes: 270
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -84,6 +86,19 @@ jobs:
           buildMethod: AndroidBuilder.BuildApk
           versioning: None
           allowDirtyBuild: true
+
+      # 取消/超时时 Unity 的 UnityShaderCompiler 可能还在后台写 Library/ShaderCache，
+      # 会让 actions/cache 的 tar 报 "file changed as we read it" 导致整个缓存保存失败。
+      # 先杀干净残留的 Unity 进程并落盘，再保存缓存。
+      - name: Stop Unity before saving cache
+        if: always()
+        run: |
+          sudo pkill -9 -f UnityShaderCompiler || true
+          sudo pkill -9 -f "Unity -batchmode" || true
+          sudo pkill -9 -f unity-builder || true
+          sleep 2
+          sync
+          echo "unity leftover processes cleaned"
 
       # 即使构建失败也把已完成的 Library 导入结果存起来，下次不再重跑 87 分钟导入
       - name: Save Library cache
