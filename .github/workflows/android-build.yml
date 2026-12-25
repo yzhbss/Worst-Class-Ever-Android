@@ -46,6 +46,19 @@ jobs:
           sudo docker system prune -af --volumes 2>/dev/null || true
           df -h /
 
+      # GitHub 托管 runner 只有 16GB 内存且没有 swap。本次打包的资产暴增（+1234 个网格/贴图），
+      # Unity 在编译 URP 着色器变体时内存吃紧，曾两次在同一位置（ShaderCompiler 编译中）
+      # 无日志卡死 40 分钟以上。加 12GB swap 作为内存缓冲，避免 OOM/假死。
+      - name: Create swap file
+        run: |
+          sudo fallocate -l 12G /swapfile || (sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=none)
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+          nproc
+          swapon --show
+
       # 注意：不能用 hashFiles('ProjectSettings/ProjectVersion.txt') 做 key。
       # Unity 打开工程后会给该文件补写 m_EditorVersionWithRevision，导致
       # 运行中 save 算出的 hash 与下次 checkout 时 restore 算出的不一致，缓存永远 miss。
