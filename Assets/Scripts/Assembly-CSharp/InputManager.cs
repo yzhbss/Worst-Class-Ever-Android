@@ -615,6 +615,13 @@ public class InputManager : MonoSingletonT<InputManager>
 		{
 			if (!isUIActionEnable(data, onUIType) && IsCombinationPass(data, modifierKey))
 			{
+				// Android 移植：触屏下若触摸仍被 Unity 模拟成鼠标（例如 simulateMouseWithTouches 被外部打开、
+				// 或现实鼠标与触摸混用），鼠标来源的 UseItem / UseItem2 一律忽略——它们由触屏 HUD 按钮显式发送，
+				// 避免划屏移动视角时误触发左右键动作。
+				if (TouchInputBridge.Active && (eCmdType == eCmdType.UseItem || eCmdType == eCmdType.UseItem2) && data.IsCurrentInputSource(ControllerType.Mouse))
+				{
+					return;
+				}
 				if (eCmdType == eCmdType.Jump)
 				{
 					JumpStartedOnGamepad = data.IsCurrentInputSource(ControllerType.Joystick);
@@ -641,6 +648,11 @@ public class InputManager : MonoSingletonT<InputManager>
 		{
 			if (!isUIActionEnable(data, onUIType) && IsCombinationPass(data, modifierKey))
 			{
+				// Android 移植：忽略触摸模拟鼠标来源的 UseItem/UseItem2 按住事件（由触屏 HUD 按钮负责发送）
+				if (TouchInputBridge.Active && (eCmdType == eCmdType.UseItem || eCmdType == eCmdType.UseItem2) && data.IsCurrentInputSource(ControllerType.Mouse))
+				{
+					return;
+				}
 				if (_holdTimeDict.TryGetValue(eCmdType, out var value))
 				{
 					value += Time.deltaTime;
@@ -653,6 +665,12 @@ public class InputManager : MonoSingletonT<InputManager>
 		{
 			if (!releaseHoldingOnUI || !isUIActionEnable(data, onUIType))
 			{
+				// Android 移植：与上面的按下/按住屏蔽保持成对，鼠标来源的 UseItem/UseItem2 抬起也忽略
+				if (TouchInputBridge.Active && (eCmdType == eCmdType.UseItem || eCmdType == eCmdType.UseItem2) && data.IsCurrentInputSource(ControllerType.Mouse))
+				{
+					_holdTimeDict.SetKeyValue(eCmdType, 0f);
+					return;
+				}
 				float valueOrDefault = _holdTimeDict.GetValueOrDefault(eCmdType);
 				SendMsg(eCmdType, eClickType.Release, valueOrDefault);
 				_holdTimeDict.SetKeyValue(eCmdType, 0f);

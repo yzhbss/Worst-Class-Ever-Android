@@ -41,6 +41,9 @@ public class TouchHud : MonoBehaviour
     private const string PrefFloatX = "Port.FloatName.X";
     private const string PrefFloatY = "Port.FloatName.Y";
 
+    // 按钮按下后多久确认是「按住」（期间手指移动超过阈值则改判为划屏转视角、不触发按钮）
+    private const float PendingConfirmTime = 0.07f;
+
     private Canvas _canvas;
     private RectTransform _root, _floatRoot;
     private RectTransform _stickBase, _stickKnob;
@@ -74,6 +77,12 @@ public class TouchHud : MonoBehaviour
         public int finger = -1;
         public bool pressed;
         public float pressTime;
+
+        // 触摸落在按钮上后的「挂起」状态：先不触发，看手指是原地按还是划屏转视角
+        public bool pending;
+        public float pendingTime;
+        public Vector2 pendingStart;
+        public Vector2 pendingLast;
 
         // 悬浮窗拖动状态
         public bool dragged;
@@ -439,10 +448,16 @@ public class TouchHud : MonoBehaviour
             RuntimeError = "";
             DebugInfo = "mode=" + mode + " " + Screen.width + "x" + Screen.height;
 
+            // 游戏中每帧强制关闭「触摸模拟鼠标」：否则划屏移动视角会被 Unity 当成按住鼠标左/右键，
+            // 触发使用道具 (UseItem / UseItem2) 等动作。
+            bool wantSimMouse = mode != HudMode.Game;
+            if (Input.simulateMouseWithTouches != wantSimMouse) Input.simulateMouseWithTouches = wantSimMouse;
+
             if (mode == HudMode.None) return;
 
             if (!Application.isMobilePlatform) HandleMouse();
             else HandleTouches();
+            ProcessPendingButtons();
 
             // 摇杆按住期间每帧广播一次移动轴，驱动 InputComponent.GetAxisInput 读取 MoveVector
             if (mode == HudMode.Game && _stickFinger >= 0) BroadcastMove();
@@ -523,6 +538,58 @@ public class TouchHud : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 处理挂起的按钮触点：
+    ///   · 移动超过阈值（或划出按钮）→ 判为划屏转视角：取消按钮，不再触发任何左右键动作，
+    ///     手指转为视角拖动（起手位移一并补进视角，手感不丢）。
+    ///   · 原地按住超过 PendingConfirmTime → 确认按下。
+    /// </summary>
+    private void ProcessPendingButtons()
+    {
+        float dragThreshold = Mathf.Max(12f, _unit * 0.020f);
+        for (int i = 0; i < _buttons.Count; i++)
+        {
+            var b = _buttons[i];
+            if (!b.pending) continue;
+
+            Vector2 d = b.pendingLast - b.pendingStart;
+            float move2 = d.sqrMagnitude;
+            bool outside = move2 > (b.rt.sizeDelta.x * 0.75f) * (b.rt.sizeDelta.x * 0.75f);
+
+            if (move2 >= dragThreshold * dragThreshold || outside)
+            {
+                int id = b.finger;
+                b.pending = false;
+                b.finger = -1;
+                // 只有落在视角区内的起手才转为转视角；其余（例如右上角菜单键）直接取消
+                if (_mode == HudMode.Game && _lookArea.Contains(b.pendingStart))
+                {
+                    _lookFingers[id] = b.pendingLast;
+                    PushLook(d);
+                }
+                continue;
+            }
+
+            if (Time.unscaledTime - b.pendingTime >= PendingConfirmTime)
+            {
+                b.pending = false;
+                ConfirmPress(b);
+            }
+        }
+    }
+
+    /// <summary>挂起确认后真正按下按钮（表情轮盘要同时记录按住手指与指针位置）。</summary>
+    private void ConfirmPress(Btn b)
+    {
+        if (b.cmd == eCmdType.ShowAnimations)
+        {
+            _exprFinger = b.finger;
+            TouchInputBridge.PointerPosition = b.pendingLast;
+            TouchInputBridge.HasPointerPosition = true;
+        }
+        Press(b);
+    }
+
     private void HandleMouse()
     {
         if (Input.GetMouseButtonDown(0)) OnBegan(-1, Input.mousePosition);
@@ -554,13 +621,12 @@ public class TouchHud : MonoBehaviour
                 }
                 else
                 {
-                    if (b.cmd == eCmdType.ShowAnimations)
-                    {
-                        _exprFinger = id;
-                        TouchInputBridge.PointerPosition = pos;
-                        TouchInputBridge.HasPointerPosition = true;
-                    }
-                    Press(b);
+                    // 先挂起：等 70ms 或松手再确认按下。手指一划动超过阈值就判为划屏转视角，
+                    // 避免在「道具/道具2」等按钮位置起手转视角时误触发左右键动作。
+                    b.pending = true;
+                    b.pendingTime = Time.unscaledTime;
+                    b.pendingStart = pos;
+                    b.pendingLast = pos;
                 }
                 return;
             }
@@ -590,6 +656,13 @@ public class TouchHud : MonoBehaviour
         {
             var b = _buttons[i];
             if (b.finger != id) continue;
+
+            if (b.pending)
+            {
+                // 还在判定中：只记录位置，由 ProcessPendingButtons 决定是按下还是转视角
+                b.pendingLast = pos;
+                return;
+            }
 
             if (b.floating)
             {
@@ -651,6 +724,13 @@ public class TouchHud : MonoBehaviour
                 if (wasDrag) SaveFloatPos(b);
                 else if (b.onClick != null) b.onClick();
                 return;
+            }
+
+            if (b.pending)
+            {
+                // 没等到确认时间就松手：按快速点按处理（补一次按下 + 松开）
+                b.pending = false;
+                ConfirmPress(b);
             }
 
             Release(b);
@@ -722,7 +802,7 @@ public class TouchHud : MonoBehaviour
 
     private void EndBtn(Btn b, bool fire)
     {
-        if (!b.pressed) { b.finger = -1; return; }
+        if (!b.pressed) { b.finger = -1; b.pending = false; return; }
 
         int fid = b.finger;
         bool action = b.IsAction;
