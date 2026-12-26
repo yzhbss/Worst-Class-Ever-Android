@@ -23,29 +23,29 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass"
 
             // -------------------------------------
             // Universal Pipeline keywords
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
-            #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
-            #pragma multi_compile _ SHADOWS_SHADOWMASK
-            #pragma multi_compile _ _LIGHT_LAYERS
-            #pragma multi_compile _ _FORWARD_PLUS
-            #pragma multi_compile _ EVALUATE_SH_MIXED EVALUATE_SH_VERTEX
-            #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
-            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
-            #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ SHADOWS_SHADOWMASK
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _LIGHT_LAYERS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _FORWARD_PLUS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ EVALUATE_SH_MIXED EVALUATE_SH_VERTEX
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _SHADOWS_SOFT
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #include_with_pragmas "Assets/ShaderPackages/Core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
 
             // -------------------------------------
             // Unity defined keywords
-            #pragma multi_compile _ DIRLIGHTMAP_COMBINED
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             // [Port] LIGHTMAP_ON removed: terrain detail shaders are unused, avoids variant explosion when lightmap variants are kept
-            #pragma multi_compile_fog
-            #pragma multi_compile_fragment _ DEBUG_DISPLAY
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fog
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ DEBUG_DISPLAY
 
             //--------------------------------------
             // GPU Instancing
-            #pragma multi_compile_instancing
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_instancing
             #pragma instancing_options renderinglayer
 
             #pragma vertex WavingGrassVert
@@ -80,7 +80,7 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass"
 
             //--------------------------------------
             // GPU Instancing
-            #pragma multi_compile_instancing
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_instancing
 
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/WavingGrassInput.hlsl"
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/WavingGrassPasses.hlsl"
@@ -109,11 +109,11 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/WavingDoublePass"
 
             // -------------------------------------
             // Unity defined keywords
-            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT // forward-only variant
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT // forward-only variant
 
             //--------------------------------------
             // GPU Instancing
-            #pragma multi_compile_instancing
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_instancing
 
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/WavingGrassInput.hlsl"
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/WavingGrassDepthNormalsPass.hlsl"

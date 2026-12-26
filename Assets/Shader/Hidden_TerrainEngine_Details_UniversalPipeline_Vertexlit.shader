@@ -20,22 +20,22 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
 
             // -------------------------------------
             // Universal Pipeline keywords
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
-            #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
-            #pragma multi_compile _ SHADOWS_SHADOWMASK
-            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
-            #pragma multi_compile_fragment _ _LIGHT_COOKIES
-            #pragma multi_compile _ _FORWARD_PLUS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ LIGHTMAP_SHADOW_MIXING
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ SHADOWS_SHADOWMASK
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _LIGHT_COOKIES
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _FORWARD_PLUS
             #include_with_pragmas "Assets/ShaderPackages/Core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
 
             // -------------------------------------
             // Unity defined keywords
-            #pragma multi_compile _ DIRLIGHTMAP_COMBINED
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             // [Port] LIGHTMAP_ON removed: terrain detail shaders are unused, avoids variant explosion when lightmap variants are kept
-            #pragma multi_compile_fog
-            #pragma multi_compile _ DEBUG_DISPLAY
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fog
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ DEBUG_DISPLAY
 
             #pragma vertex TerrainLitVertex
             #pragma fragment TerrainLitForwardFragment
@@ -59,18 +59,18 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
 
             // -------------------------------------
             // Universal Pipeline keywords
-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX //_ADDITIONAL_LIGHTS
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX //_ADDITIONAL_LIGHTS
             //#pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
-            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
-            #pragma multi_compile _ _MIXED_LIGHTING_SUBTRACTIVE
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ _MIXED_LIGHTING_SUBTRACTIVE
 
             // -------------------------------------
             // Unity defined keywords
-            #pragma multi_compile _ DIRLIGHTMAP_COMBINED
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile _ DIRLIGHTMAP_COMBINED
             // [Port] LIGHTMAP_ON removed: terrain detail shaders are unused, avoids variant explosion when lightmap variants are kept
-            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
-            #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
 
             #include "Assets/ShaderPackages/Universal/ShaderLibrary/Core.hlsl"
             #include "Assets/ShaderPackages/Universal/ShaderLibrary/Lighting.hlsl"
@@ -186,7 +186,7 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
 
             //--------------------------------------
             // GPU Instancing
-            #pragma multi_compile_instancing
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_instancing
 
             #include "Assets/ShaderPackages/Universal/Shaders/UnlitInput.hlsl"
             #include "Assets/ShaderPackages/Universal/Shaders/DepthOnlyPass.hlsl"
@@ -207,7 +207,7 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
 
             //--------------------------------------
             // GPU Instancing
-            #pragma multi_compile_instancing
+            // [Port] removed (terrain detail shader unused; was causing huge shader variant variance): #pragma multi_compile_instancing
 
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/TerrainLitInput.hlsl"
             #include "Assets/ShaderPackages/Universal/Shaders/Terrain/TerrainLitDepthNormalsPass.hlsl"

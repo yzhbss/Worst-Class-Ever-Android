@@ -55,6 +55,8 @@ public class TouchHud : MonoBehaviour
     private HudMode _mode = HudMode.None;
     private bool _modeInit;
     private int _lastW, _lastH;
+    private int _dbgW = -1, _dbgH = -1;
+    private HudMode _dbgMode = (HudMode)(-1);
     public static string RuntimeError = "";
     public static string DebugInfo = "";
 
@@ -360,8 +362,47 @@ public class TouchHud : MonoBehaviour
         return _uiCached;
     }
 
+    private static FieldInfo _uiListField;
+    private static bool _uiListFieldChecked;
+    private static UIManager _uiListOwner;
+    private static List<UIWindow> _uiListCached;
+
+    private static List<UIWindow> GetOpenWindowList(UIManager ui)
+    {
+        if (_uiListOwner == ui && _uiListCached != null) return _uiListCached;
+        try
+        {
+            if (!_uiListFieldChecked)
+            {
+                _uiListFieldChecked = true;
+                _uiListField = typeof(UIManager).GetField("m_ShowUIList", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+            }
+            if (_uiListField != null)
+            {
+                var list = _uiListField.GetValue(ui) as List<UIWindow>;
+                if (list != null) { _uiListOwner = ui; _uiListCached = list; }
+                return list;
+            }
+        }
+        catch { }
+        return null;
+    }
+
+    // UIManager.IsUIOpen 内部用 List.Find(闭包)，每次调用都会分配闭包与委托；
+    // HUD 每帧要查十几种窗口，频繁 GC 会导致游戏里周期性卡顿。这里改为无分配遍历。
     private static bool IsUIOpen(UIManager ui, EUIWindowType type)
     {
+        if (ui == null) return false;
+        var list = GetOpenWindowList(ui);
+        if (list != null)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                var w = list[i];
+                if (w != null && w.m_WindowType == type) return true;
+            }
+            return false;
+        }
         try { return ui.IsUIOpen(type); }
         catch { return false; }
     }
@@ -446,7 +487,14 @@ public class TouchHud : MonoBehaviour
             HudMode mode = ResolveMode();
             ApplyMode(mode);
             RuntimeError = "";
-            DebugInfo = "mode=" + mode + " " + Screen.width + "x" + Screen.height;
+            // 调试字符串只在变化时重建，避免每帧字符串拼接产生 GC
+            if (mode != _dbgMode || Screen.width != _dbgW || Screen.height != _dbgH)
+            {
+                _dbgMode = mode;
+                _dbgW = Screen.width;
+                _dbgH = Screen.height;
+                DebugInfo = "mode=" + mode + " " + _dbgW + "x" + _dbgH;
+            }
 
             // 游戏中每帧强制关闭「触摸模拟鼠标」：否则划屏移动视角会被 Unity 当成按住鼠标左/右键，
             // 触发使用道具 (UseItem / UseItem2) 等动作。

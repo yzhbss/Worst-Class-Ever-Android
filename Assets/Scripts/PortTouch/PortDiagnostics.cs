@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using System.Text;
 using UnityEngine;
@@ -64,8 +65,41 @@ public class PortDiagnostics : MonoBehaviour
 
     private bool _touchDownInCorner;
 
+    // 帧卡顿探针：只记录明显卡顿（>150ms），供定位 GC / 加载尖峰
+    private float _prevRealtime;
+    private int _gc0, _gc1, _gc2;
+    private float _jankNextLog;
+
+    private void MonitorJank()
+    {
+        float now = Time.realtimeSinceStartup;
+        if (_prevRealtime <= 0f)
+        {
+            _prevRealtime = now;
+            _gc0 = GC.CollectionCount(0);
+            _gc1 = GC.CollectionCount(1);
+            _gc2 = GC.CollectionCount(2);
+            return;
+        }
+        float dt = now - _prevRealtime;
+        _prevRealtime = now;
+        int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+        int d0 = g0 - _gc0, d1 = g1 - _gc1, d2 = g2 - _gc2;
+        _gc0 = g0; _gc1 = g1; _gc2 = g2;
+        if (dt >= 0.15f && dt < 3f && Time.frameCount > 300 && now >= _jankNextLog)
+        {
+            _jankNextLog = now + 0.8f;
+            Debug.Log("[Port] 帧卡顿 dt=" + dt.ToString("0.00", CultureInfo.InvariantCulture)
+                + "s frame=" + Time.frameCount
+                + " gc+" + d0 + "/" + d1 + "/" + d2
+                + " scene=" + UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        }
+    }
+
     private void Update()
     {
+        MonitorJank();
+
         // 左上角（x 前 12%、y 顶部 12%）点一下切换
         float w = Screen.width, h = Screen.height;
         if (Input.touchCount > 0)
