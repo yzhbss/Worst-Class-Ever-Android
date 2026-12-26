@@ -213,7 +213,28 @@ public static class PortLightingRestore
             Debug.LogWarning("[Port] 光照探针恢复失败: " + ex.Message);
         }
 
+        CalmRealtimeShadows();
         Debug.Log("[Port] 烘焙光照已恢复：渲染器=" + applied + "，光照贴图=" + MainLightmapCount);
+    }
+
+    // 最高画质「阴影很深」：场景本身有烘焙光照贴图，同时主方向光还开着实时阴影；
+    // 移动端 1024 阴影贴图 + 2 级联（28m）下，自阴影/实时阴影叠加会把暗部压到死黑。
+    // 限制主方向光的实时阴影浓度（保留阴影形状），并保证最小 bias，避免自阴影条纹。
+    private static void CalmRealtimeShadows()
+    {
+        try
+        {
+            Light[] lights = UnityEngine.Object.FindObjectsOfType<Light>();
+            for (int i = 0; i < lights.Length; i++)
+            {
+                Light l = lights[i];
+                if (l == null || l.type != LightType.Directional || l.shadows == LightShadows.None) continue;
+                if (l.shadowStrength > 0.62f) l.shadowStrength = 0.62f;
+                if (l.shadowBias < 0.05f) l.shadowBias = 0.05f;
+                if (l.shadowNormalBias < 0.4f) l.shadowNormalBias = 0.4f;
+            }
+        }
+        catch { }
     }
 
     // ---------------------------------------------------------------- 布局场景
@@ -284,6 +305,7 @@ public static class PortLightingRestore
             r.realtimeLightmapIndex = -1;
             matched++;
         }
+        CalmRealtimeShadows();
         Debug.Log("[Port] 布局场景烘焙光照已恢复：scene=" + scene.name + "，渲染器=" + matched + "/" + total + "，光照贴图=" + layoutLms.Length + "，环境光=" + (info.hasAmbient ? 1 : 0));
         return true;
     }

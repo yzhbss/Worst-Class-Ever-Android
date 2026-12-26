@@ -136,11 +136,13 @@ public class SyncTransformComponet : UnitComponent
 			double num3 = snapshotTime - mLastSnapshotTime;
 			if (mLastSnapshotTime == 0.0)
 			{
-				mDelay = (mTargetDelay = num - 0.1f);
+				mDelay = (mTargetDelay = Mathf.Max(0.04f, num - 0.02f));
 			}
 			else if (num3 > 0.0 && num3 < (double)num2 * 2.0)
 			{
-				mTargetDelay = Mathf.Clamp((float)num3, num, num2) - 0.1f;
+				// 原先固定减 0.1s：15Hz 快照时 1/15-0.1 为负数 → 渲染时间超前外推，远端角色抖动/看着延迟大。
+				// 改为至少保留约一个快照间隔的稳定缓冲，只允许轻微外推。
+				mTargetDelay = Mathf.Max(0.04f, Mathf.Clamp((float)num3, num, num2) - 0.02f);
 			}
 			mLastSnapshotTime = snapshotTime;
 		}

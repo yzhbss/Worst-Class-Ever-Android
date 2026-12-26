@@ -5191,9 +5191,15 @@ public class NetManager : MonoSingletonT<NetManager>
 			{
 				kcpTransport = base.gameObject.AddComponent<KcpTransport>();
 			}
-			kcpTransport.DualMode = true;
+			// Android 移植：局域网延迟尖峰修复
+			// 1) 只用 IPv4（KCP 默认双栈绑定 IPv6Any，部分路由器/ROM 下 IPv6 UDP 路由差，会大量重传导致偶发高延迟）
+			// 2) KCP 内部 flush 间隔 10ms → 5ms，快速重传保持开启，降低手感延迟
+			kcpTransport.DualMode = false;
 			kcpTransport.port = 6565;
 			kcpTransport.Timeout = 15000;
+			kcpTransport.NoDelay = true;
+			kcpTransport.Interval = 5u;
+			kcpTransport.FastResend = 2;
 			kcpTransport.OnAwake();
 			transport = kcpTransport;
 			DebugUtil.LogI("[InitTransportPort]初始化Local传输层..");

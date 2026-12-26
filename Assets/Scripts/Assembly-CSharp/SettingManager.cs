@@ -745,11 +745,12 @@ public class SettingManager : SingletonT<SettingManager>
 		}
 		if (int.TryParse(value, out var result))
 		{
+			// Android 移植：降低阴影距离（移动端 1024 阴影贴图在 28m/2 级联下过糊过深）
 			var (shadowDistance, shadowCascadeCount) = result switch
 			{
-				0 => (28f, 2), 
-				1 => (22f, 1), 
-				_ => (16f, 1), 
+				0 => (20f, 2), 
+				1 => (15f, 1), 
+				_ => (11f, 1), 
 			};
 			CloneCurrentQualitySetting();
 			runtimeURP.shadowDistance = shadowDistance;

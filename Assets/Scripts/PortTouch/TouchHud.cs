@@ -7,9 +7,12 @@ using UnityEngine.UI;
 /// 运行时自建触屏 HUD（无需预制体、无需手工摆 UI）。
 ///
 /// 显示规则（按当前 UI 状态自动切换）：
-///   · 游戏内 BattleMain 且没有被菜单/设置盖住  → 显示虚拟摇杆 + 动作键
-///   · 主菜单（Login 主界面 / 房间内 Menu）      → 只显示可拖动的「名」悬浮窗
-///   · 设置 / 暂停 / 房间设置 / 大厅等界面       → 全部隐藏，不抢任何点击
+///   · 游戏内 BattleMain（或正在考试答题）且没有被菜单/设置盖住 → 显示虚拟摇杆 + 动作键
+///   · 主菜单（Login 主界面 / 房间内 Menu）                    → 只显示可拖动的「名」悬浮窗
+///   · 设置 / 暂停 / 房间设置 / 大厅等界面                      → 全部隐藏，不抢任何点击
+///
+/// 外观：深色半透明玻璃圆 + 按功能分组的彩色描边 + 白色标签（带投影）。
+/// 布局：左下摇杆，右下/右侧拇指区按大小分层排列；全部用短边单位定位，任意宽高比不重叠。
 /// </summary>
 public class TouchHud : MonoBehaviour
 {
@@ -19,6 +22,9 @@ public class TouchHud : MonoBehaviour
         Game = 1,
         MainMenu = 2
     }
+
+    private const int CornerRightBottom = 0;
+    private const int CornerRightTop = 1;
 
     [Header("手感")]
     [Tooltip("拖动多少像素算一次视角增量，1 = 与鼠标 1:1")]
@@ -31,9 +37,9 @@ public class TouchHud : MonoBehaviour
     [Tooltip("同时写入桥接状态，供 ReadActionButton 轮询（跳跃/道具/冲刺等）")]
     public bool pollButtons = true;
 
-    [Header("布局（屏幕比例，左下为 0,0）")]
-    public Vector2 stickCenter = new Vector2(0.135f, 0.235f);
-    public float stickRadiusRatio = 0.115f;   // 相对屏幕短边
+    [Header("布局（摇杆中心 = 短边倍数；按钮位置 = 距所选角的短边倍数）")]
+    public Vector2 stickCenter = new Vector2(0.185f, 0.240f);
+    public float stickRadiusRatio = 0.112f;
     [Tooltip("「名」悬浮窗默认位置（屏幕比例），拖动后会记住上次位置")]
     public Vector2 floatNamePos = new Vector2(0.075f, 0.520f);
     public float floatNameRadius = 0.050f;    // 相对屏幕短边
@@ -43,6 +49,14 @@ public class TouchHud : MonoBehaviour
 
     // 按钮按下后多久确认是「按住」（期间手指移动超过阈值则改判为划屏转视角、不触发按钮）
     private const float PendingConfirmTime = 0.07f;
+
+    // 配色：按功能分组，一眼区分
+    private static readonly Color AccentPrimary = new Color(1.00f, 0.64f, 0.34f);   // 跳 —— 暖橙
+    private static readonly Color AccentAction = new Color(0.42f, 0.82f, 1.00f);    // 道具 / 投掷 / 互动 —— 天蓝
+    private static readonly Color AccentMove = new Color(0.56f, 0.95f, 0.72f);      // 冲刺 / 蹲 —— 薄荷绿
+    private static readonly Color AccentExtra = new Color(0.78f, 0.70f, 1.00f);     // 道具2 / 表情 —— 淡紫
+    private static readonly Color AccentTool = new Color(1.00f, 0.88f, 0.42f);      // 手电 —— 暖黄
+    private static readonly Color AccentMenu = new Color(0.86f, 0.90f, 0.96f);      // 菜单 —— 灰白
 
     private Canvas _canvas;
     private RectTransform _root, _floatRoot;
@@ -60,6 +74,11 @@ public class TouchHud : MonoBehaviour
     public static string RuntimeError = "";
     public static string DebugInfo = "";
 
+    private bool _isTeacher;
+    private float _teacherCheckAt;
+    private static FieldInfo _umField;
+    private static bool _umFieldChecked;
+
     private readonly List<Btn> _buttons = new List<Btn>();
     private readonly Dictionary<int, Vector2> _lookFingers = new Dictionary<int, Vector2>();
     private int _stickFinger = -1;
@@ -72,10 +91,16 @@ public class TouchHud : MonoBehaviour
         public bool hold;              // true = 按住生效（冲刺/蹲/蓄力），false = 单击
         public bool floating;          // true = 可拖动悬浮窗（只在主菜单显示，松手未拖动才算点击）
         public System.Action onClick;  // 非空 = 功能键，不映射游戏输入
-        public Vector2 pos;            // 屏幕比例
+        public Vector2 pos;            // 普通按钮：距角落的短边倍数；悬浮窗：屏幕比例
         public float r;                // 半径（相对短边）
+        public int corner;             // 0=右下角 1=右上角
+        public bool teacherOnly;       // 仅本地玩家是老师时显示（手电）
+        public Color accent;
         public RectTransform rt;
-        public Image img;
+        public RectTransform fillRt;
+        public Image ring;
+        public Image fill;
+        public Text text;
         public int finger = -1;
         public bool pressed;
         public float pressTime;
@@ -131,69 +156,103 @@ public class TouchHud : MonoBehaviour
         _root = canvasGo.GetComponent<RectTransform>();
         _floatRoot = _root;
 
-        _stickBase = NewImage("StickBase", _root, _ring, new Color(1f, 1f, 1f, 0.18f), out _stickBaseImg);
-        _stickKnob = NewImage("StickKnob", _root, _circle, new Color(1f, 1f, 1f, 0.42f), out _stickKnobImg);
+        // 摇杆：淡蓝描边 + 深色内底 + 亮色摇杆帽
+        _stickBase = NewImage("StickBase", _root, _ring, new Color(0.55f, 0.82f, 1f, 0.46f), out _stickBaseImg);
+        Image stickPad;
+        var padRt = NewImage("StickPad", _stickBase, _circle, new Color(0.05f, 0.09f, 0.15f, 0.30f), out stickPad);
+        padRt.anchorMin = padRt.anchorMax = new Vector2(0.5f, 0.5f);
+        padRt.pivot = new Vector2(0.5f, 0.5f);
+        padRt.anchoredPosition = Vector2.zero;
+        padRt.sizeDelta = new Vector2(100f, 100f);   // Rebuild 里按底板尺寸缩放
+        stickPad.name = "StickPad";
+        _stickKnob = NewImage("StickKnob", _root, _circle, new Color(0.90f, 0.97f, 1f, 0.62f), out _stickKnobImg);
     }
 
     private void BuildButtons()
     {
-        AddBtn(eCmdType.Jump, "跳", false, new Vector2(0.862f, 0.180f), 0.078f);
-        AddBtn(eCmdType.Sprint, "冲刺", true, new Vector2(0.772f, 0.108f), 0.055f);
-        AddBtn(eCmdType.Crawl, "蹲", true, new Vector2(0.946f, 0.300f), 0.054f);
-        AddBtn(eCmdType.Interect1, "互动", false, new Vector2(0.726f, 0.248f), 0.055f);
-        AddBtn(eCmdType.UseItem, "道具", true, new Vector2(0.868f, 0.352f), 0.060f);
+        // 右下主操作区（按短边倍数距右下角）：大键在外/靠拇指，小键环绕
+        AddBtn(eCmdType.Jump, "跳", false, 0.255f, 0.175f, 0.072f, AccentPrimary, CornerRightBottom, false);
+        AddBtn(eCmdType.UseItem, "道具", true, 0.420f, 0.300f, 0.058f, AccentAction, CornerRightBottom, false);
+        AddBtn(eCmdType.ThrowItem, "投掷", false, 0.085f, 0.310f, 0.050f, AccentAction, CornerRightBottom, false);
+        AddBtn(eCmdType.Interect1, "互动", false, 0.330f, 0.430f, 0.050f, AccentAction, CornerRightBottom, false);
+        AddBtn(eCmdType.Sprint, "冲刺", true, 0.600f, 0.150f, 0.048f, AccentMove, CornerRightBottom, false);
+        AddBtn(eCmdType.Crawl, "蹲", true, 0.575f, 0.455f, 0.045f, AccentMove, CornerRightBottom, false);
         // 鼠标右键动作（使用道具2）：原触屏 HUD 缺失该键，导致右键动作在手机上无法触发
-        AddBtn(eCmdType.UseItem2, "道具2", true, new Vector2(0.868f, 0.505f), 0.055f);
-        AddBtn(eCmdType.ThrowItem, "投掷", false, new Vector2(0.952f, 0.452f), 0.052f);
+        AddBtn(eCmdType.UseItem2, "道具2", true, 0.115f, 0.155f, 0.046f, AccentExtra, CornerRightBottom, false);
         // 表情轮盘：按住 → Down 打开；拖动 = 鼠标位置改方向；松开 → Release 确认选中项
-        AddBtn(eCmdType.ShowAnimations, "表情", true, new Vector2(0.752f, 0.420f), 0.050f);
-        AddBtn(eCmdType.UIEscape, "菜单", false, new Vector2(0.952f, 0.900f), 0.040f);
+        AddBtn(eCmdType.ShowAnimations, "表情", true, 0.105f, 0.555f, 0.046f, AccentExtra, CornerRightBottom, false);
+        // 手电筒（仅老师可见）：老师长按/点击切换手电开关
+        AddBtn(eCmdType.ToggleFlashlight, "手电", false, 0.390f, 0.585f, 0.046f, AccentTool, CornerRightBottom, true);
+        AddBtn(eCmdType.UIEscape, "菜单", false, 0.085f, 0.085f, 0.038f, AccentMenu, CornerRightTop, false);
 
         // 「名」：主菜单专属悬浮窗，可拖动，位置记到 PlayerPrefs
         AddFloat("名", NicknamePanel.Open, LoadFloatPos(floatNamePos), floatNameRadius);
     }
 
-    private void AddBtn(eCmdType cmd, string label, bool hold, Vector2 pos, float r)
+    private void AddBtn(eCmdType cmd, string label, bool hold, float ox, float oy, float r, Color accent, int corner, bool teacherOnly)
     {
-        Image img;
-        var rt = NewImage("Btn_" + cmd, _root, _circle, new Color(1f, 1f, 1f, 0.16f), out img);
-        AddLabel(rt, label);
-        _buttons.Add(new Btn { cmd = cmd, label = label, hold = hold, pos = pos, r = r, rt = rt, img = img });
+        RectTransform fillRt;
+        Image ringImg, fillImg;
+        var rt = NewBtnVisual("Btn_" + cmd, _ring, accent, out ringImg, out fillImg, out fillRt);
+        var txt = AddLabel(rt, label);
+        _buttons.Add(new Btn
+        {
+            cmd = cmd, label = label, hold = hold, pos = new Vector2(ox, oy), r = r, corner = corner,
+            teacherOnly = teacherOnly, accent = accent, rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt
+        });
+        SetBtnVisual(_buttons[_buttons.Count - 1], false);
     }
 
     /// <summary>悬浮窗：可拖动、只在主菜单出现的功能键。</summary>
     private void AddFloat(string label, System.Action onClick, Vector2 pos, float r)
     {
-        Image img;
-        var rt = NewImage("Float_" + label, _root, _ring, new Color(1f, 1f, 1f, 0.22f), out img);
+        RectTransform fillRt;
+        Image ringImg, fillImg;
+        var rt = NewBtnVisual("Float_" + label, _ring, Color.white, out ringImg, out fillImg, out fillRt);
         rt.SetAsLastSibling();
-        img.color = new Color(1f, 1f, 1f, 0.30f);
-        img.raycastTarget = true;   // 主画布 Raycaster 只让悬浮窗吃掉点击
-        AddLabel(rt, label);
-        _buttons.Add(new Btn
+        ringImg.raycastTarget = true;   // 主画布 Raycaster 只让悬浮窗吃掉点击
+        var txt = AddLabel(rt, label);
+        var b = new Btn
         {
-            label = label,
-            onClick = onClick,
-            floating = true,
-            pos = pos,
-            r = r,
-            rt = rt,
-            img = img
-        });
+            label = label, onClick = onClick, floating = true, pos = pos, r = r,
+            rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt, accent = Color.white
+        };
+        _buttons.Add(b);
+        SetBtnVisual(b, false);
     }
 
-    private static void AddLabel(RectTransform rt, string label)
+    private RectTransform NewBtnVisual(string name, Sprite ringSprite, Color accent, out Image ringImg, out Image fillImg, out RectTransform fillRt)
+    {
+        var rt = NewImage(name, _root, ringSprite, accent, out ringImg);
+        fillRt = NewImage(name + "_fill", rt, _circle, new Color(0.06f, 0.08f, 0.12f, 0.56f), out fillImg);
+        fillRt.anchorMin = fillRt.anchorMax = new Vector2(0.5f, 0.5f);
+        fillRt.pivot = new Vector2(0.5f, 0.5f);
+        fillRt.anchoredPosition = Vector2.zero;
+        fillRt.sizeDelta = new Vector2(84f, 84f);   // Rebuild 里按按钮尺寸缩放
+        return rt;
+    }
+
+    private static Text AddLabel(RectTransform rt, string label)
     {
         var textGo = new GameObject("Label", typeof(RectTransform));
         textGo.transform.SetParent(rt, false);
+        var lrt = textGo.GetComponent<RectTransform>();
+        lrt.anchorMin = lrt.anchorMax = new Vector2(0.5f, 0.5f);
+        lrt.pivot = new Vector2(0.5f, 0.5f);
+        lrt.anchoredPosition = Vector2.zero;
+        lrt.sizeDelta = new Vector2(100f, 100f);
         var t = textGo.AddComponent<Text>();
         t.text = label;
         t.font = UiFont;
         t.alignment = TextAnchor.MiddleCenter;
-        t.color = new Color(1f, 1f, 1f, 0.9f);
+        t.color = new Color(1f, 1f, 1f, 0.94f);
         t.raycastTarget = false;
         t.horizontalOverflow = HorizontalWrapMode.Overflow;
         t.verticalOverflow = VerticalWrapMode.Overflow;
+        var sh = textGo.AddComponent<Shadow>();
+        sh.effectColor = new Color(0f, 0f, 0f, 0.65f);
+        sh.effectDistance = new Vector2(0f, -2f);
+        return t;
     }
 
     private static Font _uiFont;
@@ -256,7 +315,10 @@ public class TouchHud : MonoBehaviour
                 float d = Vector2.Distance(new Vector2(x, y), new Vector2(c, c));
                 float a = Mathf.Clamp01(outer - d);
                 if (ring) a *= Mathf.Clamp01(d - inner);
-                px[y * size + x] = new Color32(255, 255, 255, (byte)(a * 255));
+                // 描边稍微提亮外缘，圆环更有立体感
+                float shade = ring ? Mathf.Lerp(0.82f, 1f, Mathf.InverseLerp(inner, outer, d)) : 1f;
+                byte v = (byte)(shade * 255f);
+                px[y * size + x] = new Color32(v, v, v, (byte)(a * 255));
             }
         tex.SetPixels32(px);
         tex.Apply();
@@ -265,6 +327,11 @@ public class TouchHud : MonoBehaviour
 
     // ---------------------------------------------------------------- 布局
 
+    private Vector2 StickCenter
+    {
+        get { return new Vector2(_unit * stickCenter.x, _unit * stickCenter.y); }
+    }
+
     private void Rebuild()
     {
         _lastW = Screen.width;
@@ -272,15 +339,30 @@ public class TouchHud : MonoBehaviour
         _unit = Mathf.Min(_lastW, _lastH);
 
         float sr = _unit * stickRadiusRatio;
-        Vector2 sc = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+        Vector2 sc = StickCenter;
         Place(_stickBase, sc, sr * 2f);
         Place(_stickKnob, sc, sr * 0.92f);
+        var pad = _stickBase.Find("StickPad") as RectTransform;
+        if (pad != null) pad.sizeDelta = new Vector2(sr * 2f * 0.88f, sr * 2f * 0.88f);
 
         for (int i = 0; i < _buttons.Count; i++)
         {
             var b = _buttons[i];
-            Vector2 c = new Vector2(b.pos.x * Screen.width, b.pos.y * Screen.height);
-            Place(b.rt, c, _unit * b.r * 2f);
+            Vector2 c;
+            if (b.floating)
+            {
+                c = new Vector2(b.pos.x * Screen.width, b.pos.y * Screen.height);
+            }
+            else if (b.corner == CornerRightTop)
+            {
+                c = new Vector2(Screen.width - b.pos.x * _unit, Screen.height - b.pos.y * _unit);
+            }
+            else
+            {
+                c = new Vector2(Screen.width - b.pos.x * _unit, b.pos.y * _unit);
+            }
+            float size = _unit * b.r * 2f;
+            Place(b.rt, c, size);
             if (b.floating)
             {
                 ClampFloat(b, c);
@@ -288,10 +370,15 @@ public class TouchHud : MonoBehaviour
                                     b.rt.anchoredPosition.y / Mathf.Max(1, Screen.height));
             }
 
+            if (b.fillRt != null) b.fillRt.sizeDelta = new Vector2(size * 0.86f, size * 0.86f);
             var label = b.rt.Find("Label") as RectTransform;
-            if (label != null) label.sizeDelta = b.rt.sizeDelta;
-            var txt = b.rt.GetComponentInChildren<Text>();
-            if (txt != null) txt.fontSize = Mathf.RoundToInt(_unit * b.r * 0.66f);
+            if (label != null) label.sizeDelta = new Vector2(size, size);
+            if (b.text != null)
+            {
+                int len = b.label != null ? b.label.Length : 1;
+                float k = len >= 3 ? 0.45f : (len == 2 ? 0.64f : 0.72f);
+                b.text.fontSize = Mathf.Max(10, Mathf.RoundToInt(_unit * b.r * k));
+            }
         }
 
         _lookArea = new Rect(Screen.width * 0.42f, 0f,
@@ -444,6 +531,12 @@ public class TouchHud : MonoBehaviour
 
         bool battle = IsUIOpen(ui, EUIWindowType.BattleMain);
 
+        // 考试答题：正在看试卷/写字时游戏会 SetPlayerInputFrozen(true)（CanReadGameplayInput=false），
+        // 但答题本身要用道具(写)/投掷/跳/蹲/菜单这些按键（ExamPaperView.Tick 读 TouchInputBridge）。
+        // 所以答题期间无视输入冻结，保持 HUD 与按键显示、可触摸。
+        if (ExamPaperView.IsViewingPaper && !AnyBlocker(ui, EUIWindowType.None))
+            return HudMode.Game;
+
         // 游戏内：BattleMain 存在，且没有暂停/设置/弹窗盖在上面
         if (battle)
         {
@@ -466,6 +559,31 @@ public class TouchHud : MonoBehaviour
         return HudMode.None;
     }
 
+    /// <summary>只读方式拿 UnitManager，避免触发 MonoSingletonT 的懒创建。</summary>
+    private void RefreshTeacherState()
+    {
+        if (Time.unscaledTime < _teacherCheckAt) return;
+        _teacherCheckAt = Time.unscaledTime + 0.35f;
+        bool teacher = false;
+        try
+        {
+            if (!_umFieldChecked)
+            {
+                _umFieldChecked = true;
+                _umField = typeof(MonoSingletonT<UnitManager>).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
+            }
+            var um = (_umField != null) ? _umField.GetValue(null) as UnitManager : null;
+            var lp = (um != null) ? um.localPlayer : null;
+            teacher = lp != null && lp.IsTeacher;
+        }
+        catch { teacher = false; }
+        if (teacher != _isTeacher)
+        {
+            _isTeacher = teacher;
+            _modeInit = false;   // 让 ApplyMode 重新应用按钮可见性
+        }
+    }
+
     // ---------------------------------------------------------------- 每帧
 
     private void Update()
@@ -484,16 +602,18 @@ public class TouchHud : MonoBehaviour
                 return;
             }
 
+            RefreshTeacherState();
             HudMode mode = ResolveMode();
             ApplyMode(mode);
             RuntimeError = "";
             // 调试字符串只在变化时重建，避免每帧字符串拼接产生 GC
-            if (mode != _dbgMode || Screen.width != _dbgW || Screen.height != _dbgH)
+            if (mode != _dbgMode || Screen.width != _dbgW || Screen.height != _dbgH || _lastTeacherDbg != _isTeacher)
             {
                 _dbgMode = mode;
                 _dbgW = Screen.width;
                 _dbgH = Screen.height;
-                DebugInfo = "mode=" + mode + " " + _dbgW + "x" + _dbgH;
+                _lastTeacherDbg = _isTeacher;
+                DebugInfo = "mode=" + mode + " " + _dbgW + "x" + _dbgH + " teacher=" + _isTeacher;
             }
 
             // 游戏中每帧强制关闭「触摸模拟鼠标」：否则划屏移动视角会被 Unity 当成按住鼠标左/右键，
@@ -517,6 +637,8 @@ public class TouchHud : MonoBehaviour
             try { ApplyMode(HudMode.None); } catch { }
         }
     }
+
+    private bool _lastTeacherDbg;
 
     private void ApplyMode(HudMode mode)
     {
@@ -542,7 +664,7 @@ public class TouchHud : MonoBehaviour
         for (int i = 0; i < _buttons.Count; i++)
         {
             var b = _buttons[i];
-            bool show = b.floating ? showFloat : showActions;
+            bool show = b.floating ? showFloat : (showActions && (!b.teacherOnly || _isTeacher));
             if (b.rt != null && b.rt.gameObject.activeSelf != show) b.rt.gameObject.SetActive(show);
             if (!show)
             {
@@ -550,7 +672,7 @@ public class TouchHud : MonoBehaviour
                 {
                     b.finger = -1;
                     b.dragged = false;
-                    SetBtnAlpha(b, 0.30f);
+                    SetBtnVisual(b, false);
                 }
                 else
                 {
@@ -566,8 +688,7 @@ public class TouchHud : MonoBehaviour
             TouchInputBridge.ReleaseAll();
             TouchInputBridge.HasPointerPosition = false;
             BroadcastMove();
-            if (_stickKnob != null)
-                _stickKnob.anchoredPosition = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+            if (_stickKnob != null) _stickKnob.anchoredPosition = StickCenter;
         }
     }
 
@@ -665,7 +786,7 @@ public class TouchHud : MonoBehaviour
                     b.dragged = false;
                     b.dragStartTouch = pos;
                     b.dragStartPos = b.rt.anchoredPosition;
-                    SetBtnAlpha(b, 0.48f);
+                    SetBtnVisual(b, true);
                 }
                 else
                 {
@@ -684,7 +805,7 @@ public class TouchHud : MonoBehaviour
         if (_mode != HudMode.Game) return;
 
         // 2) 摇杆
-        Vector2 sc = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+        Vector2 sc = StickCenter;
         if (_stickFinger < 0 && Vector2.Distance(pos, sc) <= _unit * stickRadiusRatio * 1.5f)
         {
             _stickFinger = id;
@@ -752,7 +873,7 @@ public class TouchHud : MonoBehaviour
         {
             _stickFinger = -1;
             TouchInputBridge.MoveVector = Vector2.zero;
-            _stickKnob.anchoredPosition = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+            _stickKnob.anchoredPosition = StickCenter;
             BroadcastMove();
         }
 
@@ -768,7 +889,7 @@ public class TouchHud : MonoBehaviour
                 bool wasDrag = b.dragged;
                 b.finger = -1;
                 b.dragged = false;
-                SetBtnAlpha(b, 0.30f);
+                SetBtnVisual(b, false);
                 if (wasDrag) SaveFloatPos(b);
                 else if (b.onClick != null) b.onClick();
                 return;
@@ -787,7 +908,7 @@ public class TouchHud : MonoBehaviour
 
     private void UpdateStick(Vector2 pos)
     {
-        Vector2 sc = new Vector2(stickCenter.x * Screen.width, stickCenter.y * Screen.height);
+        Vector2 sc = StickCenter;
         float radius = _unit * stickRadiusRatio;
         Vector2 d = pos - sc;
         if (d.magnitude > radius) d = d.normalized * radius;
@@ -817,9 +938,22 @@ public class TouchHud : MonoBehaviour
         im.TouchBroadcastAxis(eCmdType.RotateCameraY, y * scale);
     }
 
-    private void SetBtnAlpha(Btn b, float a)
+    /// <summary>按钮视觉状态：常态深色玻璃 + 彩色描边；按下整键提亮、描边加满。</summary>
+    private void SetBtnVisual(Btn b, bool pressed)
     {
-        if (b.img != null) b.img.color = new Color(1f, 1f, 1f, a);
+        if (b == null) return;
+        Color accent = b.floating ? Color.white : b.accent;
+        float ringA = pressed ? 0.98f : (b.floating ? 0.50f : 0.72f);
+        float fillA = pressed ? 0.86f : (b.floating ? 0.40f : 0.58f);
+        if (b.ring != null) b.ring.color = new Color(accent.r, accent.g, accent.b, ringA);
+        if (b.fill != null)
+        {
+            Color fillBase = pressed
+                ? Color.Lerp(new Color(0.08f, 0.10f, 0.14f), accent, 0.58f)
+                : new Color(0.055f, 0.075f, 0.11f);
+            b.fill.color = new Color(fillBase.r, fillBase.g, fillBase.b, fillA);
+        }
+        if (b.text != null) b.text.color = new Color(1f, 1f, 1f, pressed ? 1f : 0.94f);
     }
 
     /// <summary>菜单键在游戏内应派发 eCmdType.Menu（暂停菜单），在界面上应派发 UIEscape（返回）。</summary>
@@ -833,7 +967,7 @@ public class TouchHud : MonoBehaviour
     {
         b.pressed = true;
         b.pressTime = Time.unscaledTime;
-        SetBtnAlpha(b, 0.42f);
+        SetBtnVisual(b, true);
 
         if (b.IsAction) return;   // 功能键不映射游戏输入
 
@@ -856,7 +990,7 @@ public class TouchHud : MonoBehaviour
         bool action = b.IsAction;
         b.pressed = false;
         b.finger = -1;
-        SetBtnAlpha(b, action ? 0.20f : 0.16f);
+        SetBtnVisual(b, false);
 
         if (action)
         {

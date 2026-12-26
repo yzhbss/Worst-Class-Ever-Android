@@ -112,6 +112,28 @@ public class AnimationComponent : UnitComponent
 		base.OnBindObj(obj);
 		ReleaseCrawlGrip();
 		animator = obj.GetComponentInChildren<Animator>(includeInactive: true);
+		animatorRetryAt = 0f;
+		animatorRetryLogged = false;
+		if (animator != null)
+		{
+			// Android 移植：强制 AlwaysAnimate 防止包围盒剔除导致角色停帧；
+			// 若控制器缺失/未初始化，尝试修复并 Rebind（男老师模型出现过整套动画不播）。
+			try
+			{
+				animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+				if (animator.runtimeAnimatorController == null)
+				{
+					TryFixRuntimeController(animator, obj.gameObject);
+				}
+				if (animator.runtimeAnimatorController != null && !animator.isInitialized)
+				{
+					animator.Rebind();
+				}
+			}
+			catch (System.Exception)
+			{
+			}
+		}
 		HasArtPen = false;
 		sentParameters.Clear();
 		sentSpeed = null;
@@ -127,6 +149,51 @@ public class AnimationComponent : UnitComponent
 			componentInChildren.BindUnit(base.owner);
 		}
 		ApplyPendingParameters();
+	}
+
+	private float animatorRetryAt;
+
+	private bool animatorRetryLogged;
+
+	private static readonly Dictionary<string, RuntimeAnimatorController> s_ctrlCache = new Dictionary<string, RuntimeAnimatorController>();
+
+	/// <summary>Animator 的 runtimeAnimatorController 丢失时，从已加载资源里按模型名找控制器兜底。</summary>
+	private static void TryFixRuntimeController(Animator target, GameObject model)
+	{
+		if (target == null || model == null) return;
+		string modelName = model.name;
+		string ctrlName = null;
+		if (modelName.IndexOf("Teacher2", System.StringComparison.OrdinalIgnoreCase) >= 0) ctrlName = "TeacherAnim2";
+		else if (modelName.IndexOf("Teacher", System.StringComparison.OrdinalIgnoreCase) >= 0) ctrlName = "TeacherAnim";
+		else if (modelName.IndexOf("Player", System.StringComparison.OrdinalIgnoreCase) >= 0) ctrlName = "PlayerAnim";
+		if (ctrlName == null) return;
+		RuntimeAnimatorController ctrl;
+		if (!s_ctrlCache.TryGetValue(ctrlName, out ctrl) || ctrl == null)
+		{
+			RuntimeAnimatorController[] all = Resources.FindObjectsOfTypeAll<RuntimeAnimatorController>();
+			for (int i = 0; i < all.Length; i++)
+			{
+				if (all[i] != null && all[i].name == ctrlName) { ctrl = all[i]; break; }
+			}
+			if (ctrl == null)
+			{
+				foreach (AssetBundle b in AssetBundle.GetAllLoadedAssetBundles())
+				{
+					if (b == null) continue;
+					RuntimeAnimatorController[] arr;
+					try { arr = b.LoadAllAssets<RuntimeAnimatorController>(); }
+					catch { arr = null; }
+					if (arr == null) continue;
+					for (int j = 0; j < arr.Length; j++)
+					{
+						if (arr[j] != null && arr[j].name == ctrlName) { ctrl = arr[j]; break; }
+					}
+					if (ctrl != null) break;
+				}
+			}
+			s_ctrlCache[ctrlName] = ctrl;
+		}
+		if (ctrl != null) target.runtimeAnimatorController = ctrl;
 	}
 
 	public override void OnDisBindObj(ObjectModel obj)
@@ -252,6 +319,31 @@ public class AnimationComponent : UnitComponent
 
 	public override void OnUpdate(float dt)
 	{
+		if (animator != null && !animator.isInitialized && Time.unscaledTime >= animatorRetryAt)
+		{
+			animatorRetryAt = Time.unscaledTime + 1f;
+			try
+			{
+				if (animator.runtimeAnimatorController == null && base.owner != null && base.owner.model != null)
+				{
+					TryFixRuntimeController(animator, base.owner.model.gameObject);
+				}
+				if (animator.runtimeAnimatorController != null)
+				{
+					animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+					animator.Rebind();
+					animator.Update(0f);
+					if (!animatorRetryLogged)
+					{
+						animatorRetryLogged = true;
+						Debug.Log("[Port] Animator 重新绑定: " + animator.name + " ctrl=" + animator.runtimeAnimatorController.name + " initialized=" + animator.isInitialized);
+					}
+				}
+			}
+			catch (System.Exception)
+			{
+			}
+		}
 		ApplyPendingParameters();
 		if (animator == null || !animator.isInitialized || holdItemLayer < 0)
 		{
