@@ -33,7 +33,7 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
             // -------------------------------------
             // Unity defined keywords
             #pragma multi_compile _ DIRLIGHTMAP_COMBINED
-            #pragma multi_compile _ LIGHTMAP_ON
+            // [Port] LIGHTMAP_ON removed: terrain detail shaders are unused, avoids variant explosion when lightmap variants are kept
             #pragma multi_compile_fog
             #pragma multi_compile _ DEBUG_DISPLAY
 
@@ -68,7 +68,7 @@ Shader "Hidden/TerrainEngine/Details/UniversalPipeline/Vertexlit"
             // -------------------------------------
             // Unity defined keywords
             #pragma multi_compile _ DIRLIGHTMAP_COMBINED
-            #pragma multi_compile _ LIGHTMAP_ON
+            // [Port] LIGHTMAP_ON removed: terrain detail shaders are unused, avoids variant explosion when lightmap variants are kept
             #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
             #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
 

@@ -34,6 +34,8 @@ public static class PortLightingRestore
     private sealed class LayoutSceneData
     {
         public string bundleName;
+        public bool hasAmbient;
+        public UnityEngine.Rendering.SphericalHarmonicsL2 ambient;
         public readonly Dictionary<string, Entry> entries = new Dictionary<string, Entry>(StringComparer.Ordinal);
     }
 
@@ -259,6 +261,14 @@ public static class PortLightingRestore
         }
         LightmapSettings.lightmaps = data;
 
+        // 布局场景的 RenderSettings.m_AmbientMode=Custom 依赖 LightingData 里的烘焙环境光探针；
+        // 缺 LightingData 时未覆盖到的角落会发黑，这里从 @scene 行恢复其 27 个 SH 系数。
+        if (info.hasAmbient)
+        {
+            try { RenderSettings.ambientProbe = info.ambient; }
+            catch (Exception ex) { Debug.LogWarning("[Port] 布局场景环境光恢复失败: " + ex.Message); }
+        }
+
         int matched = 0;
         int total = 0;
         foreach (Renderer r in CollectRenderers(scene))
@@ -274,7 +284,7 @@ public static class PortLightingRestore
             r.realtimeLightmapIndex = -1;
             matched++;
         }
-        Debug.Log("[Port] 布局场景烘焙光照已恢复：scene=" + scene.name + "，渲染器=" + matched + "/" + total + "，光照贴图=" + layoutLms.Length);
+        Debug.Log("[Port] 布局场景烘焙光照已恢复：scene=" + scene.name + "，渲染器=" + matched + "/" + total + "，光照贴图=" + layoutLms.Length + "，环境光=" + (info.hasAmbient ? 1 : 0));
         return true;
     }
 
@@ -475,6 +485,12 @@ public static class PortLightingRestore
                 if (p.Length < 3) continue;
                 var info = new LayoutSceneData();
                 info.bundleName = p[2];
+                if (p.Length >= 30)
+                {
+                    bool ok;
+                    var sh = ParseAmbient(p, 3, out ok);
+                    if (ok) { info.ambient = sh; info.hasAmbient = true; }
+                }
                 map[p[1]] = info;
                 continue;
             }
