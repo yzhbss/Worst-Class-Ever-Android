@@ -42,56 +42,49 @@ Shader "LZWShader/SSScandle" {
 		_Cuxi ("溶解粗细", Range(0, 1)) = 0
 		[HDR] _outCol ("溶解边缘色", Vector) = (1,1,1,1)
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType"="Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+	// 运行时自建实现：主贴图 + 卡通光照 + 蜡烛 SSS 透光与菲涅尔（原占位纯白）。
+	SubShader {
+		Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
+		Pass {
+			Tags { "LightMode" = "SRPDefaultUnlit" }
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
-
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-			float4 _MainTex_ST;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-				float2 uv : TEXCOORD0;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float2 uv : TEXCOORD0;
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			#include "UnityCG.cginc"
+			sampler2D _MainTex, _EmissionMap, _OcclusionMap;
+			float4 _MainTex_ST, _BaseColor, _SSScol, _EmissionColor, _FresnelCol;
+			float _ShadowArea, _ShadowSmooth, _isSSS, _SSSIntensity, _isFresnel, _FresnelPow, _Cutoff, _Disapear;
+			struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; float3 normal : NORMAL; };
+			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float3 worldPos : TEXCOORD1; float3 worldNormal : TEXCOORD2; float3 localPos : TEXCOORD3; };
+			v2f vert(appdata v) {
+				v2f o;
+				o.pos = UnityObjectToClipPos(v.vertex);
+				o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+				o.worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
+				o.worldNormal = UnityObjectToWorldNormal(v.normal);
+				o.localPos = v.vertex.xyz;
+				return o;
 			}
-
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-
-			struct Fragment_Stage_Input
-			{
-				float2 uv : TEXCOORD0;
-			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy);
+			fixed4 frag(v2f i) : SV_Target {
+				fixed4 tex = tex2D(_MainTex, i.uv);
+				clip(tex.a - _Cutoff * 0.05);
+				clip(_Disapear - 0.001);
+				float3 n = normalize(i.worldNormal);
+				float3 l = normalize(_WorldSpaceLightPos0.xyz);
+				float ndl = dot(n, l) * 0.5 + 0.5;
+				float shade = smoothstep(_ShadowArea - _ShadowSmooth, _ShadowArea + _ShadowSmooth, ndl);
+				fixed3 base = tex.rgb * _BaseColor.rgb * lerp(0.62, 1.0, shade);
+				float3 viewDir = normalize(_WorldSpaceCameraPos - i.worldPos);
+				float back = pow(saturate(dot(-l, -n)), 2.0);
+				float grad = saturate((i.localPos.y - 0.0) / max(0.001, 1.0));
+				base += _SSScol.rgb * back * _SSSIntensity * _isSSS * (0.35 + 0.65 * grad) * 0.35;
+				float fresnel = pow(1.0 - saturate(dot(n, viewDir)), max(0.2, _FresnelPow));
+				base += _FresnelCol.rgb * fresnel * 0.25 * _isFresnel;
+				base += tex2D(_EmissionMap, i.uv).rgb * _EmissionColor.rgb;
+				return fixed4(saturate(base), tex.a * _BaseColor.a);
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
-	Fallback "Universal Render Pipeline/Lit"
+	Fallback Off
 }
