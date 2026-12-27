@@ -192,8 +192,8 @@ public class TouchHud : MonoBehaviour
         // 微机室电脑专用方向键（坐下操作电脑时显示）：直接注入 Move* 轴，等价于键盘 WASD
         AddBtn(eCmdType.MoveForward, "↑", true, 0.235f, 0.375f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveForward);
         AddBtn(eCmdType.MoveBack, "↓", true, 0.235f, 0.165f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveBack);
-        AddBtn(eCmdType.MoveLeft, "←", true, 0.115f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveLeft);
-        AddBtn(eCmdType.MoveRight, "→", true, 0.355f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveRight);
+        AddBtn(eCmdType.MoveLeft, "←", true, 0.355f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveLeft);
+        AddBtn(eCmdType.MoveRight, "→", true, 0.115f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveRight);
         AddBtn(eCmdType.Interect1, "确定", false, 0.235f, 0.555f, 0.046f, AccentPrimary, CornerRightBottom, false, true, eCmdType.Direct);
         AddBtn(eCmdType.ThrowItem, "退出", false, 0.450f, 0.415f, 0.044f, AccentMenu, CornerRightBottom, false, true, eCmdType.Direct);
 
