@@ -1,44 +1,36 @@
 Shader "WCE/TeacherExhaustion" {
 	Properties {
 		_Shape ("Shape: 0 streak, 1 sweat", Float) = 0
+	
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+	// 运行时自建实现（AssetRipper 导出为纯白占位，会导致贴图丢失/白模）。
+	SubShader {
+		Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
+		ZWrite On
+		Cull Back
+		Pass {
+			Tags { "LightMode" = "SRPDefaultUnlit" }
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
+			#include "UnityCG.cginc"
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
+			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+			v2f vert(appdata v) {
+				v2f o;
+				o.pos = UnityObjectToClipPos(v.vertex);
+				o.uv = v.uv;
+				return o;
 			}
-
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+			fixed4 frag(v2f i) : SV_Target {
+				float2 uv = i.uv;
+				fixed4 col = fixed4(1.0, 1.0, 1.0, 1.0);
+				col.a = 1.0;
+				return col;
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
+	Fallback "Diffuse"
 }

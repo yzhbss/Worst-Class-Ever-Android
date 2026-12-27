@@ -48,59 +48,45 @@ Shader "Bus/Scenery Dither Lit" {
 		[HideInInspector] [NoScaleOffset] unity_Lightmaps ("unity_Lightmaps", 2DArray) = "" {}
 		[HideInInspector] [NoScaleOffset] unity_LightmapsInd ("unity_LightmapsInd", 2DArray) = "" {}
 		[HideInInspector] [NoScaleOffset] unity_ShadowMasks ("unity_ShadowMasks", 2DArray) = "" {}
+	
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType"="Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+	// 运行时自建实现（AssetRipper 导出为纯白占位，会导致贴图丢失/白模）。
+	SubShader {
+		Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
+		ZWrite [_ZWrite]
+		Cull [_Cull]
+		Pass {
+			Tags { "LightMode" = "SRPDefaultUnlit" }
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
+			#include "UnityCG.cginc"
+			sampler2D _BaseMap;
+			float4 _BaseMap_ST;
+			float4 _BaseColor;
+			sampler2D _EmissionMap;
+			float4 _EmissionColor;
+			float _Cutoff;
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-			float4 _MainTex_ST;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-				float2 uv : TEXCOORD0;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float2 uv : TEXCOORD0;
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.uv = (input.uv.xy * _MainTex_ST.xy) + _MainTex_ST.zw;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
+			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+			v2f vert(appdata v) {
+				v2f o;
+				o.pos = UnityObjectToClipPos(v.vertex);
+				o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
+				return o;
 			}
-
-			Texture2D<float4> _MainTex;
-			SamplerState sampler_MainTex;
-			float4 _Color;
-
-			struct Fragment_Stage_Input
-			{
-				float2 uv : TEXCOORD0;
-			};
-
-			float4 frag(Fragment_Stage_Input input) : SV_TARGET
-			{
-				return _MainTex.Sample(sampler_MainTex, input.uv.xy) * _Color;
+			fixed4 frag(v2f i) : SV_Target {
+				float2 uv = i.uv;
+				fixed4 col = tex2D(_BaseMap, uv);
+				col.rgb *= _BaseColor.rgb;
+				col.a *= _BaseColor.a;
+				col.rgb += tex2D(_EmissionMap, uv).rgb * _EmissionColor.rgb;
+				clip(col.a - _Cutoff);
+				return col;
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
-	Fallback "Hidden/Universal Render Pipeline/FallbackError"
-	//CustomEditor "UnityEditor.Rendering.Universal.ShaderGUI.LitShader"
+	Fallback "Diffuse"
 }

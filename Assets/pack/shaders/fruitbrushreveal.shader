@@ -69,6 +69,12 @@ Shader "Huajia/Fruit Brush Reveal" {
 
 				float3 paperColor = float3(0.965, 0.958, 0.940);
 
+				// 动态画布 / 捣蛋道具预览：_BaseMap 已被 SetCanvas 换成完整画面，直接显示
+				if (_UsePaperUV > 0.5) {
+					float3 res = lerp(paperColor, water.rgb, saturate(water.a)) * _BaseColor.rgb;
+					return fixed4(res, 1.0);
+				}
+
 				// 线稿层：透明底黑线 -> 纸 + 线稿；不透明白底图也可直接使用
 				float3 sketchColor = lerp(paperColor, sketch.rgb, saturate(sketch.a));
 

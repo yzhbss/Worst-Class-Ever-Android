@@ -15,7 +15,7 @@ using UnityEngine.Networking;
 /// </summary>
 public class PortBundleBootstrap : MonoBehaviour
 {
-    private const string BundleVersion = "v120-android-5";
+    private const string BundleVersion = "v120-android-6";
     private const int Workers = 4;
 
     // 构建产物中的全部资源包名（605 个），与 AndroidBuilder 重建出的包一一对应
@@ -70,7 +70,9 @@ public class PortBundleBootstrap : MonoBehaviour
         bool needExtract = true;
         try
         {
-            if (File.Exists(marker))
+            // 版本升级后 .ready 内容必须匹配当前 BundleVersion，否则旧解压目录里的旧着色器/贴图会一直被复用，
+            // 导致新 APK 里重做的资源（例如画室画作）不生效。
+            if (File.Exists(marker) && string.Equals(File.ReadAllText(marker).Trim(), BundleVersion, StringComparison.Ordinal))
             {
                 _done = s_names.Length;
                 needExtract = false;
@@ -121,7 +123,7 @@ public class PortBundleBootstrap : MonoBehaviour
 
         if (string.IsNullOrEmpty(_error))
         {
-            try { File.WriteAllText(marker, "ok"); }
+            try { File.WriteAllText(marker, BundleVersion); }
             catch (Exception e) { Debug.LogWarning("[Port] 写标记失败：" + e.Message); }
             Debug.Log("[Port] 资源包解压完成：" + _done + " 个 -> " + _root);
         }

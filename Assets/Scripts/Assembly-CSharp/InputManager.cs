@@ -1073,7 +1073,12 @@ public class InputManager : MonoSingletonT<InputManager>
 
 	private void BroadcastAxisInput(eCmdType commandType, float delta)
 	{
-		if (UIPopRebindView2.InKeyBinding || (FrozedPlayerInput && !IsAxisAllowedWhilePlayerInputFrozen(commandType)))
+		// 触屏注入的电脑方向键（WASD 等价轴）：坐在微机室电脑前即使玩家移动输入被冻结，
+		// 也要把 Move* 轴送进 MsgCenter 供 StudentComputerControlComponent 消费；考试答题时仍严格拦截。
+		bool allowTouchComputerAxis = IsTouchInjectedAxis && !ExamPaperView.IsViewingPaper
+			&& commandType >= eCmdType.MoveForward && commandType <= eCmdType.MoveLeft;
+		if (UIPopRebindView2.InKeyBinding
+			|| (FrozedPlayerInput && !IsAxisAllowedWhilePlayerInputFrozen(commandType) && !allowTouchComputerAxis))
 		{
 			return;
 		}

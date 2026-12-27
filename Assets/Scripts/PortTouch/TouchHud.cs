@@ -76,6 +76,8 @@ public class TouchHud : MonoBehaviour
 
     private bool _isTeacher;
     private float _teacherCheckAt;
+    private bool _atComputer;
+    private float _computerCheckAt;
     private static FieldInfo _umField;
     private static bool _umFieldChecked;
 
@@ -95,6 +97,8 @@ public class TouchHud : MonoBehaviour
         public float r;                // 半径（相对短边）
         public int corner;             // 0=右下角 1=右上角
         public bool teacherOnly;       // 仅本地玩家是老师时显示（手电）
+        public bool computerOnly;      // 仅坐在微机室电脑前显示（方向键/确定/退出）
+        public eCmdType axisCmd;       // 非 Direct 时按住持续注入该移动轴（等价键盘 WASD）
         public Color accent;
         public RectTransform rt;
         public RectTransform fillRt;
@@ -170,35 +174,45 @@ public class TouchHud : MonoBehaviour
 
     private void BuildButtons()
     {
-        // 右下主操作区（按短边倍数距右下角）：大键在外/靠拇指，小键环绕
-        AddBtn(eCmdType.Jump, "跳", false, 0.255f, 0.175f, 0.072f, AccentPrimary, CornerRightBottom, false);
-        AddBtn(eCmdType.UseItem, "道具", true, 0.420f, 0.300f, 0.058f, AccentAction, CornerRightBottom, false);
-        AddBtn(eCmdType.ThrowItem, "投掷", false, 0.085f, 0.310f, 0.050f, AccentAction, CornerRightBottom, false);
-        AddBtn(eCmdType.Interect1, "互动", false, 0.330f, 0.430f, 0.050f, AccentAction, CornerRightBottom, false);
-        AddBtn(eCmdType.Sprint, "冲刺", true, 0.600f, 0.150f, 0.048f, AccentMove, CornerRightBottom, false);
-        AddBtn(eCmdType.Crawl, "蹲", true, 0.575f, 0.455f, 0.045f, AccentMove, CornerRightBottom, false);
+        // 右下主操作区（收紧为紧凑的拇指扇形）：大键靠拇指、小键紧凑环绕
+        AddBtn(eCmdType.Jump, "跳", false, 0.235f, 0.165f, 0.068f, AccentPrimary, CornerRightBottom, false, false, eCmdType.Direct);
+        AddBtn(eCmdType.UseItem, "道具", true, 0.365f, 0.245f, 0.056f, AccentAction, CornerRightBottom, false, false, eCmdType.Direct);
+        AddBtn(eCmdType.ThrowItem, "投掷", false, 0.090f, 0.260f, 0.050f, AccentAction, CornerRightBottom, false, false, eCmdType.Direct);
+        AddBtn(eCmdType.Interect1, "互动", false, 0.250f, 0.355f, 0.050f, AccentAction, CornerRightBottom, false, false, eCmdType.Direct);
+        AddBtn(eCmdType.Sprint, "冲刺", true, 0.470f, 0.140f, 0.046f, AccentMove, CornerRightBottom, false, false, eCmdType.Direct);
+        AddBtn(eCmdType.Crawl, "蹲", true, 0.435f, 0.380f, 0.044f, AccentMove, CornerRightBottom, false, false, eCmdType.Direct);
         // 鼠标右键动作（使用道具2）：原触屏 HUD 缺失该键，导致右键动作在手机上无法触发
-        AddBtn(eCmdType.UseItem2, "道具2", true, 0.115f, 0.155f, 0.046f, AccentExtra, CornerRightBottom, false);
+        AddBtn(eCmdType.UseItem2, "道具2", true, 0.115f, 0.115f, 0.044f, AccentExtra, CornerRightBottom, false, false, eCmdType.Direct);
         // 表情轮盘：按住 → Down 打开；拖动 = 鼠标位置改方向；松开 → Release 确认选中项
-        AddBtn(eCmdType.ShowAnimations, "表情", true, 0.105f, 0.555f, 0.046f, AccentExtra, CornerRightBottom, false);
+        AddBtn(eCmdType.ShowAnimations, "表情", true, 0.105f, 0.415f, 0.044f, AccentExtra, CornerRightBottom, false, false, eCmdType.Direct);
         // 手电筒（仅老师可见）：老师长按/点击切换手电开关
-        AddBtn(eCmdType.ToggleFlashlight, "手电", false, 0.390f, 0.585f, 0.046f, AccentTool, CornerRightBottom, true);
-        AddBtn(eCmdType.UIEscape, "菜单", false, 0.085f, 0.085f, 0.038f, AccentMenu, CornerRightTop, false);
+        AddBtn(eCmdType.ToggleFlashlight, "手电", false, 0.305f, 0.470f, 0.044f, AccentTool, CornerRightBottom, true, false, eCmdType.Direct);
+        AddBtn(eCmdType.UIEscape, "菜单", false, 0.080f, 0.080f, 0.038f, AccentMenu, CornerRightTop, false, false, eCmdType.Direct);
+
+        // 微机室电脑专用方向键（坐下操作电脑时显示）：直接注入 Move* 轴，等价于键盘 WASD
+        AddBtn(eCmdType.MoveForward, "↑", true, 0.235f, 0.375f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveForward);
+        AddBtn(eCmdType.MoveBack, "↓", true, 0.235f, 0.165f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveBack);
+        AddBtn(eCmdType.MoveLeft, "←", true, 0.115f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveLeft);
+        AddBtn(eCmdType.MoveRight, "→", true, 0.355f, 0.270f, 0.052f, AccentAction, CornerRightBottom, false, true, eCmdType.MoveRight);
+        AddBtn(eCmdType.Interect1, "确定", false, 0.235f, 0.555f, 0.046f, AccentPrimary, CornerRightBottom, false, true, eCmdType.Direct);
+        AddBtn(eCmdType.ThrowItem, "退出", false, 0.450f, 0.415f, 0.044f, AccentMenu, CornerRightBottom, false, true, eCmdType.Direct);
 
         // 「名」：主菜单专属悬浮窗，可拖动，位置记到 PlayerPrefs
         AddFloat("名", NicknamePanel.Open, LoadFloatPos(floatNamePos), floatNameRadius);
     }
 
-    private void AddBtn(eCmdType cmd, string label, bool hold, float ox, float oy, float r, Color accent, int corner, bool teacherOnly)
+    private void AddBtn(eCmdType cmd, string label, bool hold, float ox, float oy, float r, Color accent, int corner,
+                        bool teacherOnly, bool computerOnly, eCmdType axisCmd)
     {
         RectTransform fillRt;
         Image ringImg, fillImg;
-        var rt = NewBtnVisual("Btn_" + cmd, _ring, accent, out ringImg, out fillImg, out fillRt);
+        var rt = NewBtnVisual("Btn_" + label + "_" + cmd, _ring, accent, out ringImg, out fillImg, out fillRt);
         var txt = AddLabel(rt, label);
         _buttons.Add(new Btn
         {
             cmd = cmd, label = label, hold = hold, pos = new Vector2(ox, oy), r = r, corner = corner,
-            teacherOnly = teacherOnly, accent = accent, rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt
+            teacherOnly = teacherOnly, computerOnly = computerOnly, axisCmd = axisCmd,
+            accent = accent, rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt
         });
         SetBtnVisual(_buttons[_buttons.Count - 1], false);
     }
@@ -531,6 +545,10 @@ public class TouchHud : MonoBehaviour
 
         bool battle = IsUIOpen(ui, EUIWindowType.BattleMain);
 
+        // 微机室电脑：坐到电脑前时即使 gm 规则切到 UI，也必须保持方向键 HUD 可见
+        if (_atComputer && !AnyBlocker(ui, EUIWindowType.None))
+            return HudMode.Game;
+
         // 考试答题：正在看试卷/写字时游戏会 SetPlayerInputFrozen(true)（CanReadGameplayInput=false），
         // 但答题本身要用道具(写)/投掷/跳/蹲/菜单这些按键（ExamPaperView.Tick 读 TouchInputBridge）。
         // 所以答题期间无视输入冻结，保持 HUD 与按键显示、可触摸。
@@ -560,11 +578,8 @@ public class TouchHud : MonoBehaviour
     }
 
     /// <summary>只读方式拿 UnitManager，避免触发 MonoSingletonT 的懒创建。</summary>
-    private void RefreshTeacherState()
+    private Unit GetLocalPlayerSafe()
     {
-        if (Time.unscaledTime < _teacherCheckAt) return;
-        _teacherCheckAt = Time.unscaledTime + 0.35f;
-        bool teacher = false;
         try
         {
             if (!_umFieldChecked)
@@ -573,14 +588,44 @@ public class TouchHud : MonoBehaviour
                 _umField = typeof(MonoSingletonT<UnitManager>).GetField("_instance", BindingFlags.Static | BindingFlags.NonPublic);
             }
             var um = (_umField != null) ? _umField.GetValue(null) as UnitManager : null;
-            var lp = (um != null) ? um.localPlayer : null;
-            teacher = lp != null && lp.IsTeacher;
+            return (um != null) ? um.localPlayer : null;
         }
-        catch { teacher = false; }
+        catch { return null; }
+    }
+
+    private void RefreshTeacherState()
+    {
+        if (Time.unscaledTime < _teacherCheckAt) return;
+        _teacherCheckAt = Time.unscaledTime + 0.35f;
+        var lp = GetLocalPlayerSafe();
+        bool teacher = lp != null && lp.IsTeacher;
         if (teacher != _isTeacher)
         {
             _isTeacher = teacher;
             _modeInit = false;   // 让 ApplyMode 重新应用按钮可见性
+        }
+    }
+
+    /// <summary>本地学生坐到微机室电脑前时切换到方向键键位，输入直接注入 Move* 轴。</summary>
+    private void RefreshComputerState()
+    {
+        if (Time.unscaledTime < _computerCheckAt) return;
+        _computerCheckAt = Time.unscaledTime + 0.25f;
+        bool atComputer = false;
+        var lp = GetLocalPlayerSafe();
+        if (lp != null)
+        {
+            try
+            {
+                var comp = lp.GetComponent<StudentComputerControlComponent>();
+                atComputer = comp != null && comp.currentComputer != null;
+            }
+            catch { atComputer = false; }
+        }
+        if (atComputer != _atComputer)
+        {
+            _atComputer = atComputer;
+            _modeInit = false;
         }
     }
 
@@ -603,6 +648,7 @@ public class TouchHud : MonoBehaviour
             }
 
             RefreshTeacherState();
+            RefreshComputerState();
             HudMode mode = ResolveMode();
             ApplyMode(mode);
             RuntimeError = "";
@@ -629,6 +675,20 @@ public class TouchHud : MonoBehaviour
 
             // 摇杆按住期间每帧广播一次移动轴，驱动 InputComponent.GetAxisInput 读取 MoveVector
             if (mode == HudMode.Game && _stickFinger >= 0) BroadcastMove();
+            // 电脑方向键按住期间每帧注入对应 Move* 轴，等价于键盘 WASD
+            if (mode == HudMode.Game && _atComputer)
+            {
+                var imAxis = InputManager.Instance;
+                if (imAxis != null)
+                {
+                    for (int i = 0; i < _buttons.Count; i++)
+                    {
+                        var b = _buttons[i];
+                        if (b.computerOnly && b.pressed && b.axisCmd != eCmdType.Direct)
+                            imAxis.TouchBroadcastAxis(b.axisCmd, 1f);
+                    }
+                }
+            }
         }
         catch (System.Exception e)
         {
@@ -664,7 +724,8 @@ public class TouchHud : MonoBehaviour
         for (int i = 0; i < _buttons.Count; i++)
         {
             var b = _buttons[i];
-            bool show = b.floating ? showFloat : (showActions && (!b.teacherOnly || _isTeacher));
+            bool show = b.floating ? showFloat
+                : (showActions && (!b.teacherOnly || _isTeacher) && (b.computerOnly ? _atComputer : !_atComputer));
             if (b.rt != null && b.rt.gameObject.activeSelf != show) b.rt.gameObject.SetActive(show);
             if (!show)
             {
@@ -971,6 +1032,12 @@ public class TouchHud : MonoBehaviour
 
         if (b.IsAction) return;   // 功能键不映射游戏输入
 
+        if (b.axisCmd != eCmdType.Direct && InputManager.Instance != null)
+        {
+            InputManager.Instance.TouchBroadcastAxis(b.axisCmd, 1f);
+            return;
+        }
+
         eCmdType cmd = CmdOf(b);
         if (pollButtons) TouchInputBridge.SetButton(cmd.ToString(), true);
         if (sendMessages && InputManager.Instance != null)
@@ -995,6 +1062,13 @@ public class TouchHud : MonoBehaviour
         if (action)
         {
             if (fire && b.onClick != null) b.onClick();
+            return;
+        }
+
+        if (b.axisCmd != eCmdType.Direct)
+        {
+            if (sendMessages && InputManager.Instance != null)
+                InputManager.Instance.TouchBroadcastAxis(b.axisCmd, 0f);
             return;
         }
 

@@ -6,44 +6,47 @@ Shader "WorstClassEver/Blackboard Writing" {
 		_WritingProgress ("Progress", Range(0, 1)) = 0
 		_WritingOpacity ("Opacity", Range(0, 1)) = 1
 		_WritingEdge ("Reveal Softness", Range(0.001, 0.05)) = 0.005
+	
 	}
-	//DummyShaderTextExporter
-	SubShader{
-		Tags { "RenderType" = "Opaque" }
-		LOD 200
-
-		Pass
-		{
-			HLSLPROGRAM
+	// 运行时自建实现（AssetRipper 导出为纯白占位，会导致贴图丢失/白模）。
+	SubShader {
+		Tags { "RenderType" = "Opaque" "Queue" = "Geometry" }
+		ZWrite On
+		Cull Back
+		Pass {
+			Tags { "LightMode" = "SRPDefaultUnlit" }
+			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
+			#include "UnityCG.cginc"
+			sampler2D _BaseMap;
+			float4 _BaseMap_ST;
+			float4 _BaseColor;
+			float _Cutoff;
+			float _WritingProgress;
+			float _WritingOpacity;
+			float _WritingEdge;
 
-			float4x4 unity_ObjectToWorld;
-			float4x4 unity_MatrixVP;
-
-			struct Vertex_Stage_Input
-			{
-				float4 pos : POSITION;
-			};
-
-			struct Vertex_Stage_Output
-			{
-				float4 pos : SV_POSITION;
-			};
-
-			Vertex_Stage_Output vert(Vertex_Stage_Input input)
-			{
-				Vertex_Stage_Output output;
-				output.pos = mul(unity_MatrixVP, mul(unity_ObjectToWorld, input.pos));
-				return output;
+			struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
+			struct v2f { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; };
+			v2f vert(appdata v) {
+				v2f o;
+				o.pos = UnityObjectToClipPos(v.vertex);
+				o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
+				return o;
 			}
-
-			float4 frag(Vertex_Stage_Output input) : SV_TARGET
-			{
-				return float4(1.0, 1.0, 1.0, 1.0); // RGBA
+			fixed4 frag(v2f i) : SV_Target {
+				float2 uv = i.uv;
+				fixed4 col = tex2D(_BaseMap, uv);
+				col.rgb *= _BaseColor.rgb;
+				col.a *= _BaseColor.a;
+				float shown = 1.0 - smoothstep(_WritingProgress - _WritingEdge, _WritingProgress + _WritingEdge, uv.x);
+				col.a *= shown * _WritingOpacity;
+				clip(col.a - _Cutoff);
+				return col;
 			}
-
-			ENDHLSL
+			ENDCG
 		}
 	}
+	Fallback "Diffuse"
 }
