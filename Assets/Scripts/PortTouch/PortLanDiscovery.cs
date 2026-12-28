@@ -16,7 +16,8 @@ public class PortLanDiscovery : MonoBehaviour
 {
     public const int DiscoveryPort = 47777;
 
-    private const string Magic = "WCELAN1";
+    // WCELAN2：广播附带客户端版本号与「游戏中」状态；旧版 WCELAN1 客户端无法解析，天然隔离
+    private const string Magic = "WCELAN2";
     private const float BeaconInterval = 0.8f;
     private const float RoomTtlSeconds = 4.5f;
 
@@ -26,6 +27,7 @@ public class PortLanDiscovery : MonoBehaviour
         public string Name;
         public int Players;
         public int MaxPlayers;
+        public bool InGame;
         public DateTime LastSeenUtc;
     }
 
@@ -34,9 +36,16 @@ public class PortLanDiscovery : MonoBehaviour
     private static readonly Dictionary<string, LanRoom> s_Rooms = new Dictionary<string, LanRoom>();
 
     private static volatile bool s_HostActive;
+    private static volatile bool s_HostInGame;
     private static string s_HostName = "";
     private static int s_HostPlayers = 1;
     private static int s_HostMaxPlayers = 8;
+
+    /// <summary>由 NetManager.SetRoomStarted 调用，标记本房是否已进入游戏（房间列表显示「游戏中」）。</summary>
+    public static void SetHostInGame(bool inGame)
+    {
+        s_HostInGame = inGame;
+    }
 
     private static Thread s_BeaconThread;
     private static Thread s_ListenThread;
@@ -60,11 +69,11 @@ public class PortLanDiscovery : MonoBehaviour
     private void Update()
     {
         bool localMode = GameRoot.Inst != null && GameRoot.Inst.NetworkType == ENetworkType.Local;
+        // 游戏中场景也要继续广播，这样房间列表才会显示「游戏中」标志而不是让房间消失
         bool hosting = localMode
             && NetworkServer.active
             && NetworkServer.localConnection != null
-            && MonoSingletonT<RoomManager>.IsSingletonActive()
-            && MonoSingletonT<RoomManager>.Instance.IsReadyForJoin;
+            && MonoSingletonT<RoomManager>.IsSingletonActive();
 
         if (!hosting)
         {
@@ -77,8 +86,9 @@ public class PortLanDiscovery : MonoBehaviour
             roomName = MonoSingletonT<NetManager>.Instance.RoomName;
 
         var rm = MonoSingletonT<RoomManager>.Instance;
-        int players = (rm.CurrentRoom != null) ? Mathf.Max(1, rm.CurrentRoom.PlayerCount) : 1;
+        int players = (rm.CurrentRoom != null) ? Mathf.Max(1, rm.CurrentRoom.PlayerCount) : Mathf.Max(1, s_HostPlayers);
         int maxPlayers = Mathf.Max(1, rm.PlayerLimit);
+        if (maxPlayers <= 1) maxPlayers = Mathf.Max(1, s_HostMaxPlayers);
 
         lock (s_BeaconLock)
         {
@@ -127,13 +137,16 @@ public class PortLanDiscovery : MonoBehaviour
 
                 string name;
                 int players, maxPlayers;
+                bool inGame;
                 lock (s_BeaconLock)
                 {
                     name = s_HostName ?? "";
                     players = s_HostPlayers;
                     maxPlayers = s_HostMaxPlayers;
+                    inGame = s_HostInGame;
                 }
-                string payload = Magic + "|" + Convert.ToBase64String(Encoding.UTF8.GetBytes(name))
+                string payload = Magic + "|" + PortVersion.VersionIndex + "|" + (inGame ? "1" : "0")
+                    + "|" + Convert.ToBase64String(Encoding.UTF8.GetBytes(name))
                     + "|" + players + "|" + maxPlayers;
                 byte[] data = Encoding.UTF8.GetBytes(payload);
 
@@ -240,11 +253,15 @@ public class PortLanDiscovery : MonoBehaviour
         {
             string text = Encoding.UTF8.GetString(data);
             string[] parts = text.Split('|');
-            if (parts.Length < 4 || parts[0] != Magic) return;
-            string name = Encoding.UTF8.GetString(Convert.FromBase64String(parts[1]));
+            // WCELAN2|版本|游戏中|Base64房间名|人数|上限；拒绝旧版与版本号不匹配的广播
+            if (parts.Length < 6 || parts[0] != Magic) return;
+            int version;
+            if (!int.TryParse(parts[1], out version) || version != PortVersion.VersionIndex) return;
+            bool inGame = parts[2] == "1";
+            string name = Encoding.UTF8.GetString(Convert.FromBase64String(parts[3]));
             int players, maxPlayers;
-            if (!int.TryParse(parts[2], out players)) players = 1;
-            if (!int.TryParse(parts[3], out maxPlayers)) maxPlayers = 8;
+            if (!int.TryParse(parts[4], out players)) players = 1;
+            if (!int.TryParse(parts[5], out maxPlayers)) maxPlayers = 8;
             if (players < 0) players = 0;
             if (maxPlayers <= 0) maxPlayers = 8;
             string ip = sender.ToString();
@@ -257,6 +274,7 @@ public class PortLanDiscovery : MonoBehaviour
                     Name = string.IsNullOrWhiteSpace(name) ? ip : name,
                     Players = players,
                     MaxPlayers = maxPlayers,
+                    InGame = inGame,
                     LastSeenUtc = DateTime.UtcNow
                 };
             }
@@ -308,7 +326,7 @@ public class PortLanDiscovery : MonoBehaviour
             RoomCode = r.Ip,
             Name = r.Name,
             JoinCode = "LC_" + r.Ip,
-            Status = LobbyRoomStatus.Ready,
+            Status = r.InGame ? LobbyRoomStatus.Running : LobbyRoomStatus.Ready,
             Visibility = LobbyRoomVisibility.Public,
             PlayerCount = (uint)players,
             MaxPlayers = (uint)maxPlayers,

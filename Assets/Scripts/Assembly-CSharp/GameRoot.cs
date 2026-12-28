@@ -138,9 +138,19 @@ public class GameRoot : MonoBehaviour
 		Inst = this;
 		// Android 移植：场景里 NetworkType 原为 Steam，强制改为局域网模式，避免任何 Steam 校验
 		NetworkType = ENetworkType.Local;
+		// 版本隔离：覆盖场景里的旧 VersionIndex 130，让旧版客户端无法进入新版本房间
+		VersionIndex = PortVersion.VersionIndex;
+		VersionID = PortVersion.VersionTag;
+		// 发行版关闭全部诊断日志与后台采样，清理历史诊断文件
+		EnableLog = false;
+		mGameplayCpuLog = false;
+		mTraceRoomRules = false;
+		mReportExceptions = false;
+		mNetworkQualityLog = NetworkQualityLog.Level.Off;
+		PortVersion.CleanupDiagnosticLogs();
 		ApplyDiagnosticOptions(Environment.GetCommandLineArgs());
-		DebugUtil.LogAllow = EnableLog;
-		GameplayPerformanceLog.Tick(mGameplayCpuLog && DebugUtil.IsLogEnabled);
+		DebugUtil.LogAllow = false;
+		GameplayPerformanceLog.Tick(false);
 		if (GetComponent<RuntimeDebugPanel>() == null)
 		{
 			base.gameObject.AddComponent<RuntimeDebugPanel>();
@@ -182,29 +192,9 @@ public class GameRoot : MonoBehaviour
 
 	private void ApplyDiagnosticOptions(string[] arguments)
 	{
-		NetworkLogLevel = mNetworkQualityLog;
-		TraceRoomRules = mTraceRoomRules;
-		for (int i = 0; i < arguments.Length; i++)
-		{
-			switch (arguments[i])
-			{
-			case "--network-log=off":
-				NetworkLogLevel = NetworkQualityLog.Level.Off;
-				break;
-			case "--network-log=basic":
-				NetworkLogLevel = NetworkQualityLog.Level.Basic;
-				break;
-			case "--network-log=detailed":
-				NetworkLogLevel = NetworkQualityLog.Level.Detailed;
-				break;
-			case "--room-rule-trace=on":
-				TraceRoomRules = true;
-				break;
-			case "--room-rule-trace=off":
-				TraceRoomRules = false;
-				break;
-			}
-		}
+		// Android 移植：发行版一律关闭网络质量采样与房间规则追踪，避免后台持续写盘
+		NetworkLogLevel = NetworkQualityLog.Level.Off;
+		TraceRoomRules = false;
 	}
 
 	protected void Start()
@@ -431,7 +421,6 @@ public class GameRoot : MonoBehaviour
 	private static void SetInitError(string name, Exception ex)
 	{
 		DebugInitError = name + ": " + ex.GetType().Name + ": " + ex.Message;
-		Debug.LogWarning("[Port] 初始化步骤失败（继续）: " + DebugInitError + "\n" + ex.StackTrace);
 	}
 
 	private static void TryStep(string name, Action action)

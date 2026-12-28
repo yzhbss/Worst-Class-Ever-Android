@@ -107,7 +107,6 @@ public class PortBundleBootstrap : MonoBehaviour
         }
         catch (Exception e)
         {
-            Debug.LogError("[Port] 资源包引导异常：" + e);
             Done();
             yield break;
         }
@@ -124,12 +123,10 @@ public class PortBundleBootstrap : MonoBehaviour
         if (string.IsNullOrEmpty(_error))
         {
             try { File.WriteAllText(marker, BundleVersion); }
-            catch (Exception e) { Debug.LogWarning("[Port] 写标记失败：" + e.Message); }
-            Debug.Log("[Port] 资源包解压完成：" + _done + " 个 -> " + _root);
+            catch (Exception e) { }
         }
         else
         {
-            Debug.LogError("[Port] 资源包解压失败：" + _error);
         }
         Done();
     }
@@ -163,7 +160,6 @@ public class PortBundleBootstrap : MonoBehaviour
                 if (!ok)
                 {
                     string err = req.error;
-                    Debug.LogWarning("[Port] 解压失败(" + attempt + ") " + name + " : " + err);
                     TryDelete(dest);
                 }
                 req.Dispose();

@@ -336,7 +336,6 @@ public class AnimationComponent : UnitComponent
 					if (!animatorRetryLogged)
 					{
 						animatorRetryLogged = true;
-						Debug.Log("[Port] Animator 重新绑定: " + animator.name + " ctrl=" + animator.runtimeAnimatorController.name + " initialized=" + animator.isInitialized);
 					}
 				}
 			}

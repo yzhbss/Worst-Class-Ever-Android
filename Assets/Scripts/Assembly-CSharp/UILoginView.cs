@@ -1526,7 +1526,7 @@ public class UILoginView : UIWindow
 		for (int i = 0; i < mAllRoomInfos.Count; i++)
 		{
 			LobbyRoom lobbyRoom = mAllRoomInfos[i];
-			if (lobbyRoom.PlayerCount != 0 && lobbyRoom.Status == LobbyRoomStatus.Ready && (!flag2 || !BlocksManualRoomJoin(lobbyRoom)) && (text.Length <= 0 || UOSRoomUtility.GetDisplayName(lobbyRoom).IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0 || lobbyRoom.RoomUuid.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0 || (lobbyRoom.JoinCode ?? string.Empty).IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0) && (!flag3 || (flag4 && IsRoomHostedByFriend(lobbyRoom))) && IsPingAllowed(lobbyRoom, selectedPingLimit))
+			if (lobbyRoom.PlayerCount != 0 && (lobbyRoom.Status == LobbyRoomStatus.Ready || lobbyRoom.Status == LobbyRoomStatus.Running) && (!flag2 || !BlocksManualRoomJoin(lobbyRoom)) && (text.Length <= 0 || UOSRoomUtility.GetDisplayName(lobbyRoom).IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0 || lobbyRoom.RoomUuid.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0 || (lobbyRoom.JoinCode ?? string.Empty).IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0) && (!flag3 || (flag4 && IsRoomHostedByFriend(lobbyRoom))) && IsPingAllowed(lobbyRoom, selectedPingLimit))
 			{
 				if (string.Equals(GetRoomKey(lobbyRoom), b, StringComparison.OrdinalIgnoreCase))
 				{

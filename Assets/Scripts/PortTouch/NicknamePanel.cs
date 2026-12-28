@@ -622,7 +622,6 @@ public class NicknamePanel : MonoBehaviour
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning("[Port] 名字即时同步失败：" + e.Message);
         }
         return false;
     }

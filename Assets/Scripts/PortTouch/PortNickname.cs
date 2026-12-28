@@ -37,7 +37,6 @@ public static class PortNickname
             PlayerPrefs.SetString(Key, v);
             PlayerPrefs.Save();
             TryWriteFile(v);
-            Debug.Log("[Port] 昵称已设为：" + v);
         }
     }
 
@@ -52,7 +51,6 @@ public static class PortNickname
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning("[Port] 写入 nickname.txt 失败（本次仍然生效）：" + e.Message);
         }
     }
 
@@ -88,7 +86,6 @@ public static class PortNickname
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning("[Port] 读取 nickname.txt 失败：" + e.Message);
         }
 
         if (!string.IsNullOrEmpty(_cached) && Time.unscaledTime - _cacheTime < 2f) return _cached;

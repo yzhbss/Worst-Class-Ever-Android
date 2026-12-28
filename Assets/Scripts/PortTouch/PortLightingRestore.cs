@@ -68,7 +68,6 @@ public static class PortLightingRestore
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[Port] 光照恢复启动失败: " + ex.Message);
         }
     }
 
@@ -84,7 +83,7 @@ public static class PortLightingRestore
 
             bool isLayout = false;
             try { isLayout = TryApplyLayout(scene); }
-            catch (Exception ex) { Debug.LogWarning("[Port] 恢复布局光照异常: " + ex); }
+            catch (Exception ex) { }
             if (isLayout)
             {
                 Destroy(gameObject);
@@ -93,7 +92,7 @@ public static class PortLightingRestore
 
             List<KeyValuePair<Renderer, Entry>> matched = null;
             try { matched = MatchMainRenderers(scene); }
-            catch (Exception ex) { Debug.LogWarning("[Port] 扫描主场景渲染器异常: " + ex); }
+            catch (Exception ex) { }
             if (matched == null || matched.Count == 0)
             {
                 // 菜单/非 13 层场景，无需光照恢复
@@ -112,13 +111,12 @@ public static class PortLightingRestore
             }
             if (lms == null || lms[0] == null || lms[1] == null || lms[2] == null)
             {
-                Debug.LogWarning("[Port] 未找到烘焙光照贴图（依赖包 " + LightmapBundlePrefix + " 未加载？）");
                 Destroy(gameObject);
                 yield break;
             }
             s_mainLightmaps = lms;
             try { ApplyMain(matched, lms); }
-            catch (Exception ex) { Debug.LogWarning("[Port] 恢复烘焙光照异常: " + ex); }
+            catch (Exception ex) { }
             Destroy(gameObject);
         }
     }
@@ -171,7 +169,7 @@ public static class PortLightingRestore
         if (s_hasAmbient)
         {
             try { RenderSettings.ambientProbe = s_ambient; }
-            catch (Exception ex) { Debug.LogWarning("[Port] 烘焙环境光恢复失败: " + ex.Message); }
+            catch (Exception ex) { }
         }
 
         int applied = 0;
@@ -210,11 +208,9 @@ public static class PortLightingRestore
         }
         catch (Exception ex)
         {
-            Debug.LogWarning("[Port] 光照探针恢复失败: " + ex.Message);
         }
 
         CalmRealtimeShadows();
-        Debug.Log("[Port] 烘焙光照已恢复：渲染器=" + applied + "，光照贴图=" + MainLightmapCount);
     }
 
     // 最高画质「阴影很深」：场景本身有烘焙光照贴图，同时主方向光还开着实时阴影；
@@ -255,7 +251,6 @@ public static class PortLightingRestore
         Texture2D[] layoutLms = FindTexturesInBundle(hash, "Lightmap-");
         if (layoutLms == null || layoutLms.Length == 0)
         {
-            Debug.LogWarning("[Port] 布局场景光照贴图未找到：scene=" + scene.name + " bundle=" + info.bundleName);
             return true;
         }
 
@@ -287,7 +282,7 @@ public static class PortLightingRestore
         if (info.hasAmbient)
         {
             try { RenderSettings.ambientProbe = info.ambient; }
-            catch (Exception ex) { Debug.LogWarning("[Port] 布局场景环境光恢复失败: " + ex.Message); }
+            catch (Exception ex) { }
         }
 
         int matched = 0;
@@ -306,7 +301,6 @@ public static class PortLightingRestore
             matched++;
         }
         CalmRealtimeShadows();
-        Debug.Log("[Port] 布局场景烘焙光照已恢复：scene=" + scene.name + "，渲染器=" + matched + "/" + total + "，光照贴图=" + layoutLms.Length + "，环境光=" + (info.hasAmbient ? 1 : 0));
         return true;
     }
 
@@ -455,7 +449,6 @@ public static class PortLightingRestore
         TextAsset asset = Resources.Load<TextAsset>(MapResourceName);
         if (asset == null)
         {
-            Debug.LogWarning("[Port] 找不到光照映射资源 Resources/" + MapResourceName);
             return null;
         }
         var dict = new Dictionary<string, Entry>(8192, StringComparer.Ordinal);
@@ -492,7 +485,6 @@ public static class PortLightingRestore
         TextAsset asset = Resources.Load<TextAsset>(LayoutMapResourceName);
         if (asset == null)
         {
-            Debug.LogWarning("[Port] 找不到布局光照映射资源 Resources/" + LayoutMapResourceName);
             return null;
         }
         var map = new Dictionary<string, LayoutSceneData>(StringComparer.OrdinalIgnoreCase);

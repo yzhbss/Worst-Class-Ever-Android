@@ -130,7 +130,6 @@ public class SteamManager : MonoBehaviour
 		// ===== 移植补丁：移动端跳过 Steam（无客户端，避免 DllNotFound 闪退）=====
 		if (Application.platform == RuntimePlatform.Android || Application.platform == RuntimePlatform.IPhonePlayer)
 		{
-			Debug.LogWarning("[Port] Steam 在移动端不可用，跳过 SteamAPI 初始化");
 			return;
 		}
 		if (!Packsize.Test())

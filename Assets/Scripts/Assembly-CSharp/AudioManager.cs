@@ -55,7 +55,6 @@ public class AudioManager : MonoSingletonT<AudioManager>
 			{
 				// 移植补丁：总线缺失不应导致整个音频系统被判定为不可用
 				bus = default(FMOD.Studio.Bus);
-				UnityEngine.Debug.LogWarning("[Port] 音频总线不可用: " + path + " (" + ex.Message + ")");
 			}
 		}
 
@@ -115,8 +114,6 @@ public class AudioManager : MonoSingletonT<AudioManager>
 			mUnavailable = true;
 			mAllTrackers.Clear();
 			mCacheAudioInstance.Clear();
-			UnityEngine.Debug.LogWarning("[Port] 音频初始化失败，已禁用音频输出: " + ex);
-			if (ex.InnerException != null) UnityEngine.Debug.LogWarning("[Port] 音频初始化内层异常: " + ex.InnerException);
 		}
 		RegisterAction();
 	}
@@ -295,15 +292,12 @@ public class AudioManager : MonoSingletonT<AudioManager>
 		}
 		catch (Exception ex)
 		{
-			UnityEngine.Debug.LogError("[Port] FMOD StudioSystem 初始化异常: " + ex);
-			if (ex.InnerException != null) UnityEngine.Debug.LogError("[Port] FMOD 内层异常: " + ex.InnerException);
 			throw new Exception("FMOD 原生库/系统初始化失败: " + ex.Message, ex);
 		}
 		if (!RuntimeManager.IsInitialized)
 		{
 			throw new Exception("FMOD StudioSystem 未初始化");
 		}
-		UnityEngine.Debug.Log("[Port] FMOD 初始化成功，masterBank=" + RuntimeManager.HaveMasterBanksLoaded);
 		if (!RuntimeManager.HaveMasterBanksLoaded)
 		{
 			TryLoadBanksFromResources();
@@ -323,26 +317,22 @@ public class AudioManager : MonoSingletonT<AudioManager>
 		}
 		catch (Exception ex)
 		{
-			UnityEngine.Debug.LogWarning("[Port] 暂停快照不可用: " + ex.Message);
 		}
 	}
 
 	/// <summary>移植补丁：Android 上若文件路径读取 Bank 失败，则回退到 Resources 里的内置 Bank 副本。</summary>
 	private static void TryLoadBanksFromResources()
 	{
-		UnityEngine.Debug.LogWarning("[Port] Master.bank 未加载，尝试从内置 Resources 加载");
 		try
 		{
 			TextAsset stringsAsset = Resources.Load<TextAsset>("Master.strings");
 			if (stringsAsset != null)
 			{
 				RuntimeManager.LoadBank(stringsAsset);
-				UnityEngine.Debug.Log("[Port] 已从 Resources 加载 Master.strings");
 			}
 		}
 		catch (Exception ex)
 		{
-			UnityEngine.Debug.LogWarning("[Port] 从 Resources 加载 Master.strings 失败: " + ex.Message);
 		}
 		try
 		{
@@ -350,14 +340,11 @@ public class AudioManager : MonoSingletonT<AudioManager>
 			if (masterAsset != null)
 			{
 				RuntimeManager.LoadBank(masterAsset);
-				UnityEngine.Debug.Log("[Port] 已从 Resources 加载 Master");
 			}
 		}
 		catch (Exception ex)
 		{
-			UnityEngine.Debug.LogWarning("[Port] 从 Resources 加载 Master 失败: " + ex.Message);
 		}
-		UnityEngine.Debug.Log("[Port] Banks 重试加载完成，masterBank=" + RuntimeManager.HaveMasterBanksLoaded);
 	}
 
 	public void PlayOneShot(AudioEvents eventName)

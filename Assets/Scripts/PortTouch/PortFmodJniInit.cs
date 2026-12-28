@@ -30,7 +30,6 @@ public static class PortFmodJniInit
                 AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
                 if (activity == null)
                 {
-                    Debug.LogWarning("[Port] UnityPlayer.currentActivity 为空，FMOD.init 稍后重试");
                     return;
                 }
                 using (AndroidJavaClass fmodJava = new AndroidJavaClass("org.fmod.FMOD"))
@@ -39,12 +38,10 @@ public static class PortFmodJniInit
                 }
             }
             s_done = true;
-            Debug.Log("[Port] org.fmod.FMOD.init(activity) 完成");
         }
         catch (Exception ex)
         {
             s_failed = true;
-            Debug.LogError("[Port] org.fmod.FMOD.init 失败（fmod.jar 是否打入 APK？）: " + ex);
         }
 #else
         s_done = true;

@@ -44,7 +44,6 @@ public class PortAudioListener : MonoBehaviour
         if (s_listener == null)
         {
             s_listener = cam.gameObject.AddComponent<FMODUnity.StudioListener>();
-            Debug.Log("[Port] 已为主相机添加 FMOD StudioListener: " + cam.name);
         }
     }
 }

@@ -3977,6 +3977,10 @@ public class NetManager : MonoSingletonT<NetManager>
 			{
 				MonoSingletonT<SteamLobbyManager>.Instance.SetLobbyRoomStarted(started);
 			}
+			else if (GameRoot.Inst != null && GameRoot.Inst.NetworkType == ENetworkType.Local)
+			{
+				PortLanDiscovery.SetHostInGame(started);
+			}
 		}
 	}
 

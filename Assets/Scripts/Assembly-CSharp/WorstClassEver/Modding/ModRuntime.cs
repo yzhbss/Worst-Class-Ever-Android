@@ -89,6 +89,9 @@ namespace WorstClassEver.Modding
 
 		public static string StateDirectory => Path.Combine(Application.persistentDataPath, "Mods");
 
+		/// <summary>Android 可写导入目录：电脑版模组转换后的纯 JSON 覆盖包放在这里。</summary>
+		public static string InstalledDirectory => Path.Combine(StateDirectory, "Installed");
+
 		public static string ConfigDirectory => Path.Combine(StateDirectory, "Config");
 
 		public static string SelectionPath => Path.Combine(StateDirectory, "load-order.json");
@@ -545,6 +548,23 @@ namespace WorstClassEver.Modding
 			{
 				EnsureConfigurationLoaded();
 				List<ModInfo> discovered = ModCatalog.Discover(ModsDirectory, ModWorkshopClient.GetInstalledFolders(), out var localError);
+				// Android 移植：合并扫描可写导入目录，使导入转换后的 JSON 覆盖模组立即出现在列表里
+				try
+				{
+					if (Directory.Exists(InstalledDirectory) && !string.Equals(
+						Path.GetFullPath(InstalledDirectory), Path.GetFullPath(ModsDirectory), StringComparison.OrdinalIgnoreCase))
+					{
+						HashSet<string> known = new HashSet<string>(discovered.Select((ModInfo info) => Path.GetFullPath(info.DirectoryPath)), StringComparer.OrdinalIgnoreCase);
+						foreach (ModInfo imported in ModCatalog.Discover(InstalledDirectory, null))
+						{
+							if (known.Add(Path.GetFullPath(imported.DirectoryPath)))
+							{
+								discovered.Add(imported);
+							}
+						}
+					}
+				}
+				catch { }
 				if (StartupError == localDiscoveryError)
 				{
 					StartupError = null;

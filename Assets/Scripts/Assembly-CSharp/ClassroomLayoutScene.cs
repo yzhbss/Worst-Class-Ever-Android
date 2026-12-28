@@ -49,7 +49,6 @@ internal static class ClassroomLayoutScene
 			}
 			if (!string.IsNullOrEmpty(request.error))
 			{
-				Debug.LogError("[Port] 布局场景加载失败：" + path + " : " + request.error);
 				libx.Assets.UnloadScene(request);
 				request = null;
 				return default;
@@ -66,7 +65,6 @@ internal static class ClassroomLayoutScene
 			Scene loaded = FindLoadedScene(path);
 			if (!loaded.IsValid() || !loaded.isLoaded)
 			{
-				Debug.LogError("[Port] 布局场景加载后未找到已加载场景：" + path);
 				libx.Assets.UnloadScene(request);
 				request = null;
 				return default;
@@ -139,7 +137,6 @@ internal static class ClassroomLayoutScene
 				}
 				catch (Exception exception)
 				{
-					Debug.LogWarning("[Port] 卸载布局场景请求异常: " + exception.Message);
 				}
 			}
 		}

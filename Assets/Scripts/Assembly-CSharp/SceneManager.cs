@@ -104,7 +104,6 @@ public class SceneManager : MonoSingletonT<SceneManager>
 			}
 			catch (Exception ex)
 			{
-				Debug.LogWarning("[Port] 扫描程序集失败，跳过 " + assemblies[i].GetName().Name + ": " + ex.Message);
 				continue;
 			}
 			if (types == null) continue;
@@ -127,7 +126,6 @@ public class SceneManager : MonoSingletonT<SceneManager>
 				}
 				catch (Exception ex2)
 				{
-					Debug.LogWarning("[Port] 注册场景类型失败 " + type.FullName + ": " + ex2.Message);
 				}
 			}
 		}

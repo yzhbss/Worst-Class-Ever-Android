@@ -35,7 +35,6 @@ public class ClearRoomDataJob : SceneJob
 					}
 					catch (Exception e)
 					{
-						Debug.LogWarning("[Port] 清理网络状态失败（继续加载）: " + e);
 					}
 				}
 				base.CancellationToken.ThrowIfCancellationRequested();
@@ -45,7 +44,6 @@ public class ClearRoomDataJob : SceneJob
 				}
 				catch (Exception e)
 				{
-					Debug.LogWarning("[Port] 清理实体状态失败（继续加载）: " + e);
 				}
 				try
 				{
@@ -53,7 +51,6 @@ public class ClearRoomDataJob : SceneJob
 				}
 				catch (Exception e)
 				{
-					Debug.LogWarning("[Port] 清理房间规则失败（继续加载）: " + e);
 				}
 				try
 				{
@@ -61,7 +58,6 @@ public class ClearRoomDataJob : SceneJob
 				}
 				catch (Exception e)
 				{
-					Debug.LogWarning("[Port] 重置 AppFacade 失败（继续加载）: " + e);
 				}
 			}
 		}
@@ -71,7 +67,6 @@ public class ClearRoomDataJob : SceneJob
 		}
 		catch (Exception e)
 		{
-			Debug.LogWarning("[Port] 登录前清理异常（继续加载）: " + e);
 		}
 		mProgress = 1f;
 	}

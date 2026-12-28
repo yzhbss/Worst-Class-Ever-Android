@@ -82,12 +82,18 @@ public class TouchHud : MonoBehaviour
     private static bool _umFieldChecked;
 
     private readonly List<Btn> _buttons = new List<Btn>();
+    private PortCustomKeyConfig _cfg;
     private readonly Dictionary<int, Vector2> _lookFingers = new Dictionary<int, Vector2>();
     private int _stickFinger = -1;
     private int _exprFinger = -1;   // 按住「表情」键的手指：轮盘期间保持 HUD 与按键不放
 
     private class Btn
     {
+        public string id;
+        public PortCustomKeyDef customDef;   // 非空 = 悬浮窗自定义的按键
+        public float alpha = 1f;
+        public bool disabled;                // 用户在悬浮窗里隐藏了该键
+        public bool axisActive;              // 按住期间持续注入移动轴
         public eCmdType cmd;
         public string label;
         public bool hold;              // true = 按住生效（冲刺/蹲/蓄力），false = 单击
@@ -128,7 +134,17 @@ public class TouchHud : MonoBehaviour
         TouchInputBridge.Active = true;
         BuildStatic();
         BuildButtons();
+        ApplyCustomConfig();
         Rebuild();
+    }
+
+    /// <summary>悬浮窗保存自定义按键后调用，热更新 HUD 而不必重启游戏。</summary>
+    public void ReloadCustomConfig()
+    {
+        ApplyCustomConfig();
+        _modeInit = false;
+        Rebuild();
+        ApplyMode(_mode);
     }
 
     private void OnDestroy()
@@ -210,9 +226,83 @@ public class TouchHud : MonoBehaviour
         var txt = AddLabel(rt, label);
         _buttons.Add(new Btn
         {
+            id = PortCustomKeys.BuiltInId(cmd, label, corner),
             cmd = cmd, label = label, hold = hold, pos = new Vector2(ox, oy), r = r, corner = corner,
             teacherOnly = teacherOnly, computerOnly = computerOnly, axisCmd = axisCmd,
             accent = accent, rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt
+        });
+        SetBtnVisual(_buttons[_buttons.Count - 1], false);
+    }
+
+    /// <summary>按 PortCustomKeys.json 覆盖内置按键的位置/大小/透明度/显隐，并生成自定义按键。</summary>
+    private void ApplyCustomConfig()
+    {
+        _cfg = PortCustomKeys.Load();
+        var byId = new Dictionary<string, PortCustomKeyDef>(System.StringComparer.Ordinal);
+        for (int i = 0; i < _cfg.keys.Count; i++)
+        {
+            var d = _cfg.keys[i];
+            if (d != null && !string.IsNullOrEmpty(d.id)) byId[d.id] = d;
+        }
+
+        // 移除上一次生成的自定义按钮
+        for (int i = _buttons.Count - 1; i >= 0; i--)
+        {
+            var b = _buttons[i];
+            if (b.customDef == null) continue;
+            if (b.rt != null) Destroy(b.rt.gameObject);
+            _buttons.RemoveAt(i);
+        }
+
+        for (int i = 0; i < _buttons.Count; i++)
+        {
+            var b = _buttons[i];
+            if (b.floating || string.IsNullOrEmpty(b.id)) continue;
+            PortCustomKeyDef d;
+            if (!byId.TryGetValue(b.id, out d)) continue;
+            b.pos = new Vector2(d.ox, d.oy);
+            b.r = Mathf.Clamp(d.r, 0.020f, 0.160f);
+            b.corner = d.corner == 1 ? CornerRightTop : CornerRightBottom;
+            b.hold = d.hold;
+            b.alpha = Mathf.Clamp01(d.alpha <= 0f ? 1f : d.alpha);
+            b.disabled = !d.visible;
+            SetBtnVisual(b, false);
+        }
+
+        for (int i = 0; i < _cfg.keys.Count; i++)
+        {
+            var d = _cfg.keys[i];
+            if (d == null || d.builtIn || string.IsNullOrEmpty(d.id) || !d.id.StartsWith("c:", System.StringComparison.Ordinal)) continue;
+            AddCustomBtn(d);
+        }
+    }
+
+    private void AddCustomBtn(PortCustomKeyDef d)
+    {
+        eCmdType cmd;
+        Color accent = AccentExtra;
+        if (d.bindType == PortCustomKeys.BindAction && System.Enum.TryParse(d.action, out cmd))
+        {
+            if (cmd == eCmdType.Sprint || cmd == eCmdType.Crawl) accent = AccentMove;
+            else if (cmd == eCmdType.ToggleFlashlight) accent = AccentTool;
+            else if (cmd == eCmdType.UIEscape || cmd == eCmdType.Menu) accent = AccentMenu;
+            else if (cmd == eCmdType.Jump) accent = AccentPrimary;
+        }
+        else accent = AccentAction;
+
+        RectTransform fillRt;
+        Image ringImg, fillImg;
+        var rt = NewBtnVisual("Btn_Custom_" + d.id, _ring, accent, out ringImg, out fillImg, out fillRt);
+        var txt = AddLabel(rt, string.IsNullOrEmpty(d.label) ? "键" : d.label);
+        _buttons.Add(new Btn
+        {
+            id = d.id, customDef = d, cmd = eCmdType.Direct,
+            label = string.IsNullOrEmpty(d.label) ? "键" : d.label,
+            hold = d.hold, pos = new Vector2(d.ox, d.oy), r = Mathf.Clamp(d.r, 0.020f, 0.160f),
+            corner = d.corner == 1 ? CornerRightTop : CornerRightBottom,
+            axisCmd = eCmdType.Direct, accent = accent,
+            rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt,
+            alpha = Mathf.Clamp01(d.alpha <= 0f ? 1f : d.alpha), disabled = !d.visible
         });
         SetBtnVisual(_buttons[_buttons.Count - 1], false);
     }
@@ -228,7 +318,7 @@ public class TouchHud : MonoBehaviour
         var txt = AddLabel(rt, label);
         var b = new Btn
         {
-            label = label, onClick = onClick, floating = true, pos = pos, r = r,
+            id = "f:" + label, label = label, onClick = onClick, floating = true, pos = pos, r = r,
             rt = rt, fillRt = fillRt, ring = ringImg, fill = fillImg, text = txt, accent = Color.white
         };
         _buttons.Add(b);
@@ -362,6 +452,7 @@ public class TouchHud : MonoBehaviour
         for (int i = 0; i < _buttons.Count; i++)
         {
             var b = _buttons[i];
+            if (b.disabled) continue;
             Vector2 c;
             if (b.floating)
             {
@@ -675,8 +766,8 @@ public class TouchHud : MonoBehaviour
 
             // 摇杆按住期间每帧广播一次移动轴，驱动 InputComponent.GetAxisInput 读取 MoveVector
             if (mode == HudMode.Game && _stickFinger >= 0) BroadcastMove();
-            // 电脑方向键按住期间每帧注入对应 Move* 轴，等价于键盘 WASD
-            if (mode == HudMode.Game && _atComputer)
+            // 方向键/键码 W/A/S/D 按住期间每帧注入对应 Move* 轴，等价于键盘 WASD
+            if (mode == HudMode.Game)
             {
                 var imAxis = InputManager.Instance;
                 if (imAxis != null)
@@ -684,7 +775,7 @@ public class TouchHud : MonoBehaviour
                     for (int i = 0; i < _buttons.Count; i++)
                     {
                         var b = _buttons[i];
-                        if (b.computerOnly && b.pressed && b.axisCmd != eCmdType.Direct)
+                        if (b.pressed && b.axisActive && b.axisCmd != eCmdType.Direct)
                             imAxis.TouchBroadcastAxis(b.axisCmd, 1f);
                     }
                 }
@@ -724,8 +815,8 @@ public class TouchHud : MonoBehaviour
         for (int i = 0; i < _buttons.Count; i++)
         {
             var b = _buttons[i];
-            bool show = b.floating ? showFloat
-                : (showActions && (!b.teacherOnly || _isTeacher) && (b.computerOnly ? _atComputer : !_atComputer));
+            bool show = !b.disabled && (b.floating ? showFloat
+                : (showActions && (!b.teacherOnly || _isTeacher) && (b.computerOnly ? _atComputer : !_atComputer)));
             if (b.rt != null && b.rt.gameObject.activeSelf != show) b.rt.gameObject.SetActive(show);
             if (!show)
             {
@@ -1004,8 +1095,9 @@ public class TouchHud : MonoBehaviour
     {
         if (b == null) return;
         Color accent = b.floating ? Color.white : b.accent;
-        float ringA = pressed ? 0.98f : (b.floating ? 0.50f : 0.72f);
-        float fillA = pressed ? 0.86f : (b.floating ? 0.40f : 0.58f);
+        float k = Mathf.Clamp01(b.alpha);
+        float ringA = (pressed ? 0.98f : (b.floating ? 0.50f : 0.72f)) * k;
+        float fillA = (pressed ? 0.86f : (b.floating ? 0.40f : 0.58f)) * k;
         if (b.ring != null) b.ring.color = new Color(accent.r, accent.g, accent.b, ringA);
         if (b.fill != null)
         {
@@ -1014,12 +1106,31 @@ public class TouchHud : MonoBehaviour
                 : new Color(0.055f, 0.075f, 0.11f);
             b.fill.color = new Color(fillBase.r, fillBase.g, fillBase.b, fillA);
         }
-        if (b.text != null) b.text.color = new Color(1f, 1f, 1f, pressed ? 1f : 0.94f);
+        if (b.text != null) b.text.color = new Color(1f, 1f, 1f, (pressed ? 1f : 0.94f) * k);
     }
 
-    /// <summary>菜单键在游戏内应派发 eCmdType.Menu（暂停菜单），在界面上应派发 UIEscape（返回）。</summary>
+    private static bool IsMoveAxis(eCmdType c)
+    {
+        return c == eCmdType.MoveForward || c == eCmdType.MoveBack
+            || c == eCmdType.MoveLeft || c == eCmdType.MoveRight;
+    }
+
+    /// <summary>优先按自定义按键配置解析（动作/键码/鼠标）；菜单键在游戏内派发 Menu，界面上派发 UIEscape。</summary>
     private eCmdType CmdOf(Btn b)
     {
+        eCmdType resolved;
+        if (b.customDef != null && PortCustomKeys.Resolve(_cfg, b.customDef, out resolved))
+            return resolved == eCmdType.UIEscape && _mode == HudMode.Game ? eCmdType.Menu : resolved;
+        if (_cfg != null && !string.IsNullOrEmpty(b.id))
+        {
+            for (int i = 0; i < _cfg.keys.Count; i++)
+            {
+                var d = _cfg.keys[i];
+                if (d != null && d.id == b.id && d.bindType != PortCustomKeys.BindAction
+                    && PortCustomKeys.Resolve(_cfg, d, out resolved))
+                    return resolved == eCmdType.UIEscape && _mode == HudMode.Game ? eCmdType.Menu : resolved;
+            }
+        }
         if (b.cmd == eCmdType.UIEscape && _mode == HudMode.Game) return eCmdType.Menu;
         return b.cmd;
     }
@@ -1032,13 +1143,20 @@ public class TouchHud : MonoBehaviour
 
         if (b.IsAction) return;   // 功能键不映射游戏输入
 
+        eCmdType cmd = CmdOf(b);
+        if (IsMoveAxis(cmd) && InputManager.Instance != null)
+        {
+            b.axisCmd = cmd;
+            b.axisActive = true;
+            InputManager.Instance.TouchBroadcastAxis(cmd, 1f);
+            return;
+        }
         if (b.axisCmd != eCmdType.Direct && InputManager.Instance != null)
         {
             InputManager.Instance.TouchBroadcastAxis(b.axisCmd, 1f);
             return;
         }
 
-        eCmdType cmd = CmdOf(b);
         if (pollButtons) TouchInputBridge.SetButton(cmd.ToString(), true);
         if (sendMessages && InputManager.Instance != null)
             InputManager.Instance.TouchSendMsg(cmd, eClickType.Down, 0f);
@@ -1051,7 +1169,7 @@ public class TouchHud : MonoBehaviour
 
     private void EndBtn(Btn b, bool fire)
     {
-        if (!b.pressed) { b.finger = -1; b.pending = false; return; }
+        if (!b.pressed) { b.finger = -1; b.pending = false; b.axisActive = false; return; }
 
         int fid = b.finger;
         bool action = b.IsAction;
@@ -1062,6 +1180,15 @@ public class TouchHud : MonoBehaviour
         if (action)
         {
             if (fire && b.onClick != null) b.onClick();
+            return;
+        }
+
+        if (b.axisActive)
+        {
+            b.axisActive = false;
+            eCmdType axis = b.axisCmd != eCmdType.Direct ? b.axisCmd : CmdOf(b);
+            if (sendMessages && InputManager.Instance != null && IsMoveAxis(axis))
+                InputManager.Instance.TouchBroadcastAxis(axis, 0f);
             return;
         }
 
