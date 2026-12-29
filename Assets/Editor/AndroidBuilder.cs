@@ -25,8 +25,8 @@ public static class AndroidBuilder
         PlayerSettings.productName = "Worst Class Ever";
         PlayerSettings.companyName = "Funcore Games";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageName);
-        PlayerSettings.bundleVersion = "1.2.0";
-        PlayerSettings.Android.bundleVersionCode = 120;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
+        PlayerSettings.bundleVersion = "1.3.0";
+        PlayerSettings.Android.bundleVersionCode = 130;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
@@ -327,6 +327,16 @@ public static class AndroidBuilder
             Debug.LogWarning("[Port] 场景引用闭包补充失败: " + e);
         }
 
+        try
+        {
+            EnsureTeacherAnimPack(actualByLower.Values, assetOwner, bundleAssets);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[Port] 老师动作包完整性校验失败: " + e);
+            throw;
+        }
+
         string stubDir = "Assets/PortBundleStub";
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         var emptyBundles = bundleAssets.Where(kv => kv.Value.Count == 0).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -509,6 +519,82 @@ public static class AndroidBuilder
             }
         }
         return added;
+    }
+
+    /// <summary>
+    /// 老师动作包完整性保障：Teacher01(24) / Teacher02(17) 全部 AnimationClip 必须留在各自的动作包，
+    /// 且两个老师控制器与模型 prefab 不能缺失，避免 Android 重建 bundle 时动作被拆散导致老师无动画/动作不全。
+    /// </summary>
+    private static void EnsureTeacherAnimPack(IEnumerable<string> allAssets,
+        Dictionary<string, string> assetOwner, Dictionary<string, HashSet<string>> bundleAssets)
+    {
+        const string MalePack = "b9c593069bc9a783ce28cdb597bc60f9.unity3d";
+        const string FemalePack = "97073dad3e95e6b8419ba96bb9d1677d.unity3d";
+        const string ControllerPack = "b67b3dad88224671e4e267be312feab9.unity3d";
+
+        string[] maleClips = Directory.GetFiles("Assets/pack/model/unit/teacher", "*.anim");
+        string[] femaleClips = Directory.GetFiles("Assets/pack/model/unit/teacher2", "*.anim");
+
+        int moved = 0;
+        MoveClips(maleClips, MalePack, assetOwner, bundleAssets, ref moved);
+        MoveClips(femaleClips, FemalePack, assetOwner, bundleAssets, ref moved);
+
+        string[] required =
+        {
+            "Assets/pack/model/unit/player/TeacherAnim.controller",
+            "Assets/pack/model/unit/player/TeacherAnim2.controller",
+            "Assets/pack/model/unit/player/Model_Teacher.prefab",
+            "Assets/pack/model/unit/player/Model_Teacher2.prefab"
+        };
+        var known = new HashSet<string>(allAssets, StringComparer.Ordinal);
+        for (int i = 0; i < required.Length; i++)
+        {
+            string ap = required[i].Replace('\\', '/');
+            if (!known.Contains(ap)) throw new Exception("老师动作包缺少必需资产: " + ap);
+            if (!assetOwner.ContainsKey(ap))
+            {
+                if (!bundleAssets.ContainsKey(ControllerPack)) bundleAssets[ControllerPack] = new HashSet<string>();
+                bundleAssets[ControllerPack].Add(ap);
+                assetOwner[ap] = ControllerPack;
+            }
+        }
+
+        int maleInPack = CountClips(bundleAssets, MalePack);
+        int femaleInPack = CountClips(bundleAssets, FemalePack);
+        if (maleInPack < maleClips.Length || femaleInPack < femaleClips.Length)
+            throw new Exception(string.Format("老师动作包不完整: 男 {0}/{1}, 女 {2}/{3}",
+                maleInPack, maleClips.Length, femaleInPack, femaleClips.Length));
+
+        Debug.Log(string.Format("[Port] 老师动作包完整性校验通过：男 {0} 个、女 {1} 个动画，控制器与模型齐全（归位 {2} 个）",
+            maleInPack, femaleInPack, moved));
+    }
+
+    private static void MoveClips(string[] clips, string targetBundle,
+        Dictionary<string, string> assetOwner, Dictionary<string, HashSet<string>> bundleAssets, ref int moved)
+    {
+        if (!bundleAssets.ContainsKey(targetBundle)) bundleAssets[targetBundle] = new HashSet<string>();
+        for (int i = 0; i < clips.Length; i++)
+        {
+            string ap = clips[i].Replace('\\', '/');
+            string old;
+            if (assetOwner.TryGetValue(ap, out old) && old != targetBundle)
+            {
+                HashSet<string> oldSet;
+                if (bundleAssets.TryGetValue(old, out oldSet)) oldSet.Remove(ap);
+                moved++;
+            }
+            bundleAssets[targetBundle].Add(ap);
+            assetOwner[ap] = targetBundle;
+        }
+    }
+
+    private static int CountClips(Dictionary<string, HashSet<string>> bundleAssets, string bundle)
+    {
+        HashSet<string> set;
+        if (!bundleAssets.TryGetValue(bundle, out set)) return 0;
+        int n = 0;
+        foreach (string ap in set) if (ap.EndsWith(".anim", StringComparison.OrdinalIgnoreCase)) n++;
+        return n;
     }
 
     private static bool IsExcludedFromSceneClosure(string ap)

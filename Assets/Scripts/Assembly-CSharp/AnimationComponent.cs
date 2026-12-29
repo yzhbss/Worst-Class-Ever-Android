@@ -120,6 +120,7 @@ public class AnimationComponent : UnitComponent
 			// 若控制器缺失/未初始化，尝试修复并 Rebind（男老师模型出现过整套动画不播）。
 			try
 			{
+				PortTeacherAnimPack.Ensure(animator, obj.gameObject);
 				animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
 				if (animator.runtimeAnimatorController == null)
 				{
@@ -322,23 +323,27 @@ public class AnimationComponent : UnitComponent
 		if (animator != null && !animator.isInitialized && Time.unscaledTime >= animatorRetryAt)
 		{
 			animatorRetryAt = Time.unscaledTime + 1f;
-			try
-			{
-				if (animator.runtimeAnimatorController == null && base.owner != null && base.owner.model != null)
+				try
 				{
-					TryFixRuntimeController(animator, base.owner.model.gameObject);
-				}
-				if (animator.runtimeAnimatorController != null)
-				{
-					animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
-					animator.Rebind();
-					animator.Update(0f);
-					if (!animatorRetryLogged)
+					if (base.owner != null && base.owner.model != null)
 					{
-						animatorRetryLogged = true;
+						PortTeacherAnimPack.Ensure(animator, base.owner.model.gameObject);
+					}
+					if (animator.runtimeAnimatorController == null && base.owner != null && base.owner.model != null)
+					{
+						TryFixRuntimeController(animator, base.owner.model.gameObject);
+					}
+					if (animator.runtimeAnimatorController != null)
+					{
+						animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+						animator.Rebind();
+						animator.Update(0f);
+						if (!animatorRetryLogged)
+						{
+							animatorRetryLogged = true;
+						}
 					}
 				}
-			}
 			catch (System.Exception)
 			{
 			}

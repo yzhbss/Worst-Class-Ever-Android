@@ -766,7 +766,7 @@ public class PortModFloatWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
         public string id;
         public string name;
-        public string version = "1.0.0";
+        public string version = "1.3.0";
         public string description;
         public int apiVersion = 1;
     }

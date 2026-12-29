@@ -9,8 +9,8 @@ using UnityEngine;
 public static class PortVersion
 {
     // 每次发布新 APK 时 +1；必须大于官方场景里的 130，避免与官方版本撞号。
-    public const int VersionIndex = 2026122808;
-    public const string VersionTag = "1.2.0-A8";
+    public const int VersionIndex = 2026122901;
+    public const string VersionTag = "1.3.0";
 
     /// <summary>启动时清掉历史诊断日志目录（网络质量采样、房间规则追踪）。</summary>
     public static void CleanupDiagnosticLogs()

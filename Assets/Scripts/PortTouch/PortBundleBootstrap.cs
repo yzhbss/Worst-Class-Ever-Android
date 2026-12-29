@@ -15,7 +15,7 @@ using UnityEngine.Networking;
 /// </summary>
 public class PortBundleBootstrap : MonoBehaviour
 {
-    private const string BundleVersion = "v120-android-7";
+    private const string BundleVersion = "v130-android-8";
     private const int Workers = 4;
 
     // 构建产物中的全部资源包名（605 个），与 AndroidBuilder 重建出的包一一对应
