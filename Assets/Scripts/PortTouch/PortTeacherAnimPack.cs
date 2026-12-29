@@ -92,10 +92,8 @@ public static class PortTeacherAnimPack
 
         try
         {
-            AssetBundle[] bundles = AssetBundle.GetAllLoadedAssetBundles();
-            for (int i = 0; i < bundles.Length; i++)
+            foreach (AssetBundle b in AssetBundle.GetAllLoadedAssetBundles())
             {
-                AssetBundle b = bundles[i];
                 if (b == null) continue;
                 string bn = b.name;
                 bool teacherPack = bn.IndexOf("b9c593", StringComparison.OrdinalIgnoreCase) >= 0
