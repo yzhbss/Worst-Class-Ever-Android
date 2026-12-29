@@ -12,6 +12,9 @@ using WorstClassEver.Modding;
 /// </summary>
 public class PortDllPatchRunner : MonoBehaviour
 {
+    private const string PatchesFileName = "port-patches.json";
+    private const int MaxRules = 256;
+
     private sealed class Rule
     {
         public string Assembly;
@@ -94,7 +97,7 @@ public class PortDllPatchRunner : MonoBehaviour
                 string[] dirs = Directory.GetDirectories(dir);
                 for (int i = 0; i < dirs.Length; i++)
                 {
-                    string p = Path.Combine(dirs[i], PortDllConverterCore.PatchesFileName);
+                    string p = Path.Combine(dirs[i], PatchesFileName);
                     if (File.Exists(p)) { files.Add(p); hash ^= p.GetHashCode() ^ (int)File.GetLastWriteTimeUtc(p).Ticks; }
                 }
             }
@@ -111,7 +114,7 @@ public class PortDllPatchRunner : MonoBehaviour
             {
                 string text = File.ReadAllText(files[i]);
                 JArray arr = JArray.Parse(text);
-                for (int k = 0; k < arr.Count && _rules.Count < PortDllConverterCore.MaxRules; k++)
+                for (int k = 0; k < arr.Count && _rules.Count < MaxRules; k++)
                 {
                     var obj = arr[k] as JObject;
                     if (obj == null) continue;
