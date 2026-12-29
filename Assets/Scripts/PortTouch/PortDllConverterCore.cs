@@ -496,6 +496,7 @@ public static class PortDllConverterCore
         {
             for (int i = 0; i < body.Instructions.Count; i++)
             {
+                if (complex) break;   // 遇到分支/动态调用即停止，只采纳此前可静态证明的线性赋值
                 var ins = body.Instructions[i];
                 var op = ins.OpCode;
                 var operand = ins.Operand;
