@@ -31,5 +31,6 @@ public static class TouchBootstrap
         PortLanDiscovery.EnsureCreated();
         PortAudioListener.EnsureCreated();
         PortModFloatWindow.EnsureCreated();
+        PortDllPatchRunner.EnsureCreated();
     }
 }

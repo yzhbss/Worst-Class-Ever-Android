@@ -29,6 +29,7 @@ public class PortModFloatWindow : MonoBehaviour
         public string Path;
         public string Label;
         public bool IsZip;
+        public bool HasDll;
         public string Error;
     }
 
@@ -41,12 +42,16 @@ public class PortModFloatWindow : MonoBehaviour
     private bool _panelActive;
     private bool _open;
     private bool _collapsed;
-    private int _tab;                 // 0=模组导入 1=自定义按键
+    private int _tab;                 // 0=模组导入 1=DLL转换器 2=自定义按键
     private Vector2 _pos = new Vector2(0.06f, 0.04f);
     private bool _dragging;
     private Vector2 _dragOffset;
     private float _scale = 1f;
     private Vector2 _scroll;
+    private Vector2 _dllScroll;
+    private Vector2 _previewScroll;
+    private string _dllPathInput = "";
+    private PortDllConverterCore.ConversionResult _preview;
     private Vector2 _keyScroll;
     private Vector2 _bindScroll;
     private string _status = "";
@@ -194,11 +199,14 @@ public class PortModFloatWindow : MonoBehaviour
         if (GUI.Button(new Rect(win.x + win.width - 60f, win.y + 6f, 54f, 32f), "收起")) _collapsed = true;
 
         float bodyY = win.y + 50f;
-        if (GUI.Button(new Rect(win.x + 10f, bodyY, (win.width - 30f) / 2f, 36f), "模组导入 / 删除", _tab == 0 ? ActiveTab() : GUI.skin.button)) _tab = 0;
-        if (GUI.Button(new Rect(win.x + 20f + (win.width - 30f) / 2f, bodyY, (win.width - 30f) / 2f, 36f), "自定义按键", _tab == 1 ? ActiveTab() : GUI.skin.button)) _tab = 1;
+        float tabW = (win.width - 40f) / 3f;
+        if (GUI.Button(new Rect(win.x + 10f, bodyY, tabW, 36f), "模组导入 / 删除", _tab == 0 ? ActiveTab() : GUI.skin.button)) _tab = 0;
+        if (GUI.Button(new Rect(win.x + 20f + tabW, bodyY, tabW, 36f), "DLL 转换器", _tab == 1 ? ActiveTab() : GUI.skin.button)) _tab = 1;
+        if (GUI.Button(new Rect(win.x + 30f + tabW * 2f, bodyY, tabW, 36f), "自定义按键", _tab == 2 ? ActiveTab() : GUI.skin.button)) _tab = 2;
 
         Rect body = new Rect(win.x + 8f, bodyY + 42f, win.width - 16f, win.height - 100f);
         if (_tab == 0) DrawModsTab(body);
+        else if (_tab == 1) DrawDllTab(body);
         else DrawKeysTab(body);
 
         if (!string.IsNullOrEmpty(_status))
@@ -282,13 +290,9 @@ public class PortModFloatWindow : MonoBehaviour
             }
             catch { }
             GUILayout.Label(name, GUILayout.Width(body.width - 110f));
-            if (GUILayout.Button("删除", GUILayout.Width(70f)))
-            {
-                DeleteImported(dir);
-                GUILayout.EndHorizontal();
-                break;
-            }
+            bool deletePicked = GUILayout.Button("删除", GUILayout.Width(70f));
             GUILayout.EndHorizontal();
+            if (deletePicked) { DeleteImported(dir); break; }
         }
         GUILayout.EndScrollView();
         y += 196f;
@@ -307,13 +311,10 @@ public class PortModFloatWindow : MonoBehaviour
         {
             Candidate c = _candidates[i];
             GUILayout.BeginHorizontal();
-            GUILayout.Label(c.Label, GUILayout.Width(body.width - 100f));
-            if (GUILayout.Button("导入", GUILayout.Width(70f)))
-            {
-                ImportFrom(c.Path);
-                break;
-            }
+            GUILayout.Label((c.HasDll ? "[DLL] " : "") + c.Label, GUILayout.Width(body.width - 100f));
+            bool importPicked = GUILayout.Button("导入", GUILayout.Width(70f));
             GUILayout.EndHorizontal();
+            if (importPicked) { ImportFrom(c.Path); break; }
         }
         GUILayout.EndScrollView();
 
@@ -322,7 +323,7 @@ public class PortModFloatWindow : MonoBehaviour
         if (GUILayout.Button("按路径导入", GUILayout.Width(100f), GUILayout.Height(32f)))
             ImportFrom(_pathInput.Trim());
         GUILayout.EndHorizontal();
-        GUILayout.Label("说明：自动剥离 DLL 代码，仅转换 JSON 数值覆盖表；纯 DLL 模组在安卓不可运行。");
+        GUILayout.Label("说明：含 DLL 的包会自动调用转换器，提取 JSON 覆盖与常量赋值；详见「DLL 转换器」报告。");
         GUILayout.EndArea();
     }
 
@@ -340,13 +341,17 @@ public class PortModFloatWindow : MonoBehaviour
                 for (int i = 0; i < files.Length && _candidates.Count < 40; i++)
                 {
                     if (seen.Add(files[i]))
-                        _candidates.Add(new Candidate { Path = files[i], Label = Path.GetFileName(files[i]), IsZip = true });
+                        _candidates.Add(new Candidate { Path = files[i], Label = Path.GetFileName(files[i]), IsZip = true, HasDll = ZipHasDll(files[i]) });
                 }
                 string[] dirs = Directory.GetDirectories(r);
                 for (int i = 0; i < dirs.Length && _candidates.Count < 40; i++)
                 {
                     if (File.Exists(Path.Combine(dirs[i], "mod.json")) && seen.Add(dirs[i]))
-                        _candidates.Add(new Candidate { Path = dirs[i], Label = Path.GetFileName(dirs[i]), IsZip = false });
+                        _candidates.Add(new Candidate
+                        {
+                            Path = dirs[i], Label = Path.GetFileName(dirs[i]), IsZip = false,
+                            HasDll = Directory.GetFiles(dirs[i], "*.dll", SearchOption.AllDirectories).Length > 0
+                        });
                 }
             }
             catch { }
@@ -356,6 +361,11 @@ public class PortModFloatWindow : MonoBehaviour
     private void ImportFrom(string source)
     {
         if (string.IsNullOrEmpty(source)) { SetStatus("请先选择文件或输入路径", true); return; }
+        if (HasDllIn(source))
+        {
+            ConvertAndImportDll(source, false);
+            return;
+        }
         try
         {
             bool isZip = source.EndsWith(".zip", StringComparison.OrdinalIgnoreCase);
@@ -508,6 +518,143 @@ public class PortModFloatWindow : MonoBehaviour
         }
     }
 
+    // ================================================================ DLL 模组转换器
+
+    private static bool ZipHasDll(string path)
+    {
+        try
+        {
+            using (var fs = File.OpenRead(path))
+            using (var zip = new ZipArchive(fs, ZipArchiveMode.Read))
+            {
+                for (int i = 0; i < zip.Entries.Count; i++)
+                    if (zip.Entries[i].FullName.EndsWith(".dll", StringComparison.OrdinalIgnoreCase)) return true;
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    private static bool HasDllIn(string source)
+    {
+        if (string.IsNullOrEmpty(source)) return false;
+        if (source.EndsWith(".zip", StringComparison.OrdinalIgnoreCase) && File.Exists(source))
+            return ZipHasDll(source);
+        if (Directory.Exists(source))
+            return Directory.GetFiles(source, "*.dll", SearchOption.AllDirectories).Length > 0;
+        return false;
+    }
+
+    private static GUIStyle ReportStyle()
+    {
+        var s = new GUIStyle(GUI.skin.label) { wordWrap = true, fontSize = 15 };
+        s.normal.textColor = new Color(0.86f, 0.90f, 0.96f, 1f);
+        return s;
+    }
+
+    private void DrawDllTab(Rect body)
+    {
+        GUILayout.BeginArea(new Rect(body.x, body.y, body.width, body.height));
+        GUILayout.Label("DLL 模组转换器  ·  静态解析 Harmony 补丁，提取可转换规则");
+
+        GUILayout.BeginHorizontal();
+        if (GUILayout.Button("重新扫描", GUILayout.Height(30f))) { ScanCandidates(); _scanned = true; }
+        if (GUILayout.Button("分析预览", GUILayout.Height(30f))) PreviewDll(_dllPathInput.Trim());
+        if (GUILayout.Button("转换并导入", GUILayout.Height(30f))) ConvertAndImportDll(_dllPathInput.Trim(), false);
+        if (GUILayout.Button("导出 zip", GUILayout.Height(30f))) ConvertAndImportDll(_dllPathInput.Trim(), true);
+        GUILayout.EndHorizontal();
+
+        GUILayout.BeginHorizontal();
+        _dllPathInput = GUILayout.TextField(_dllPathInput, GUILayout.Height(30f));
+        GUILayout.EndHorizontal();
+
+        _dllScroll = GUILayout.BeginScrollView(_dllScroll, GUI.skin.box, GUILayout.Height(168f));
+        if (!_scanned) GUILayout.Label("  点「重新扫描」查找 Download / 文档中的电脑版模组");
+        else if (_candidates.Count == 0) GUILayout.Label("  未找到候选，可在上方输入 .zip 或文件夹路径");
+        else
+        {
+            for (int i = 0; i < _candidates.Count; i++)
+            {
+                Candidate c = _candidates[i];
+                GUILayout.BeginHorizontal();
+                GUILayout.Label((c.HasDll ? "[DLL] " : "[JSON] ") + c.Label, GUILayout.Width(body.width - 200f));
+                if (GUILayout.Button("预览", GUILayout.Width(60f))) { _dllPathInput = c.Path; PreviewDll(c.Path); }
+                if (GUILayout.Button("转换", GUILayout.Width(60f))) { _dllPathInput = c.Path; ConvertAndImportDll(c.Path, false); }
+                if (GUILayout.Button("导出", GUILayout.Width(60f))) { _dllPathInput = c.Path; ConvertAndImportDll(c.Path, true); }
+                GUILayout.EndHorizontal();
+            }
+        }
+        GUILayout.EndScrollView();
+
+        GUILayout.Space(4f);
+        GUILayout.Label("转换报告:");
+        _previewScroll = GUILayout.BeginScrollView(_previewScroll, GUI.skin.box, GUILayout.Height(230f));
+        GUILayout.Label(_preview != null ? _preview.ReportText : "点「预览」查看可转换内容与不支持项。", ReportStyle());
+        GUILayout.EndScrollView();
+        GUILayout.Label("可转换：JSON 覆盖表、DLL 内嵌表、常量字段/属性赋值。");
+        GUILayout.Label("不可转换：Transpiler / Finalizer / 条件分支 / 动态调用（需电脑版代码执行）。");
+        GUILayout.EndArea();
+    }
+
+    private void PreviewDll(string source)
+    {
+        if (string.IsNullOrEmpty(source)) { SetStatus("请先扫描或输入模组路径", true); return; }
+        _preview = PortDllConverterCore.Analyze(source);
+        SetStatus(_preview.Summary + (string.IsNullOrEmpty(_preview.Error) ? "" : " · " + _preview.Error),
+            !string.IsNullOrEmpty(_preview.Error));
+    }
+
+    private void ConvertAndImportDll(string source, bool exportZip)
+    {
+        if (string.IsNullOrEmpty(source)) { SetStatus("请先扫描或输入模组路径", true); return; }
+        var result = PortDllConverterCore.Convert(source, null);
+        _preview = result;
+        if (!string.IsNullOrEmpty(result.Error)) { SetStatus("转换失败：" + result.Error, true); return; }
+        if (result.Overrides.Count == 0 && result.Rules.Count == 0)
+        {
+            SetStatus("没有可转换内容：无 JSON 覆盖表、内嵌配置或可静态转换的常量赋值", true);
+            return;
+        }
+        try
+        {
+            string targetDir = Path.Combine(ModRuntime.InstalledDirectory, result.Id);
+            int suffix = 2;
+            while (Directory.Exists(targetDir) && suffix < 100)
+            {
+                targetDir = Path.Combine(ModRuntime.InstalledDirectory, result.Id + "_" + suffix);
+                suffix++;
+            }
+            result.Id = Path.GetFileName(targetDir);
+            PortDllConverterCore.WritePackage(result, targetDir);
+            var check = ModCatalog.ReadPackage(targetDir);
+            if (!string.IsNullOrEmpty(check.Error))
+            {
+                try { Directory.Delete(targetDir, true); } catch { }
+                SetStatus("转换包校验失败：" + check.Error, true);
+                return;
+            }
+            ModRuntime.RefreshCatalog();
+            string msg = "已转换「" + result.Name + "」：" + result.Summary + "；请在模组列表勾选后重启生效";
+            if (exportZip)
+            {
+                try
+                {
+                    string outDir = "/sdcard/Download/ConvertedMods";
+                    Directory.CreateDirectory(outDir);
+                    string zipPath = Path.Combine(outDir, result.Id + ".zip");
+                    PortDllConverterCore.WriteZip(result, zipPath);
+                    msg += "；已导出 " + zipPath;
+                }
+                catch (Exception ze) { msg += "；导出 zip 失败：" + ze.Message; }
+            }
+            SetStatus(msg, false);
+        }
+        catch (Exception ex)
+        {
+            SetStatus("转换导入失败：" + ex.GetType().Name + " " + ex.Message, true);
+        }
+    }
+
     // ================================================================ 自定义按键
 
     private void DrawKeysTab(Rect body)
@@ -555,14 +702,14 @@ public class PortModFloatWindow : MonoBehaviour
                 _selectedId = d.id;
             if (GUILayout.Button(d.visible ? "显" : "隐", GUILayout.Width(42f), GUILayout.Height(30f)))
                 d.visible = !d.visible;
-            if (!d.builtIn && GUILayout.Button("删", GUILayout.Width(42f), GUILayout.Height(30f)))
+            bool removePicked = !d.builtIn && GUILayout.Button("删", GUILayout.Width(42f), GUILayout.Height(30f));
+            GUILayout.EndHorizontal();
+            if (removePicked)
             {
                 _cfg.keys.RemoveAt(i);
                 if (_selectedId == d.id) _selectedId = "";
-                GUILayout.EndHorizontal();
                 break;
             }
-            GUILayout.EndHorizontal();
         }
         GUILayout.EndScrollView();
 
@@ -692,13 +839,9 @@ public class PortModFloatWindow : MonoBehaviour
                 _bindPickType = b.bindType;
                 _bindPickCode = b.code;
             }
-            if (GUILayout.Button("删", GUILayout.Width(40f)))
-            {
-                _cfg.bindings.RemoveAt(i);
-                GUILayout.EndHorizontal();
-                break;
-            }
+            bool removeBind = GUILayout.Button("删", GUILayout.Width(40f));
             GUILayout.EndHorizontal();
+            if (removeBind) { _cfg.bindings.RemoveAt(i); break; }
         }
         GUILayout.EndScrollView();
         if (_bindPick == 2)
