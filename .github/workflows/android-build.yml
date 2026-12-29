@@ -9,9 +9,12 @@ on:
         required: false
         default: '2022.3.62f3'
 
-  # 推送 main/master 自动构建
+  # 推送 main/master 自动构建（只改独立转换器工程时不重复跑游戏 APK）
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - 'ConverterApp/**'
+      - '.github/workflows/converter-build.yml'
 
 concurrency:
   group: android-apk-${{ github.ref }}
