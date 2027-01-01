@@ -78,6 +78,20 @@ public static class AndroidBuilder
     [MenuItem("移植/2. 构建 APK", false, 2)]
     public static void BuildApk()
     {
+        // 冷启动/半成品 Library 缓存时，-executeMethod 可能在后台资源导入尚未结束时进入。
+        // 此时直接调用 BuildPipeline 会触发 “SetCompileScriptsOutputDirectory” 异常并导致
+        // 播放器脚本编译状态损坏（后续 BuildPlayer 直接段错误）。先同步收尾资源导入再继续。
+        var swImport = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Port] 启动同步刷新资源失败: " + e.Message);
+        }
+        Debug.Log("[Port] 启动资源同步完成，用时 " + swImport.Elapsed.TotalSeconds.ToString("F1") + "s，isCompiling=" + EditorApplication.isCompiling + " isUpdating=" + EditorApplication.isUpdating);
+
         // 关键：PlayerSettings.Android.* 写入的是「当前激活平台」对应的配置。
         // CI 里工程刚检出时激活平台是 Standalone，直接设置会导致切到 Android 后
         // AndroidTargetArchitectures 仍为 0（报 Target architecture not specified）。
@@ -350,7 +364,9 @@ public static class AndroidBuilder
                 AssetDatabase.ImportAsset(p, ImportAssetOptions.ForceSynchronousImport);
                 bundleAssets[emptyBundles[i]].Add(p);
             }
-            AssetDatabase.Refresh();
+            // 不再调用全量 AssetDatabase.Refresh()：ForceSynchronousImport 已完成登记，
+            // 构建 AssetBundle 前触发表面刷新会打断脚本编译状态。
+            AssetDatabase.SaveAssets();
         }
 
         var builds = bundleAssets.OrderBy(kv => kv.Key, StringComparer.Ordinal)
