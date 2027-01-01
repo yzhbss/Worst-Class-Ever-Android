@@ -349,17 +349,17 @@ public class ClassroomMessageHandler : INetMessageHandler
 			{
 				((IDisposable)writer).Dispose();
 			}
-			int MeasureHeader(int offset)
+		}
+		int MeasureHeader(int offset)
+		{
+			writer.Reset();
+			NetworkMessages.Pack(new ClassSettingCreatedMessageResponse_S2C
 			{
-				writer.Reset();
-				NetworkMessages.Pack(new ClassSettingCreatedMessageResponse_S2C
-				{
-					settingUID = settingUID,
-					total = entries.Count,
-					offset = offset
-				}, writer);
-				return writer.Position - 1;
-			}
+				settingUID = settingUID,
+				total = entries.Count,
+				offset = offset
+			}, writer);
+			return writer.Position - 1;
 		}
 	}
 

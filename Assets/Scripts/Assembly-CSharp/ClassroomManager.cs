@@ -1618,7 +1618,7 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 
 	private bool AssignClassTeacher(List<Unit> players, Vector3 teacherPosition, bool waitForTeacherLayout, bool campusGate)
 	{
-		if (PortDllVm.HasHookMethod("AssignClassTeacher")) PortDllVm.PrefixByMethod("AssignClassTeacher", this, new object[] { players, teacherPosition, waitForBusLayout });
+		if (PortDllVm.HasHookMethod("AssignClassTeacher")) PortDllVm.PrefixByMethod("AssignClassTeacher", this, new object[] { players, teacherPosition, waitForTeacherLayout });
 		int num = 1;
 		if (players == null || players.Count < 2)
 		{
@@ -2239,7 +2239,6 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 
 	public void SetDebugTargetScore1000(bool enabled)
 	{
-		if (PortDllVm.HasHookMethod("AddTrickCount")) PortDllVm.PrefixByMethod("AddTrickCount", this, new object[] { playerUID, count, applyScoreMultiplier });
 		if (NetRuntime.IsServer && curState == EClassroomState.Classing && enabled != DebugUseTargetScore1000)
 		{
 			ClassroomStateChangeMessageResponse_S2C classroomStateChangeMessageResponse_S2C = CreateClassroomStateResponse(curState);
@@ -2262,6 +2261,7 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 
 	public void AddTrickCount(ulong playerUID, float count, bool applyScoreMultiplier, ulong sourceLayoutUID, int radioExerciseQuestion = 0)
 	{
+		if (PortDllVm.HasHookMethod("AddTrickCount")) PortDllVm.PrefixByMethod("AddTrickCount", this, new object[] { playerUID, count, applyScoreMultiplier });
 		if (!(count > 0f) || currentFloor != 15)
 		{
 			if ((count > 0f) & applyScoreMultiplier)
@@ -3254,7 +3254,7 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 
 	private void TryPlaceRoundPlayer(Unit player)
 	{
-		if (PortDllVm.HasHookMethod("TryPlaceTeacher")) PortDllVm.PrefixByMethod("TryPlaceTeacher", this, new object[] { teacher });
+		if (PortDllVm.HasHookMethod("TryPlaceTeacher")) PortDllVm.PrefixByMethod("TryPlaceTeacher", this, new object[] { player });
 		if (!placementLayoutReady)
 		{
 			return;
@@ -3314,11 +3314,11 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 			}
 		}
 	
-		if (PortDllVm.HasHookMethod("TryPlaceTeacher")) PortDllVm.PostfixByMethod("TryPlaceTeacher", this, new object[] { teacher }, null);}
+		if (PortDllVm.HasHookMethod("TryPlaceTeacher")) PortDllVm.PostfixByMethod("TryPlaceTeacher", this, new object[] { player }, null);}
 
 	private static void ApplyRoundSpawnPose(Unit player, UnitTeleportPositionMessageResponse_S2C teleport)
 	{
-		if (PortDllVm.HasHookMethod("ApplyTeacherSpawnPose")) PortDllVm.PrefixByMethod("ApplyRoundSpawnPose", null, new object[] { player, teleport });
+		if (PortDllVm.HasHookMethod("ApplyTeacherSpawnPose")) PortDllVm.PrefixByMethod("ApplyTeacherSpawnPose", null, new object[] { player, teleport });
 		MonoSingletonT<RoomManager>.Instance.GetUnitMessageHandler().OnUnitTeleportPositionMessageResponse(teleport);
 		RoleData data = player.GetData<RoleData>();
 		data.NetData.Position = teleport.position;
@@ -3331,7 +3331,7 @@ public class ClassroomManager : MonoSingletonT<ClassroomManager>
 		{
 			ClassroomNotify.CampusGateGoal(player.IsTeacher);
 		}
-	if (PortDllVm.HasHookMethod("ApplyRoundSpawnPose")) PortDllVm.PostfixByMethod("ApplyRoundSpawnPose", null, new object[] { player, teleport }, null);
+	if (PortDllVm.HasHookMethod("ApplyTeacherSpawnPose")) PortDllVm.PostfixByMethod("ApplyTeacherSpawnPose", null, new object[] { player, teleport }, null);
 	}
 
 	internal void ApplyRoundPlacement(ClassroomTeacherPlacement_S2C message)
