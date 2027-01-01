@@ -469,6 +469,9 @@ public static class AndroidBuilder
             bytes += new FileInfo(dst).Length;
         }
         UnityEngine.Debug.Log("[Port] Android AssetBundle 已替换到 StreamingAssets：文件=" + copied + "，总大小=" + (bytes / 1048576.0).ToString("F1") + " MB");
+        // 运行时解压名单必须与本轮构建出的资源包完全一致：名单少一个包，那次启动就会缺资源，
+        // 轻则模型丢失，重则场景依赖加载失败停在蓝屏。不一致时直接让构建失败并打印差异。
+        ValidateBundleBootstrapNameList(new HashSet<string>(bundleAssets.Keys, StringComparer.Ordinal));
 
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         // 用同步导入刷新：CI 上异步导入管线在导入数 GB 的 StreamingAssets 包时偶发静默挂死，
@@ -688,6 +691,32 @@ public static class AndroidBuilder
         if (ap.StartsWith("Assets/StreamingAssets/", StringComparison.OrdinalIgnoreCase)) return true;
         if (ap.StartsWith("Assets/Resources/", StringComparison.OrdinalIgnoreCase)) return true;
         return false;
+    }
+
+    /// <summary>
+    /// 校验 PortBundleBootstrap.NameList 与本次构建出的资源包集合一一对应。
+    /// </summary>
+    private static void ValidateBundleBootstrapNameList(HashSet<string> expected)
+    {
+        const string csPath = "Assets/Scripts/PortTouch/PortBundleBootstrap.cs";
+        if (!File.Exists(csPath)) throw new Exception("找不到 " + csPath);
+        string text = File.ReadAllText(csPath);
+        int start = text.IndexOf("private const string NameList", StringComparison.Ordinal);
+        if (start < 0) throw new Exception("PortBundleBootstrap.cs 中找不到 NameList");
+        int end = text.IndexOf(';', start);
+        if (end < 0) throw new Exception("PortBundleBootstrap.cs 中 NameList 缺少结尾分号");
+        string block = text.Substring(start, end - start);
+        var actual = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Match m in Regex.Matches(block, "[0-9A-Za-z_.-]+\\.unity3d")) actual.Add(m.Value);
+        var missing = expected.Where(n => !actual.Contains(n)).OrderBy(n => n, StringComparer.Ordinal).ToList();
+        var extra = actual.Where(n => !expected.Contains(n)).OrderBy(n => n, StringComparer.Ordinal).ToList();
+        if (missing.Count > 0 || extra.Count > 0)
+        {
+            throw new Exception("[Port] PortBundleBootstrap.NameList 与本次构建资源包不一致：缺少 " + missing.Count
+                + " 个 [" + string.Join(", ", missing.Take(8)) + "]，多出 " + extra.Count + " 个 ["
+                + string.Join(", ", extra.Take(8)) + "]，共构建 " + expected.Count + " 个、名单 " + actual.Count + " 个");
+        }
+        UnityEngine.Debug.Log("[Port] PortBundleBootstrap.NameList 校验通过：" + actual.Count + " 个资源包与构建结果一致");
     }
 
     private static string ResolveAssetPath(string logical, Dictionary<string, string> actualByLower)
