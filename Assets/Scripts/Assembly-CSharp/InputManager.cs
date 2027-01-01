@@ -1681,6 +1681,7 @@ public class InputManager : MonoSingletonT<InputManager>
 			}
 			SyncWheelCommands(map2, map, RadioExerciseCommands, radioExerciseInputsActive);
 		}
+		if (PortDllVm.HasHookMethod("SyncExpressionBindings")) PortDllVm.PostfixByMethod("SyncExpressionBindings", this, null, null);
 	}
 
 	private static void SyncWheelCommands(ControllerMap wheel, ControllerMap gameplay, eCmdType[] commands, bool enable)
@@ -1702,8 +1703,7 @@ public class InputManager : MonoSingletonT<InputManager>
 				}
 			}
 		}
-	
-		if (PortDllVm.HasHookMethod("SyncExpressionBindings")) PortDllVm.PostfixByMethod("SyncExpressionBindings", this, null, null);}
+	}
 
 	public static void CopyBinding(ControllerMap target, ActionElementMap source)
 	{
@@ -2293,7 +2293,7 @@ public class InputManager : MonoSingletonT<InputManager>
 
 	private static void ApplyStickDefaults(Joystick joystick, IControllerTemplateThumbStick stick, bool isLookStick)
 	{
-		if (PortDllVm.HasHookMethod("ApplyStickDefaults")) PortDllVm.PrefixByMethod("ApplyStickDefaults", null, new object[] { joystick, stick, isLookStick, allowLegacyLeft });
+		if (PortDllVm.HasHookMethod("ApplyStickDefaults")) PortDllVm.PrefixByMethod("ApplyStickDefaults", null, new object[] { joystick, stick, isLookStick });
 		AxisCalibration stickAxis = GetStickAxis(joystick, stick?.horizontal);
 		AxisCalibration stickAxis2 = GetStickAxis(joystick, stick?.vertical);
 		if (stickAxis != null && stickAxis.enabled && stickAxis2 != null && stickAxis2.enabled && ((stickAxis.sensitivityType == stickAxis2.sensitivityType && Mathf.Approximately(stickAxis.deadZone, stickAxis2.deadZone) && HasLegacyStickResponse(stickAxis, isLookStick) && HasLegacyStickResponse(stickAxis2, isLookStick)) || (HasStockStickResponse(stickAxis) && HasStockStickResponse(stickAxis2))))
@@ -2306,7 +2306,7 @@ public class InputManager : MonoSingletonT<InputManager>
 			stickAxis.sensitivity = deadZone;
 		}
 	
-		if (PortDllVm.HasHookMethod("ApplyStickDefaults")) PortDllVm.PostfixByMethod("ApplyStickDefaults", null, new object[] { joystick, stick, isLookStick, allowLegacyLeft }, null);}
+		if (PortDllVm.HasHookMethod("ApplyStickDefaults")) PortDllVm.PostfixByMethod("ApplyStickDefaults", null, new object[] { joystick, stick, isLookStick }, null);}
 
 	private bool UsesDefaultLookResponse(AxisCalibration axis)
 	{

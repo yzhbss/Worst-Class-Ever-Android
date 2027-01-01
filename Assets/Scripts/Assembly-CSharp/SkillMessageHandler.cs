@@ -589,6 +589,7 @@ public class SkillMessageHandler : INetMessageHandler
 			OnUseSkillMessageResponse(useSkillMessageResponse_S2C);
 			MonoSingletonT<RoomManager>.Instance.BroadcastToAllExceptHost(useSkillMessageResponse_S2C);
 		}
+	if (PortDllVm.HasHookMethod("OnUseSkillMessageRequest")) PortDllVm.PostfixByMethod("OnUseSkillMessageRequest", this, new object[] { connectionToClient, request }, null);
 	}
 
 	private void ConfirmTeacherCatch(Unit teacher, Unit student)
@@ -601,8 +602,7 @@ public class SkillMessageHandler : INetMessageHandler
 		};
 		OnUseSkillMessageResponse(useSkillMessageResponse_S2C);
 		MonoSingletonT<RoomManager>.Instance.BroadcastToAllExceptHost(useSkillMessageResponse_S2C);
-	
-		if (PortDllVm.HasHookMethod("OnUseSkillMessageRequest")) PortDllVm.PostfixByMethod("OnUseSkillMessageRequest", this, new object[] { connectionToClient, request }, null);}
+	}
 
 	public void OnAnswerQuestionMessageRequest(NetworkConnectionToClient connectionToClient, AnswerQuestionMessageRequest_C2S request)
 	{

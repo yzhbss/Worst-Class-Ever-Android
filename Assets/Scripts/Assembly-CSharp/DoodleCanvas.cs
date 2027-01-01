@@ -21,7 +21,7 @@ internal sealed class DoodleCanvas
 		{
 			if (Pointer == (IntPtr)0)
 			{
-				Pointer = (nint)BurstCompiler.GetILPPMethodFunctionPointer2(DeferredCompilation, (RuntimeMethodHandle)/*OpCode not supported: LdMemberToken*/, typeof(RasterRows_000020C6_0024PostfixBurstDelegate).TypeHandle);
+				Pointer = (nint)BurstCompiler.GetILPPMethodFunctionPointer2(DeferredCompilation, default(RuntimeMethodHandle), typeof(RasterRows_000020C6_0024PostfixBurstDelegate).TypeHandle);
 			}
 			P_0 = Pointer;
 		}
@@ -35,7 +35,7 @@ internal sealed class DoodleCanvas
 
 		public static void Constructor()
 		{
-			DeferredCompilation = BurstCompiler.CompileILPPMethod2((RuntimeMethodHandle)/*OpCode not supported: LdMemberToken*/);
+			DeferredCompilation = (IntPtr)0;
 		}
 
 		public static void Initialize()
