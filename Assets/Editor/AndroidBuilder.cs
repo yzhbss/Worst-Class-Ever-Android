@@ -75,6 +75,42 @@ public static class AndroidBuilder
             + " / minSdk=" + PlayerSettings.Android.minSdkVersion + " / " + PackageName);
     }
 
+    /// <summary>
+    /// 某些冷启动/批量导入路径下 Unity 2022.3 未初始化 EditorCompilation.outputDirectory，
+    /// 导致 BuildAssetBundles / BuildPlayer 报 “Must set an output directory through
+    /// SetCompileScriptsOutputDirectory before compiling” 并在取兼容程序集时空引用段错误。
+    /// 这里通过反射补齐与 Unity 播放器编译一致的目录，避免构建流程中断。
+    /// </summary>
+    private static void EnsureCompileScriptsOutputDirectory()
+    {
+        try
+        {
+            var t = typeof(Editor).Assembly.GetType("UnityEditor.Scripting.ScriptCompilation.EditorCompilationInterface");
+            if (t == null) { Debug.LogWarning("[Port] 未找到 EditorCompilationInterface"); return; }
+            var flags = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic;
+            var get = t.GetMethod("GetCompileScriptsOutputDirectory", flags);
+            var set = t.GetMethod("SetCompileScriptsOutputDirectory", flags);
+            if (get == null || set == null) { Debug.LogWarning("[Port] 未找到编译输出目录访问器"); return; }
+            string current = null;
+            try { current = get.Invoke(null, null) as string; } catch { }
+            if (string.IsNullOrEmpty(current))
+            {
+                const string dir = "Library/PlayerScriptAssemblies";
+                Directory.CreateDirectory(dir);
+                set.Invoke(null, new object[] { dir });
+                Debug.Log("[Port] 初始化脚本编译输出目录: " + dir);
+            }
+            else
+            {
+                Debug.Log("[Port] 脚本编译输出目录已就绪: " + current);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Port] 初始化脚本编译输出目录失败: " + e.Message);
+        }
+    }
+
     [MenuItem("移植/2. 构建 APK", false, 2)]
     public static void BuildApk()
     {
@@ -91,6 +127,7 @@ public static class AndroidBuilder
             Debug.LogWarning("[Port] 启动同步刷新资源失败: " + e.Message);
         }
         Debug.Log("[Port] 启动资源同步完成，用时 " + swImport.Elapsed.TotalSeconds.ToString("F1") + "s，isCompiling=" + EditorApplication.isCompiling + " isUpdating=" + EditorApplication.isUpdating);
+        EnsureCompileScriptsOutputDirectory();
 
         // 关键：PlayerSettings.Android.* 写入的是「当前激活平台」对应的配置。
         // CI 里工程刚检出时激活平台是 Standalone，直接设置会导致切到 Android 后
