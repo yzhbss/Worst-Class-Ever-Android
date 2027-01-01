@@ -4824,7 +4824,7 @@ public class UnitMessageHandler : INetMessageHandler
 		if (PortDllVm.HasHookMethod("OnToiletState")) PortDllVm.PostfixByMethod("OnToiletState", this, new object[] { response }, null);}
 
 	[CompilerGenerated]
-	internal static int _003CSplitMarkedUnitSpawns_003Eg__MeasureHeader_007C156_0(int offset, ref _003C_003Ec__DisplayClass156_0 P_1)
+	private static int _003CSplitMarkedUnitSpawns_003Eg__MeasureHeader_007C156_0(int offset, ref _003C_003Ec__DisplayClass156_0 P_1)
 	{
 		P_1.writer.Reset();
 		NetworkMessages.Pack(new UnitCreateByMarkSyncMessageResponse_S2C

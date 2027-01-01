@@ -205,7 +205,7 @@ namespace Dissonance.Integrations.MirrorIgnorance
 			}
 		}
 
-		public override void SerializeSyncVars(NetworkWriter writer, bool forceAll)
+		protected override void SerializeSyncVars(NetworkWriter writer, bool forceAll)
 		{
 			base.SerializeSyncVars(writer, forceAll);
 			if (forceAll)
@@ -220,7 +220,7 @@ namespace Dissonance.Integrations.MirrorIgnorance
 			}
 		}
 
-		public override void DeserializeSyncVars(NetworkReader reader, bool initialState)
+		protected override void DeserializeSyncVars(NetworkReader reader, bool initialState)
 		{
 			base.DeserializeSyncVars(reader, initialState);
 			if (initialState)
