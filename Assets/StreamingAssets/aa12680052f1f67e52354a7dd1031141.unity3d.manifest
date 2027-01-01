@@ -1,0 +1,71 @@
+ManifestFileVersion: 0
+CRC: 4140042676
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 5e4947664f7e4b9fb06d23b617ef3e76
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: f2bf3c97c97bafb6cc400d35759ac584
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 5e4947664f7e4b9fb06d23b617ef3e76
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 20
+  Script: {instanceID: 0}
+- Class: 81
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 44d70cc20219cd84593f67d248eafe36, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 45e653bab7fb20e499bda25e1b646fea, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 86c6556701af9e04380698b89f691b6e, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 449ef5ebbe24720439ec31d15f7b6f3d, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: a4c41ac9245b87c4192012080077d830, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 0544e7b14d134a1449e61175446cfb95, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 36baaa8bdcb9d8b49b9199833965d2c3, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 36d1163fa822e8b418a0a603ec078d5c, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 59c2d12e25294fed88ce79078ccee398, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 72ece51f2901e7445ab60da3685d6b5f, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineBlendDefinition
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineBrain/BrainEvent
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineBrain/VcamActivatedEvent
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineImpulseListener/ImpulseReaction
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineVirtualCameraBase/TransitionParams
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.LensSettings
+- AssemblyName: Unity.RenderPipelines.Universal.Runtime
+  ClassName: UnityEngine.Rendering.Universal.TemporalAA/Settings
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+Assets:
+- Assets/Pack/Model/Camera/Camera_node.prefab
+Dependencies:
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/ea375c65131531fedd3825d6c077c6d5.unity3d

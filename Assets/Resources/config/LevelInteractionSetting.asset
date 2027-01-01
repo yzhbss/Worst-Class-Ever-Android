@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5906ad1dd6685a44c0ea453c4e4dd427, type: 3}
+  m_Name: LevelInteractionSetting
+  m_EditorClassIdentifier:
+  toiletStudentExtraDistance: 0.5
+  toiletLeftoverDropImpulse: 8
+  broomDropDistance: 0.5
+  bedEnterDuration: 0.35
+  vendingButtonPressDistance: 0.03
+  vendingButtonMoveDuration: 0.1
+  broadcastButtonPressDistance: 0.03
+  broadcastButtonMoveDuration: 0.1
+  backDoorRotationSpeed: 360
+  toiletDoorRotationSpeed: 180
+  examCameraFieldOfView: 40
+  examCameraFramingMargin: 1.2
+  examCameraTiltAngle: 25
+  examLookYawLimit: 12
+  examLookPitchLimit: 8
+  examLookSoftBoundary: 0.3
+  examLookSensitivity: 0.5
+  examLookSmoothSpeed: 16

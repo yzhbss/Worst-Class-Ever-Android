@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 713fa5aa1e411de88e39e22ae0b21f77, type: 3}
+  m_Name: SprintSetting
+  m_EditorClassIdentifier:
+  visualIntensity: 0.5
+  visualMinSpeed: 0.15
+  entryPulseDuration: 0.45
+  entryPulseCooldown: 0.8
+  entryPulseIntensity: 0.85
+  entryPulseExposure: 0.65
+  entryPulseTint: 0.6
+  entryPulseCenterVisibility: 0.2
+  edgeBlurIntensity: 1
+  edgeBlurPixels: 32
+  edgeBlurClearRadius: 0.17
+  edgeBlurOuterRadius: 0.42
+  lineCount: 42
+  innerRadius: 0.52
+  outerRadius: 1.05
+  lineLength: {x: 0.2, y: 0.4}
+  lineWidth: 0.0045
+  lineSpeed: 2.7
+  lineOutlineWidth: 2
+  speedLinesSortingOrder: 25000
+  lineBlendSpeed: 18
+  forwardLean: 2.2
+  bobFrequency: 3.6
+  bobVerticalAmplitude: 0.045
+  bobSideAmplitude: 0.028
+  bobRollAmplitude: 1.4
+  bobPitchAmplitude: 0.85
+  runwayCameraMotionScale: 0.4
+  runwaySideSwayAmplitude: 0.018
+  runwayPitchAmplitude: 0.5
+  runwayRollAmplitude: 0.6
+  colaCrawlCameraMotionScale: 0.25

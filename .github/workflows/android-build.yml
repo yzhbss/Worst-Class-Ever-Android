@@ -1,0 +1,148 @@
+name: Build Android APK
+
+on:
+  # 手动触发：Actions 页面点 "Run workflow"
+  workflow_dispatch:
+    inputs:
+      unity_version:
+        description: 'Unity 版本（默认与工程一致）'
+        required: false
+        default: '2022.3.62f3'
+
+  # 推送 main/master 自动构建（只改独立转换器工程时不重复跑游戏 APK）
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'ConverterApp/**'
+      - '.github/workflows/converter-build.yml'
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-android:
+    name: Build APK (Unity ${{ github.event.inputs.unity_version || '2022.3.62f3' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # GitHub 托管 runner 默认只有 ~14GB 空闲；Unity 镜像 + 导入 2.5G 资源 + 输出 APK 很容易爆盘
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@main
+        with:
+          tool-cache: true
+          android: true           # runner 自带 Android SDK/NDK 约 9GB，Unity 用镜像内的 SDK，必须删掉腾空间
+          dotnet: true
+          haskell: true
+          large-packages: true
+          docker-images: true
+          swap-storage: true
+
+      - name: Extra disk cleanup
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/swift /usr/lib/jvm /opt/microsoft/msedge /usr/share/az_15.6.1 /home/runner/.rustup /opt/az /usr/local/aws-cli /opt/actionarchivecache 2>/dev/null || true
+          sudo docker system prune -af --volumes 2>/dev/null || true
+          df -h /
+
+      # GitHub 托管 runner 只有 16GB 内存且没有 swap。本次打包的资产暴增（+1234 个网格/贴图），
+      # Unity 在编译 URP 着色器变体时内存吃紧，曾两次在同一位置（ShaderCompiler 编译中）
+      # 无日志卡死 40 分钟以上。加 12GB swap 作为内存缓冲，避免 OOM/假死。
+      - name: Create swap file
+        run: |
+          sudo fallocate -l 12G /swapfile || (sudo dd if=/dev/zero of=/swapfile bs=1M count=12288 status=none)
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+          nproc
+          swapon --show
+
+      # 注意：不能用 hashFiles('ProjectSettings/ProjectVersion.txt') 做 key。
+      # Unity 打开工程后会给该文件补写 m_EditorVersionWithRevision，导致
+      # 运行中 save 算出的 hash 与下次 checkout 时 restore 算出的不一致，缓存永远 miss。
+      - name: Restore Library cache
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: Library
+          key: Library-Android-2022.3.62f3-${{ github.sha }}
+          restore-keys: |
+            Library-Android-2022.3.62f3-
+            Library-Android-70733490199fa57dfd2443884273537c8ee47c7876a8b76bba4e35fffa5edb37-
+
+      - name: Build APK with GameCI
+        # 比 job 上限 (300 分钟) 提前 30 分钟超时，保证后面的「杀 Unity 进程 + 保存 Library 缓存」步骤还有时间跑完
+        timeout-minutes: 270
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ github.event.inputs.unity_version || '2022.3.62f3' }}
+          targetPlatform: Android
+          buildMethod: AndroidBuilder.BuildApk
+          versioning: None
+          allowDirtyBuild: true
+
+      # 取消/超时时 Unity 的 UnityShaderCompiler 可能还在后台写 Library/ShaderCache，
+      # 会让 actions/cache 的 tar 报 "file changed as we read it" 导致整个缓存保存失败。
+      # 先杀干净残留的 Unity 进程并落盘，再保存缓存。
+      - name: Stop Unity before saving cache
+        if: always()
+        run: |
+          sudo pkill -9 -f UnityShaderCompiler || true
+          sudo pkill -9 -f "Unity -batchmode" || true
+          sudo pkill -9 -f unity-builder || true
+          sleep 2
+          sync
+          echo "unity leftover processes cleaned"
+
+      # 即使构建失败也把已完成的 Library 导入结果存起来，下次不再重跑 87 分钟导入
+      - name: Save Library cache
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: Library
+          key: Library-Android-2022.3.62f3-${{ github.sha }}
+
+      - name: Show build output
+        if: always()
+        run: |
+          ls -lh Build 2>/dev/null || echo "Build 目录不存在"
+          ls -lh Build/*.apk 2>/dev/null || true
+
+      - name: Verify APK manifest
+        if: success()
+        run: |
+          python3 - <<'PY'
+          import zipfile, sys
+          p = "Build/WorstClassEver.apk"
+          z = zipfile.ZipFile(p)
+          xml = z.read("AndroidManifest.xml").decode("utf-16le", errors="ignore")
+          need = ["android.intent.action.MAIN", "android.intent.category.LAUNCHER",
+                  "com.unity3d.player.UnityPlayerActivity", "com.funcore.worstclassever",
+                  "MANAGE_EXTERNAL_STORAGE", "READ_EXTERNAL_STORAGE"]
+          missing = [k for k in need if k not in xml]
+          if missing:
+              print("FATAL: APK manifest missing", missing)
+              sys.exit(1)
+          print("APK manifest OK")
+          PY
+
+      - name: Upload APK artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorstClassEver-APK
+          path: |
+            Build/*.apk
+            Build/**/*.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f44f73e3ae251ef46e4836e2a7712078, type: 3}
+  m_Name: StudentNPCDormitoryBehaviorPool
+  m_EditorClassIdentifier:
+  cleaning:
+    actionRadius: 5
+    litterWeight: 4
+    sweepWeight: 2
+    idleWeight: 2
+    returnWeight: 1
+    returnDelay: {x: 0.3, y: 1}
+    drawerWeight: 2
+    inspectDrawerWeight: 2
+    drawerInteractionDistance: 0.3
+    drawerBodyMargin: 0.05
+    inspectDrawerDuration: {x: 1, y: 3}
+    interval: {x: 1, y: 3}
+    sweepDuration: {x: 4, y: 8}
+    idleDuration: {x: 2, y: 5}
+  dormitory: 1
+  playgroundWanderWeight: 1
+  wanderArrivalTurnChance: 0.3
+  wanderArrivalTurnDelay: {x: 0, y: 1}
+  wanderArrivalTurnDuration: {x: 0.1, y: 0.5}
+  playgroundExerciseWeight: 1
+  playgroundExerciseDuration: {x: 8, y: 15}
+  playgroundRunWeight: 1
+  playgroundRunDuration: {x: 15, y: 30}
+  radioExercise:
+    startOffsetSeconds: 1
+    positionRadius: 1
+    facingJitterDegrees: 100
+    occupancyCheckInterval: 0.5
+    occupancyRadius: 0.45
+  initialDelayMin: 0
+  initialDelayMax: 1
+  repeatDelayMin: 0.75
+  repeatDelayMax: 3
+  allowConsecutiveBehavior: 1
+  teacherAttentionDistance: 2
+  lookTeacherWeightMultiplier: 30
+  behaviors:
+  - conveyorLook:
+      mode: 0
+      maxAngle: 70
+      itemDistance: 2
+      slotDistance: 6
+      turnSpeed: 100
+      glanceDuration: 1
+      noiseAngle: 0.5
+      noiseInterval: {x: 0.7, y: 1.4}
+      noiseSmoothTime: 0.3
+      pauseChance: 0.12
+      reverseChance: 0.08
+    behaviorType: 0
+    chairType: 5
+    weight: 2
+    durationMin: 1
+    durationMax: 3
+    busToiletPickInterval: {x: 30, y: 45}
+    interruptible: 1
+    lookBlackBoard:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxTurnAngleMin: 70
+      maxTurnAngleMax: 70
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    lookTeacher:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxFollowAngleMin: 70
+      maxFollowAngleMax: 70
+      followSpeedMin: 120
+      followSpeedMax: 120
+      lostTargetResetDurationMin: 1
+      lostTargetResetDurationMax: 1
+    readBook:
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+      headDownSpeedMin: 180
+      headDownSpeedMax: 180
+      headUpSpeedMin: 180
+      headUpSpeedMax: 180
+    write:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      loopCountMin: 1
+      loopCountMax: 1
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+    turnBookPage:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      pageTurnIntervalMin: 0.5
+      pageTurnIntervalMax: 0.5
+      repeatCountMin: 1
+      repeatCountMax: 1
+    lookAround:
+      turnAngleMin: 60
+      turnAngleMax: 120
+      turnSpeedMin: 120
+      turnSpeedMax: 300
+      resetSpeedMin: 55
+      resetSpeedMax: 85
+    examPaper:
+      headDownAngleMin: 45
+      headDownAngleMax: 55
+      writeProbability: 0.5
+      writeDelayMin: 1
+      writeDelayMax: 3
+      writeDurationMin: 2
+      writeDurationMax: 5
+  - conveyorLook:
+      mode: 0
+      maxAngle: 70
+      itemDistance: 2
+      slotDistance: 6
+      turnSpeed: 100
+      glanceDuration: 1
+      noiseAngle: 0.5
+      noiseInterval: {x: 0.7, y: 1.4}
+      noiseSmoothTime: 0.3
+      pauseChance: 0.12
+      reverseChance: 0.08
+    behaviorType: 7
+    chairType: 5
+    weight: 18
+    durationMin: 3
+    durationMax: 7
+    busToiletPickInterval: {x: 30, y: 45}
+    interruptible: 1
+    lookBlackBoard:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxTurnAngleMin: 70
+      maxTurnAngleMax: 70
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    lookTeacher:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxFollowAngleMin: 70
+      maxFollowAngleMax: 70
+      followSpeedMin: 120
+      followSpeedMax: 120
+      lostTargetResetDurationMin: 1
+      lostTargetResetDurationMax: 1
+    readBook:
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+      headDownSpeedMin: 180
+      headDownSpeedMax: 180
+      headUpSpeedMin: 180
+      headUpSpeedMax: 180
+    write:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      loopCountMin: 1
+      loopCountMax: 1
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+    turnBookPage:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      pageTurnIntervalMin: 0.5
+      pageTurnIntervalMax: 0.5
+      repeatCountMin: 1
+      repeatCountMax: 1
+    lookAround:
+      turnAngleMin: 25
+      turnAngleMax: 80
+      turnSpeedMin: 120
+      turnSpeedMax: 300
+      resetSpeedMin: 55
+      resetSpeedMax: 85
+    examPaper:
+      headDownAngleMin: 45
+      headDownAngleMax: 55
+      writeProbability: 0.5
+      writeDelayMin: 1
+      writeDelayMax: 3
+      writeDurationMin: 2
+      writeDurationMax: 5
+  - conveyorLook:
+      mode: 0
+      maxAngle: 70
+      itemDistance: 2
+      slotDistance: 6
+      turnSpeed: 100
+      glanceDuration: 1
+      noiseAngle: 0.5
+      noiseInterval: {x: 0.7, y: 1.4}
+      noiseSmoothTime: 0.3
+      pauseChance: 0.12
+      reverseChance: 0.08
+    behaviorType: 2
+    chairType: 5
+    weight: 4
+    durationMin: 2
+    durationMax: 5
+    busToiletPickInterval: {x: 30, y: 45}
+    interruptible: 1
+    lookBlackBoard:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxTurnAngleMin: 70
+      maxTurnAngleMax: 70
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    lookTeacher:
+      turnSpeedMin: 150
+      turnSpeedMax: 360
+      maxFollowAngleMin: 90
+      maxFollowAngleMax: 160
+      followSpeedMin: 50
+      followSpeedMax: 150
+      lostTargetResetDurationMin: 0.6
+      lostTargetResetDurationMax: 1.2
+    readBook:
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+      headDownSpeedMin: 180
+      headDownSpeedMax: 180
+      headUpSpeedMin: 180
+      headUpSpeedMax: 180
+    write:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      loopCountMin: 1
+      loopCountMax: 1
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+    turnBookPage:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      pageTurnIntervalMin: 0.5
+      pageTurnIntervalMax: 0.5
+      repeatCountMin: 1
+      repeatCountMax: 1
+    lookAround:
+      turnAngleMin: 45
+      turnAngleMax: 45
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    examPaper:
+      headDownAngleMin: 45
+      headDownAngleMax: 55
+      writeProbability: 0.5
+      writeDelayMin: 1
+      writeDelayMax: 3
+      writeDurationMin: 2
+      writeDurationMax: 5
+  - conveyorLook:
+      mode: 0
+      maxAngle: 70
+      itemDistance: 2
+      slotDistance: 6
+      turnSpeed: 100
+      glanceDuration: 1
+      noiseAngle: 0.5
+      noiseInterval: {x: 0.7, y: 1.4}
+      noiseSmoothTime: 0.3
+      pauseChance: 0.12
+      reverseChance: 0.08
+    behaviorType: 8
+    chairType: 5
+    weight: 2
+    durationMin: 3
+    durationMax: 6
+    busToiletPickInterval: {x: 30, y: 45}
+    interruptible: 1
+    lookBlackBoard:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxTurnAngleMin: 70
+      maxTurnAngleMax: 70
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    lookTeacher:
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      maxFollowAngleMin: 70
+      maxFollowAngleMax: 70
+      followSpeedMin: 120
+      followSpeedMax: 120
+      lostTargetResetDurationMin: 1
+      lostTargetResetDurationMax: 1
+    readBook:
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+      headDownSpeedMin: 180
+      headDownSpeedMax: 180
+      headUpSpeedMin: 180
+      headUpSpeedMax: 180
+    write:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      loopCountMin: 1
+      loopCountMax: 1
+      headDownAngleMin: 25
+      headDownAngleMax: 25
+    turnBookPage:
+      animationSpeedMin: 1
+      animationSpeedMax: 1
+      pageTurnIntervalMin: 0.5
+      pageTurnIntervalMax: 0.5
+      repeatCountMin: 1
+      repeatCountMax: 1
+    lookAround:
+      turnAngleMin: 45
+      turnAngleMax: 45
+      turnSpeedMin: 180
+      turnSpeedMax: 180
+      resetSpeedMin: 180
+      resetSpeedMax: 180
+    examPaper:
+      headDownAngleMin: 45
+      headDownAngleMax: 55
+      writeProbability: 0.5
+      writeDelayMin: 1
+      writeDelayMax: 3
+      writeDurationMin: 2
+      writeDurationMax: 5

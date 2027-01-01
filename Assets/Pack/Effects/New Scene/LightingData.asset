@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1120 &112000000
+LightingDataAsset:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LightingData
+  m_Scene: {fileID: 102900000, guid: 9d94bc9a31d176e48ad3865997280142, type: 3}
+  m_Lightmaps: []
+  m_AOTextures: []
+  m_LightmapsCacheFiles: []
+  m_LightProbes: {fileID: 0}
+  m_LightmapsMode: 1
+  m_BakedAmbientProbeInLinear:
+    sh[ 0]: 0.18146831
+    sh[ 1]: -0.0056118337
+    sh[ 2]: 0.005980931
+    sh[ 3]: -0.01345816
+    sh[ 4]: -0.010563579
+    sh[ 5]: 0.004693294
+    sh[ 6]: 0.006834153
+    sh[ 7]: -0.010665339
+    sh[ 8]: 0.0300302
+    sh[ 9]: 0.2271013
+    sh[10]: 0.04121555
+    sh[11]: 0.009402305
+    sh[12]: -0.021158753
+    sh[13]: -0.016873134
+    sh[14]: 0.0074964855
+    sh[15]: 0.009258095
+    sh[16]: -0.015536653
+    sh[17]: 0.04168461
+    sh[18]: 0.30739555
+    sh[19]: 0.12643553
+    sh[20]: 0.016179718
+    sh[21]: -0.036411174
+    sh[22]: -0.030232545
+    sh[23]: 0.013432207
+    sh[24]: 0.010236526
+    sh[25]: -0.022461826
+    sh[26]: 0.050902188
+  m_LightmappedRendererData: []
+  m_LightmappedRendererDataIDs: []
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_EnlightenSceneMappingRendererIDs: []
+  m_Lights:
+  - targetObject: 7382
+    targetPrefab: 0
+  m_LightBakingOutputs:
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  m_BakedReflectionProbeCubemapCacheFiles: []
+  m_BakedReflectionProbeCubemaps:
+  - {fileID: 8900000, guid: b019e7e5e2b792e429e2569213005531, type: 3}
+  m_BakedReflectionProbes: []
+  m_EnlightenData: 556e69747946530000000008352e782e7800323032322e332e3632663300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenDataVersion: 112

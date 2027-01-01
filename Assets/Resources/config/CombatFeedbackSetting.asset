@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e9e1976f470e4adc683b504b66484a6, type: 3}
+  m_Name: CombatFeedbackSetting
+  m_EditorClassIdentifier:
+  swingShake:
+    duration: 0.14
+    position: 0.03
+    rotation: 1.35
+    frequency: 18.2
+  hitShake:
+    duration: 0.2
+    position: 0.065
+    rotation: 1.5
+    frequency: 18
+  hitPause: 0
+  itemInteraction:
+    strength: 0.35
+    duration: 0.09
+  lightThrow:
+    strength: 0.22
+    duration: 0.06
+  lightHit:
+    strength: 0.45
+    duration: 0.1
+  horizontalSwing:
+    strength: 0.35
+    duration: 0.09
+  horizontalHit:
+    strength: 0.65
+    duration: 0.14
+  heavySwing:
+    strength: 0.55
+    duration: 0.12
+  heavyHit:
+    strength: 0.8
+    duration: 0.18
+  stunHit:
+    strength: 0.75
+    duration: 0.16
+  nearbyImpact:
+    strength: 0.5
+    duration: 0.16

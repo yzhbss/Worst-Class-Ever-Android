@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!200 &20000000
+ShaderVariantCollection:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Campus134 P2 Common
+  m_Shaders:
+  - first: {fileID: 4800000, guid: c8fb56b954644e64e8b706c6dcfb192c, type: 3}
+    second:
+      variants:
+      - keywords:
+        passType: 0
+  - first: {fileID: 4800000, guid: 1bff8e8fda284f34f83643801cd2ca21, type: 3}
+    second:
+      variants:
+      - keywords:
+        passType: 0
+  - first: {fileID: 4800000, guid: 3835b5e656f45054089b94609e2feeff, type: 3}
+    second:
+      variants:
+      - keywords:
+        passType: 13
+  - first: {fileID: 4800000, guid: 8c61cc3556f5ab7489cdf92f37e4321c, type: 3}
+    second:
+      variants:
+      - keywords: FOG_EXP2
+        passType: 14
+  - first: {fileID: 4800000, guid: dcbcb6c5ac770c044ab218d51b61883f, type: 3}
+    second:
+      variants:
+      - keywords:
+        passType: 8
+      - keywords:
+        passType: 13
+  - first: {fileID: 4800000, guid: 5ee2eb811d8393b4581a835ac6fe42d9, type: 3}
+    second:
+      variants:
+      - keywords: FOG_EXP2
+        passType: 14

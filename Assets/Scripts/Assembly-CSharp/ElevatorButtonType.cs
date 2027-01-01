@@ -1,0 +1,26 @@
+public enum ElevatorButtonType
+{
+	Floor1 = 1,
+	Floor2 = 2,
+	Floor3 = 3,
+	Floor4 = 4,
+	Floor5 = 5,
+	Floor6 = 6,
+	Floor7 = 7,
+	Floor8 = 8,
+	Floor9 = 9,
+	Floor10 = 10,
+	Floor11 = 11,
+	Floor12 = 12,
+	Floor13 = 13,
+	Floor14 = 14,
+	Floor15 = 15,
+	OpenDoor = 101,
+	CloseDoor = 102,
+	EmergencyCover = 103,
+	ReservedLeft = 104,
+	ReservedCenter = 105,
+	ReservedRight = 106,
+	AnomalyFloor = 137,
+	BackroomsFloor = 10000
+}

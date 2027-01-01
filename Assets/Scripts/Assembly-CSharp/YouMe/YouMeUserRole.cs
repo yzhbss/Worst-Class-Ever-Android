@@ -1,0 +1,13 @@
+namespace YouMe
+{
+	public enum YouMeUserRole
+	{
+		YOUME_USER_NONE = 0,
+		YOUME_USER_TALKER_FREE = 1,
+		YOUME_USER_TALKER_ON_DEMAND = 2,
+		YOUME_USER_LISTENER = 3,
+		YOUME_USER_COMMANDER = 4,
+		YOUME_USER_HOST = 5,
+		YOUME_USER_GUSET = 6
+	}
+}

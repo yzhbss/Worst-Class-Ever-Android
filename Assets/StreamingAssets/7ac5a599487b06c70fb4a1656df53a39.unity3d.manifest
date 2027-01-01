@@ -1,0 +1,46 @@
+ManifestFileVersion: 0
+CRC: 1102661678
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: d450ecab0a4291ae8ada53c62e0ae600
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: bdff0a098fd7757054074acae8184e5d
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: d450ecab0a4291ae8ada53c62e0ae600
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
+- Class: 114
+  Script: {fileID: 11500000, guid: 8e8c05507caeccc4cbee368ad4a9818d, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 128
+  Script: {instanceID: 0}
+- Class: 222
+  Script: {instanceID: 0}
+- Class: 224
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Events.PersistentCallGroup
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.RectOffset
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.FontData
+- AssemblyName: UnityEngine.UI
+  ClassName: UnityEngine.UI.MaskableGraphic/CullStateChangedEvent
+Assets:
+- Assets/Pack/UI/Prefabs/RoomSetting/SubRulePanel/TeacherRulePanel.prefab
+- Assets/Pack/UI/Prefabs/RoomSetting/SubRulePanel/StudentRulePanel.prefab
+- Assets/Pack/UI/Prefabs/RoomSetting/SubRulePanel/PropsRulePanel.prefab
+- Assets/Pack/UI/Prefabs/RoomSetting/SubRulePanel/ClassRulePanel.prefab
+Dependencies:
+- E:/Project/HNClass/SVN_2/Dev/Release/AssetBundle/Windows/cd947bf216f11871b8ee8d127f4a1ca7.unity3d

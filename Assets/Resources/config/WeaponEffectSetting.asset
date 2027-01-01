@@ -1,0 +1,108 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59b7038b7234e73a0e592f171232a77b, type: 3}
+  m_Name: WeaponEffectSetting
+  m_EditorClassIdentifier:
+  slashProjectilePrefab: {fileID: 1709254077376921, guid: 26f021cf894cc354abeda8d9cb9cbe36, type: 2}
+  eraserProjectilePrefab: {fileID: 1709254077376921, guid: c4a6268e4174e5c42ae8de3451b836ac, type: 2}
+  eraserExplosionPrefab: {fileID: 1709254077376921, guid: da750af35f7a24b44bf69258d97242b1, type: 2}
+  horizontalSlashBoxSize: {x: 1.1, y: 0.1, z: 0.3}
+  horizontalSlashLaunchForwardOffset: 0.35
+  horizontalSlashLaunchDrop: 0.05
+  horizontalSlashMaxPitch: 75
+  horizontalSlashSpeed: 3.5
+  horizontalSlashRange: 1.65
+  horizontalSlashEnvironmentRadius: 0.1
+  slashArcDepth: 0.302
+  slashBlade:
+    width: 0.02
+    opacity: 0.9
+    color: {r: 0.96, g: 0.97999996, b: 1, a: 1}
+    softness: 0.4
+    widthAlongArc:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.05
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.15
+        value: 0.45
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.85
+        value: 0.45
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.05
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  slashTrail:
+    opacity: 0.882
+    length: 0.763
+    color: {r: 0.96, g: 0.97999996, b: 1, a: 1}
+    centerRetention: 1.07
+    sideLengthFalloff: 0.65
+    tailFalloff: 1.76
+    distortionStrength: 0.1356
+    distortionScale: 25.1
+    distortionSpeed: 1.98
+  verticalSlashLaunchForwardOffset: 0.35
+  verticalVisualHeightMultiplier: 0.6
+  verticalBladeWidthMultiplier: 2.5
+  verticalVisualDepthMultiplier: 1
+  verticalTrailLengthMultiplier: 2.6
+  verticalBladeTipRetention: 0.206
+  verticalIntersectionFadeDistance: 1.25
+  verticalWaveShake:
+    positionAmplitude: 0.075
+    yawAmplitude: 0.55
+    frequency: 26
+    innerRadius: 5
+    radiusMultiplier: 1
+    aheadDistance: 10
+    wakeDistance: 9
+  appearDuration: 0.05
+  fadeDuration: 0.15

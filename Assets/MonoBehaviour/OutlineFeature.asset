@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e590a912955a8116c909971032f5057e, type: 3}
+  m_Name: OutlineFeature
+  m_EditorClassIdentifier:
+  m_Active: 1
+  shader: {fileID: 4800000, guid: c8fb56b954644e64e8b706c6dcfb192c, type: 3}
+  settings:
+    outlineColor: {r: 0.3962264, g: 2.4785109, b: 4, a: 1}
+    outlineWidth: 0.002
+    outlineRenderingLayerMask: 2

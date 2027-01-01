@@ -1,0 +1,287 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: Keyboard
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/keyboard
+  _glyphs:
+  - _key: a
+    _value: {fileID: 21300000, guid: dc636409905321a4987dd8c5cc08652f, type: 2}
+  - _key: b
+    _value: {fileID: 21300000, guid: c994895ef9ff43f4a898e58aa9739d9c, type: 2}
+  - _key: c
+    _value: {fileID: 21300000, guid: 57ffae879f467384f85209c47f0c70d8, type: 2}
+  - _key: d
+    _value: {fileID: 21300000, guid: e072311d64edbd14f8c887a70a81cfac, type: 2}
+  - _key: e
+    _value: {fileID: 21300000, guid: 6275150f1b9bd0540b0ebc13f404311e, type: 2}
+  - _key: f
+    _value: {fileID: 21300000, guid: f5041f4897d7d7a4592ea1ffa1940f12, type: 2}
+  - _key: g
+    _value: {fileID: 21300000, guid: 4a63b7bdbd4b12c44ae625b330519c07, type: 2}
+  - _key: h
+    _value: {fileID: 21300000, guid: 020838587a4edb743b4afdfdc3951ed2, type: 2}
+  - _key: i
+    _value: {fileID: 21300000, guid: 67463057017451c44af21777d7f7f93c, type: 2}
+  - _key: j
+    _value: {fileID: 21300000, guid: 56517353c23719f4587b3310518e1f78, type: 2}
+  - _key: k
+    _value: {fileID: 21300000, guid: 20497805888b4b249a2e98d934eb8034, type: 2}
+  - _key: l
+    _value: {fileID: 21300000, guid: 2e4c1015984ac8b4da4507b12d70b872, type: 2}
+  - _key: m
+    _value: {fileID: 21300000, guid: 47db5b440e9c2ff4b87e9dc7734cfde9, type: 2}
+  - _key: n
+    _value: {fileID: 21300000, guid: 5c5d1b0346aa2364ea141e7bf531d8c6, type: 2}
+  - _key: o
+    _value: {fileID: 21300000, guid: 7794db04691b7a84d904f17a9c1253a3, type: 2}
+  - _key: p
+    _value: {fileID: 21300000, guid: 29c91e17a9e25fc47b27e98e1997fb78, type: 2}
+  - _key: q
+    _value: {fileID: 21300000, guid: 0583a462fa1e12b4093f45adfed01614, type: 2}
+  - _key: r
+    _value: {fileID: 21300000, guid: 2ec49e81b4cdded4d8a219f5612ab22c, type: 2}
+  - _key: s
+    _value: {fileID: 21300000, guid: 0e45388d0da94e44397881716cd99f88, type: 2}
+  - _key: t
+    _value: {fileID: 21300000, guid: 5fef3079bec6f5d48860ba14659fa5a9, type: 2}
+  - _key: u
+    _value: {fileID: 21300000, guid: 2dd2bae8b435d2447b0a468e8e82a15a, type: 2}
+  - _key: v
+    _value: {fileID: 21300000, guid: e916d94779d46f048b91bb3f19cb2540, type: 2}
+  - _key: w
+    _value: {fileID: 21300000, guid: f453c3344cdd1c642aa8d22f50a8c7fd, type: 2}
+  - _key: x
+    _value: {fileID: 21300000, guid: e687e992985896a47b15d064919f6012, type: 2}
+  - _key: y
+    _value: {fileID: 21300000, guid: 046c9888aac822049b5b1c0fb80d154b, type: 2}
+  - _key: z
+    _value: {fileID: 21300000, guid: cdee4a72eae3a054f8aab8350ad0ec65, type: 2}
+  - _key: alpha_0
+    _value: {fileID: 21300000, guid: 952e33355953a684c8ffd5e4209dd5a6, type: 2}
+  - _key: alpha_1
+    _value: {fileID: 21300000, guid: 7e324c246e10f5c4ea077b450e13e1a2, type: 2}
+  - _key: alpha_2
+    _value: {fileID: 21300000, guid: 625930018bb64894286587aaf9994992, type: 2}
+  - _key: alpha_3
+    _value: {fileID: 21300000, guid: caa2b991f95f84f438f441683db27408, type: 2}
+  - _key: alpha_4
+    _value: {fileID: 21300000, guid: d6615c93c12ec274c9e7545cee021850, type: 2}
+  - _key: alpha_5
+    _value: {fileID: 21300000, guid: 79e455ad3bb0eaf439d48c6402aaddad, type: 2}
+  - _key: alpha_6
+    _value: {fileID: 21300000, guid: 71b303dfd23340042aef9681c3b05d2b, type: 2}
+  - _key: alpha_7
+    _value: {fileID: 21300000, guid: 4f1d20f162958e74e9fe064170aa7e24, type: 2}
+  - _key: alpha_8
+    _value: {fileID: 21300000, guid: 98d06f76c5183fc4fa5cdc81a37f5a93, type: 2}
+  - _key: alpha_9
+    _value: {fileID: 21300000, guid: 5b6a35d4f445c774a9f8bc732f83977a, type: 2}
+  - _key: keypad_0
+    _value: {fileID: 21300000, guid: 0c76b19030610ef439aa5a16190580b3, type: 2}
+  - _key: keypad_1
+    _value: {fileID: 21300000, guid: b1beb30a99ab6f94bab32afb65f4441c, type: 2}
+  - _key: keypad_2
+    _value: {fileID: 21300000, guid: c3d8abc5501c62b4b9b3b44879b3b51a, type: 2}
+  - _key: keypad_3
+    _value: {fileID: 21300000, guid: f7f71e4f99cb5f34b824db8f7579d5b7, type: 2}
+  - _key: keypad_4
+    _value: {fileID: 21300000, guid: 958430f33cfaa9743a33989093e54e22, type: 2}
+  - _key: keypad_5
+    _value: {fileID: 21300000, guid: 1f4e1ae5e31b94443bf9e47c5f523884, type: 2}
+  - _key: keypad_6
+    _value: {fileID: 21300000, guid: 2d00916ad3a376e4b921ce0a6bcea714, type: 2}
+  - _key: keypad_7
+    _value: {fileID: 21300000, guid: 0db609ac282d8ff4f894ee01d4129add, type: 2}
+  - _key: keypad_8
+    _value: {fileID: 21300000, guid: 406fea87c9041c0439f156b9e9c8b4e6, type: 2}
+  - _key: keypad_9
+    _value: {fileID: 21300000, guid: 3b1f11c72aa5ed04bba5a32a1216e645, type: 2}
+  - _key: keypad_period
+    _value: {fileID: 21300000, guid: 8998e80ea57abf34b81ba6635a704b51, type: 2}
+  - _key: keypad_slash
+    _value: {fileID: 21300000, guid: 453068168028b4e49972c12c8f7178b8, type: 2}
+  - _key: keypad_asterisk
+    _value: {fileID: 21300000, guid: e94f6f7053ae02746af86b5b6102a722, type: 2}
+  - _key: keypad_minus
+    _value: {fileID: 21300000, guid: 3b18cd078fe03eb4b8f2659e7d442308, type: 2}
+  - _key: keypad_plus
+    _value: {fileID: 21300000, guid: 8551b4b004772854486a0a7b60b59483, type: 2}
+  - _key: keypad_enter
+    _value: {fileID: 21300000, guid: 2917cba42152dd645a22e60fdc76ef74, type: 2}
+  - _key: keypad_equals
+    _value: {fileID: 21300000, guid: ab7b198a9f793664ab2d813f13065389, type: 2}
+  - _key: space
+    _value: {fileID: 21300000, guid: afb7293844ff864469083f04436aede2, type: 2}
+  - _key: backspace
+    _value: {fileID: 21300000, guid: e89164bb357a395439a4592843f74cbc, type: 2}
+  - _key: tab
+    _value: {fileID: 21300000, guid: 65d12408b2a7bba44ad811ccbe9cd28f, type: 2}
+  - _key: clear
+    _value: {fileID: 21300000, guid: 15078b5b4fe0f724ca7c5878daf30199, type: 2}
+  - _key: return
+    _value: {fileID: 21300000, guid: 03d4f0145d35f2c40ad276810e199fe3, type: 2}
+  - _key: pause
+    _value: {fileID: 21300000, guid: 2ea83cb7d90091f469c5ae43bed9805d, type: 2}
+  - _key: escape
+    _value: {fileID: 21300000, guid: cf9fdca333920f542b938593ec848deb, type: 2}
+  - _key: exclamation_point
+    _value: {fileID: 21300000, guid: ca2bc6baa62209e47b6384627da45e22, type: 2}
+  - _key: double_quote
+    _value: {fileID: 21300000, guid: 8c78c2c2267d98a4d9a0482af4b3081c, type: 2}
+  - _key: hash
+    _value: {fileID: 21300000, guid: 5f1b19b2e9a226d438831ba26e2c96b7, type: 2}
+  - _key: dollar_sign
+    _value: {fileID: 21300000, guid: cf568d7d72c26ee459ddee7304dfd384, type: 2}
+  - _key: ampersand
+    _value: {fileID: 21300000, guid: c6cdfbb7eef946c4f86767ca214a5bbd, type: 2}
+  - _key: quote
+    _value: {fileID: 21300000, guid: 4c936c293d2880a40bc3b60250933fab, type: 2}
+  - _key: left_parenthesis
+    _value: {fileID: 21300000, guid: 79bcb2c8c6b226148be42adca0d6ec41, type: 2}
+  - _key: right_parenthesis
+    _value: {fileID: 21300000, guid: 3cf90f23e2187054b93c525de92e8f2f, type: 2}
+  - _key: asterisk
+    _value: {fileID: 21300000, guid: e6a3a7e4514887741a7768f1b657723f, type: 2}
+  - _key: plus
+    _value: {fileID: 21300000, guid: 28465545a3af97e44858b24aea4dda85, type: 2}
+  - _key: comma
+    _value: {fileID: 21300000, guid: a557e0a5052d3384999065714be0c308, type: 2}
+  - _key: minus
+    _value: {fileID: 21300000, guid: ef025eb7e0512c342a818d192926e4f5, type: 2}
+  - _key: period
+    _value: {fileID: 21300000, guid: 3c8b34fdae75f3f4c999a3ad57ca1780, type: 2}
+  - _key: slash
+    _value: {fileID: 21300000, guid: 11297aa55af477a4aa1eb45aaec8e66a, type: 2}
+  - _key: colon
+    _value: {fileID: 21300000, guid: 6a58d18a21d1d7340aa7687973cc3be8, type: 2}
+  - _key: semicolon
+    _value: {fileID: 21300000, guid: 7475dbe03170d0a40b4926cef540ad9f, type: 2}
+  - _key: less_than
+    _value: {fileID: 21300000, guid: b05ccc882c9554c4faeb3903b3f6996d, type: 2}
+  - _key: equals
+    _value: {fileID: 21300000, guid: f45755cdc9571474889988b774576766, type: 2}
+  - _key: greater_than
+    _value: {fileID: 21300000, guid: baacc56a2445e9b44a8447f9e2611e7d, type: 2}
+  - _key: question_mark
+    _value: {fileID: 21300000, guid: a6be5f34aa73e4a48be82e92c062f54a, type: 2}
+  - _key: at
+    _value: {fileID: 21300000, guid: 70e3802dfe1307649bc4fb7fcb2d2cc9, type: 2}
+  - _key: left_bracket
+    _value: {fileID: 21300000, guid: 7f13d780d62ba9a479c1a6990788b320, type: 2}
+  - _key: backslash
+    _value: {fileID: 21300000, guid: 5abdcb1a543033245832ea85334f7091, type: 2}
+  - _key: right_bracket
+    _value: {fileID: 21300000, guid: 6b3c7f96446788f459989729bcad4456, type: 2}
+  - _key: caret
+    _value: {fileID: 21300000, guid: b3a8ee6f41358704e9238fdab783d704, type: 2}
+  - _key: underscore
+    _value: {fileID: 21300000, guid: ca9aa9740282187468e4a73b97443cb3, type: 2}
+  - _key: back_quote
+    _value: {fileID: 21300000, guid: 48fd499aba8e6a74383d2779a171216f, type: 2}
+  - _key: delete
+    _value: {fileID: 21300000, guid: 9ac48e05b4261f04eb472f39aa002898, type: 2}
+  - _key: up_arrow
+    _value: {fileID: 21300000, guid: c9fc64b578ee91e489cb70aede7246d3, type: 2}
+  - _key: down_arrow
+    _value: {fileID: 21300000, guid: 538b462542677a1458c4b5b77dd0ced8, type: 2}
+  - _key: right_arrow
+    _value: {fileID: 21300000, guid: 4ff251499a8273a4798f297d1291e706, type: 2}
+  - _key: left_arrow
+    _value: {fileID: 21300000, guid: 1f2b114d34d22704eb839ac8ee650a5e, type: 2}
+  - _key: insert
+    _value: {fileID: 21300000, guid: f70387291ed002247ae8598d976c30c7, type: 2}
+  - _key: home
+    _value: {fileID: 21300000, guid: 392debb308d74c84797ba411622da039, type: 2}
+  - _key: end
+    _value: {fileID: 21300000, guid: 330343488fc5b884598fee140fdd3974, type: 2}
+  - _key: page_up
+    _value: {fileID: 21300000, guid: 3252f23cd9a51a347be92e77d6f85c1b, type: 2}
+  - _key: page_down
+    _value: {fileID: 21300000, guid: 70ab0e6573c9ab34a998ec53db813107, type: 2}
+  - _key: f1
+    _value: {fileID: 21300000, guid: 1f18c442f9bda2d4c933677c1310a105, type: 2}
+  - _key: f2
+    _value: {fileID: 21300000, guid: c4d8c1cbf6377c94c875c9ccb9a90bf7, type: 2}
+  - _key: f3
+    _value: {fileID: 21300000, guid: a47d36f6994dc274da5051a7393c45c1, type: 2}
+  - _key: f4
+    _value: {fileID: 21300000, guid: 13e66db681849834a8a169990bfa3048, type: 2}
+  - _key: f5
+    _value: {fileID: 21300000, guid: b9ee1ec09240cea4aaa3b25b927bd88d, type: 2}
+  - _key: f6
+    _value: {fileID: 21300000, guid: d875ac038a4a32e4aa26d0ee9fa5f493, type: 2}
+  - _key: f7
+    _value: {fileID: 21300000, guid: 909d325ae801def43ae1d7553a21b6c8, type: 2}
+  - _key: f8
+    _value: {fileID: 21300000, guid: ccd1e7a7c82be7f44a6cdbb89a192023, type: 2}
+  - _key: f9
+    _value: {fileID: 21300000, guid: 796ae56e8bd085042a7ec972ff768b7b, type: 2}
+  - _key: f10
+    _value: {fileID: 21300000, guid: d8a69fddfa5d5e0478da75da13d7717e, type: 2}
+  - _key: f11
+    _value: {fileID: 21300000, guid: 1406cfe1e04a3424a8e3a40b53f75446, type: 2}
+  - _key: f12
+    _value: {fileID: 21300000, guid: 318a4ea20a09a3440830d30d8096f399, type: 2}
+  - _key: f13
+    _value: {fileID: 21300000, guid: c08acee3395e84547814308b080b9fd8, type: 2}
+  - _key: f14
+    _value: {fileID: 21300000, guid: d340cfacb9e071d4faab8f17865e3629, type: 2}
+  - _key: f15
+    _value: {fileID: 21300000, guid: 394cf629edfbf3b4b935ae86807f0b4a, type: 2}
+  - _key: num_lock
+    _value: {fileID: 21300000, guid: 07c08440f121f7a4884e700963d10465, type: 2}
+  - _key: caps_lock
+    _value: {fileID: 21300000, guid: 2ac7bfea7e785fb42bfab0841e8aa6c9, type: 2}
+  - _key: scroll_lock
+    _value: {fileID: 21300000, guid: b210ba87017b409449c0536b04759f73, type: 2}
+  - _key: right_shift
+    _value: {fileID: 21300000, guid: 1060937954825814fa3c5b05297cda6e, type: 2}
+  - _key: left_shift
+    _value: {fileID: 21300000, guid: 0a58550896d74e24ab2367ace7d1dc1d, type: 2}
+  - _key: right_control
+    _value: {fileID: 21300000, guid: 1c88f533085383348a64718b1f1ca6c2, type: 2}
+  - _key: left_control
+    _value: {fileID: 21300000, guid: 4afa609e646cf5c47b9442a27ac3f0aa, type: 2}
+  - _key: right_alt
+    _value: {fileID: 21300000, guid: 58c28f63bbb2f0e4c9df1ceeedbb9fb5, type: 2}
+  - _key: left_alt
+    _value: {fileID: 21300000, guid: 9c1abad6f12a531409dc0ca94f0920c3, type: 2}
+  - _key: right_command
+    _value: {fileID: 21300000, guid: b1a9ae1443c1bf34a85faf7263585f74, type: 2}
+  - _key: left_command
+    _value: {fileID: 21300000, guid: 4cca9ad038891de49a45732b4f775c17, type: 2}
+  - _key: left_windows
+    _value: {fileID: 21300000, guid: eef06294464482346849c3e36f3367f8, type: 2}
+  - _key: right_windows
+    _value: {fileID: 21300000, guid: 9379dcdfc7b81d947bc3f7ce1325a079, type: 2}
+  - _key: alt_gr
+    _value: {fileID: 21300000, guid: 40ba117bb1b1f904ab4aed33b99a6a11, type: 2}
+  - _key: help
+    _value: {fileID: 21300000, guid: 23051bdbb825457439a8be40756fb2e9, type: 2}
+  - _key: print_screen
+    _value: {fileID: 21300000, guid: c56d4ea79d53e4d4b90e8925493594e7, type: 2}
+  - _key: sys_req
+    _value: {fileID: 21300000, guid: 33c60c28dfe77834ea47ce622fec5a1d, type: 2}
+  - _key: break
+    _value: {fileID: 21300000, guid: 4b39b4bd3d8f90d409d7ba9f030b4924, type: 2}
+  - _key: menu
+    _value: {fileID: 21300000, guid: f9fc5c6350bd5244ca0b7561b8f2fa82, type: 2}
+  - _key: control
+    _value: {fileID: 21300000, guid: 00fc55e248ecf7d45add34eeac4e40ce, type: 2}
+  - _key: alt
+    _value: {fileID: 21300000, guid: 6482ffc5c872f1841b2491418f270c4d, type: 2}
+  - _key: shift
+    _value: {fileID: 21300000, guid: b9cb1184b2d4b354fa8003f733042f76, type: 2}
+  - _key: command
+    _value: {fileID: 21300000, guid: 772e3b7c9da173a4d85bb92b5e6fe382, type: 2}

@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 978a4749a507a45503a4c36a4ba03594, type: 3}
+  m_Name: NpcLookSetting
+  m_EditorClassIdentifier:
+  gazeInterval: {x: 1.5, y: 3}
+  teacherObserveDuration: {x: 0.2, y: 0.7}
+  gazeYawError: 2
+  gazePitchError: 1
+  lookSensitivity: {x: 0.8, y: 1.2}
+  turnIntensity: {x: 0.85, y: 1.15}
+  lookTurnSpeed: {x: 120, y: 360}
+  lookStartRampDuration: {x: 0.04, y: 0.12}
+  lookSpeedPeakProgress: 0.2
+  lookEdgeSpeedFactor: 0.1
+  lookAcceleration: {x: 1200, y: 3600}
+  lookDeceleration: {x: 350, y: 1000}
+  turnFluctuationRange: {x: 0.8, y: 1.2}
+  turnFluctuationInterval: {x: 0.12, y: 0.35}
+  turnFluctuationSmoothTime: 0.16
+  lookNoiseSmoothTime: 0.16
+  mouseInputInterval: {x: 0.04, y: 0.11}
+  mouseSpeedVariation: {x: 0.6, y: 1.5}
+  mouseAimJitter: {x: 0.45, y: 0.25}
+  mousePauseChance: 0.12
+  mousePauseDuration: {x: 0.02, y: 0.065}
+  mouseMaxPauses: 2
+  lookSettleTolerance: 6
+  lookMaxTurnTime: 2.2
+  headSmoothTime: 0.08
+  headTurnSpeed: 240
+  headMaxYaw: 10
+  headMaxPitch: 25
+  bodySmoothTime: 0.1
+  bodyTurnSpeed: 720

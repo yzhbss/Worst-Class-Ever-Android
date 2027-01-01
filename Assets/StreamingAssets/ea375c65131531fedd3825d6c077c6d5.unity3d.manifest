@@ -1,0 +1,38 @@
+ManifestFileVersion: 0
+CRC: 667527874
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 62b4764d520059e999a664034d01805c
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: c54af9bca28afa4fd209b080b1cf04bd
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 62b4764d520059e999a664034d01805c
+HashAppended: 0
+ClassTypes:
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 36baaa8bdcb9d8b49b9199833965d2c3, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineBlendDefinition
+- AssemblyName: Cinemachine
+  ClassName: Cinemachine.CinemachineBlenderSettings/CustomBlend
+Assets:
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Enamel.mat
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Lens.mat
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Frame.asset
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Rotor.asset
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/CameraBlends.asset
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Remote.asset
+- Assets/Pack/Model/Content/SimpleObject/DroneParts/Graphite.mat
+Dependencies: []

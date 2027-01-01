@@ -1,0 +1,448 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c66fd3fbfea51d381338980af584dfc5, type: 3}
+  m_Name: RoomRuleConfig
+  m_EditorClassIdentifier:
+  mRules:
+  - RuleId: 1
+    Category: 0
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Class_Teacher
+    ValueType: 0
+    MinValue: 1
+    MaxValue: 2
+    DefaultValue: 1
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 2
+    Category: 0
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Class_Time
+    ValueType: 0
+    MinValue: 60
+    MaxValue: 1200
+    DefaultValue: 480
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 3
+    Category: 0
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Class_WZDDD
+    ValueType: 0
+    MinValue: 10
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 4
+    Category: 0
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Class_JGDDD
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 100
+    DefaultValue: 25
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 6
+    Category: 0
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Class_SFQYJG
+    ValueType: 1
+    MinValue: 0
+    MaxValue: 0
+    DefaultValue: 0
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options:
+    - DisplayKey: UI_RoomSettting_P_Class_SFQYJG_YES
+      Value: 1
+    - DisplayKey: UI_RoomSettting_P_Class_SFQYJG_NO
+      Value: 0
+  - RuleId: 0
+    Category: 1
+    ItemID: 6013
+    NameKey: item_name6013
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6014
+    NameKey: item_name6014
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6015
+    NameKey: item_name6015
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6016
+    NameKey: item_name6016
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6018
+    NameKey: item_name6018
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6019
+    NameKey: item_name6019
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6020
+    NameKey: item_name6020
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6100
+    NameKey: item_name6100
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6101
+    NameKey: item_name6101
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6103
+    NameKey: item_name6103
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6104
+    NameKey: item_name6104
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6105
+    NameKey: item_name6105
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 0
+    Category: 1
+    ItemID: 6107
+    NameKey: item_name6107
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 8
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_Speed
+    ValueType: 0
+    MinValue: 1
+    MaxValue: 3
+    DefaultValue: 1.8
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 10
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_ZBTLXH
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 10
+    DefaultValue: 1
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 27
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_SprintSpeed
+    ValueType: 0
+    MinValue: 1
+    MaxValue: 2
+    DefaultValue: 1.45
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 28
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_SprintEnergy
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 12
+    DefaultValue: 4
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 12
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_TLXJSD
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 13
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_TLHFSD
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 20
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_SYFBGJ
+    ValueType: 0
+    MinValue: 0.5
+    MaxValue: 5
+    DefaultValue: 1.5
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 9
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_FBXHTI
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 30
+    DefaultValue: 10
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 21
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_SlashAttackInterval
+    ValueType: 0
+    MinValue: 0.5
+    MaxValue: 5
+    DefaultValue: 1.5
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 22
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_HorizontalEnergyCost
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 30
+    DefaultValue: 10
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 26
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_VerticalCooldown
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 120
+    DefaultValue: 30
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 23
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_VerticalEnergyCost
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 60
+    DefaultValue: 15
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 25
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_EraserCooldown
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 120
+    DefaultValue: 30
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 24
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_EraserEnergyCost
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 60
+    DefaultValue: 20
+    WholeNumbers: 1
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 11
+    Category: 2
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Teacher_FBXYSJ
+    ValueType: 0
+    MinValue: 10
+    MaxValue: 400
+    DefaultValue: 100
+    WholeNumbers: 1
+    mIsPercentage: 1
+    Options: []
+  - RuleId: 14
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_Speed
+    ValueType: 0
+    MinValue: 1
+    MaxValue: 3
+    DefaultValue: 2
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 15
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_PFSD
+    ValueType: 0
+    MinValue: 0.1
+    MaxValue: 1
+    DefaultValue: 0.42
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 16
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_CSWSD
+    ValueType: 0
+    MinValue: 0.2
+    MaxValue: 4
+    DefaultValue: 1
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 17
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_JYJCSJ
+    ValueType: 0
+    MinValue: 0.1
+    MaxValue: 3
+    DefaultValue: 0.4
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 18
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_JYSJXZ
+    ValueType: 0
+    MinValue: 0
+    MaxValue: 2
+    DefaultValue: 0.3
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []
+  - RuleId: 19
+    Category: 3
+    ItemID: 0
+    NameKey: UI_RoomSettting_P_Student_QQLQCL
+    ValueType: 0
+    MinValue: 5
+    MaxValue: 60
+    DefaultValue: 15
+    WholeNumbers: 0
+    mIsPercentage: 0
+    Options: []

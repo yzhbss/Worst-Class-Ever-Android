@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cd8ce4119edbae7ac7b5235bab631e9, type: 3}
+  m_Name: NpcReleaseSetting
+  m_EditorClassIdentifier:
+  reactionDuration: {x: 0.35, y: 1.2}
+  playgroundReleaseDelay: {x: 0, y: 2}
+  releaseTeacherLookChance: 0.65
+  releaseSeatLookDuration: {x: 0.15, y: 0.4}
+  releaseStepChance: 0.6
+  preparationInputStartDelay: {x: 0, y: 0.18}
+  preparationInputInterval: {x: 0.15, y: 0.4}
+  maxPreparationMoves: 2
+  preparationMoveHalfAngle: 180
+  releaseStepDuration: {x: 0.15, y: 0.35}
+  driftStep: {x: 0.25, y: 0.6}
+  maxPreparationDuration: 1.5
+  teacherBackWeight: 45
+  teacherSideWeight: 20
+  teacherDiagonalWeight: 35
+  inputYawError: 5
+  travelPauseInterval: {x: 1.5, y: 3.5}
+  travelPauseChance: 0.2
+  travelPauseDuration: {x: 0.08, y: 0.2}
+  maxTravelPauses: 2
+  arrivalHesitationChance: 0.45
+  arrivalHesitationDuration: {x: 0.08, y: 0.3}
+  arrivalDirectSitChance: 0.3
+  arrivalTeacherLookChance: 0.6
+  arrivalTeacherDuration: {x: 0.35, y: 0.85}
+  arrivalOtherLookDistance: 8
+  arrivalStepChance: 0.25
+  arrivalStepDuration: {x: 0.12, y: 0.25}
+  arrivalStepDistance: {x: 0.15, y: 0.35}
+  maxArrivalDuration: 4

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4927d9e3d807154bba3f3e31e7fc9fa5, type: 3}
+  m_Name: TeacherSetting
+  m_EditorClassIdentifier:
+  exhaustionEffectPrefab: {fileID: 1709254077376921, guid: ee59a3331c0a1d142ac10659e926d355, type: 2}
+  chalkStunRecoveryTime: 1
+  chalkLifetime: 2
+  focusEnergyCost: 0
+  focusDistance: 5
+  arrestLimitTime: 99999
+  watchYawLimit: 30
+  meleeHeight: 1.25
+  meleeHeightOffset: -0.25
+  horizontalWindup: 0.4
+  horizontalSwing: 0.25
+  horizontalRecovery: 0.3
+  horizontalHitFrame: 0.5
+  verticalWindup: 0.4
+  verticalSwing: 0.25
+  verticalRecovery: 0.3
+  verticalHitFrame: 0.5

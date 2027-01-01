@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84554796c1d92d673720cc23b297066, type: 3}
+  m_Name: MovementSetting
+  m_EditorClassIdentifier:
+  minPitch: -80
+  maxPitch: 85
+  followMinDistance: 2
+  followMaxDistance: 10
+  bedSideLimit: 12
+  bedSoftEdge: 0.45
+  bedMinPitch: -85
+  bedMaxPitch: 0
+  bedInitialPitch: -65
+  bedTransitionDuration: 0.45
+  bedArcHeightFactor: 0.25
+  bedMaxArcHeight: 0.16
+  bedRotationLead: 0.16
+  climbHangCostPerSecond: 4
+  climbMoveCostPerSecond: 12
+  climbGroundRecoveryPerSecond: 20

@@ -1,0 +1,26 @@
+ManifestFileVersion: 0
+CRC: 273990123
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 67984687de5e349ccd5ae179e4028d03
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: 6af5c0e53164f81f46527ded369b69dc
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 67984687de5e349ccd5ae179e4028d03
+HashAppended: 0
+ClassTypes:
+- Class: 114
+  Script: {fileID: 11500000, guid: 7882bd278763c45f49cef7deeae496e5, type: 3}
+- Class: 115
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: XAsset.Runtime
+  ClassName: libx.AssetRef
+- AssemblyName: XAsset.Runtime
+  ClassName: libx.BundleRef
+Assets:
+- Assets/Manifest.asset
+Dependencies: []

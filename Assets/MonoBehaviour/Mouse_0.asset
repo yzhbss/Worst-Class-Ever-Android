@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3faf763ade534d222b4449357f0cf9d8, type: 3}
+  m_Name: Mouse
+  m_EditorClassIdentifier:
+  _baseKeys:
+  - controller/mouse
+  _glyphs:
+  - _key: move
+    _value: {fileID: 21300000, guid: 7f30ded63cc5beb4da55ddecaeb5a50f, type: 2}
+  - _key: move/horizontal
+    _value: {fileID: 21300000, guid: d94c254d5b8ce384abf74dec4d7e91f5, type: 2}
+  - _key: move/right
+    _value: {fileID: 21300000, guid: 184fbd7f7c95e834390fb6523e647f27, type: 2}
+  - _key: move/left
+    _value: {fileID: 21300000, guid: 51b43cf03dbbfa344bb6c730cdcd2acf, type: 2}
+  - _key: move/vertical
+    _value: {fileID: 21300000, guid: eb6eab1e77f82794c8232ba8d56171bd, type: 2}
+  - _key: move/up
+    _value: {fileID: 21300000, guid: 270b469bab50d42488bd89d22706c02e, type: 2}
+  - _key: move/down
+    _value: {fileID: 21300000, guid: 0a0e0e956a2e2984ab70c73b57b1d1ab, type: 2}
+  - _key: wheel/vertical
+    _value: {fileID: 21300000, guid: e4f0e003dab5b094f9733e71665b6d06, type: 2}
+  - _key: wheel/up
+    _value: {fileID: 21300000, guid: f78fd11d94dd05f45a8efa0dac7ab695, type: 2}
+  - _key: wheel/down
+    _value: {fileID: 21300000, guid: 47ab66c9512639d4186d5d4c72172877, type: 2}
+  - _key: wheel/horizontal
+    _value: {fileID: 21300000, guid: f86711dc6b942ef43a948a12e01572fb, type: 2}
+  - _key: wheel/right
+    _value: {fileID: 21300000, guid: b26d1cebb09ab9840b5072b11cd24239, type: 2}
+  - _key: wheel/left
+    _value: {fileID: 21300000, guid: 4fc559a275f768c478a2474a8885f4c7, type: 2}
+  - _key: left_button
+    _value: {fileID: 21300000, guid: bedded6dd41a347469763e2b2638d1d1, type: 2}
+  - _key: right_button
+    _value: {fileID: 21300000, guid: aab3a0c401101ca4e8ecc91766ea6706, type: 2}
+  - _key: middle_button
+    _value: {fileID: 21300000, guid: 56eacc77da65d4848ad375f39925704c, type: 2}
+  - _key: button_4
+    _value: {fileID: 21300000, guid: 3e65d8114a2fba4418f8a98da2edaf8a, type: 2}
+  - _key: button_5
+    _value: {fileID: 21300000, guid: 350fbcb549b698e4085cc2ce210a205b, type: 2}
+  - _key: button_6
+    _value: {fileID: 21300000, guid: ef5e178e1d9acd14780ec7f97d022033, type: 2}
+  - _key: button_7
+    _value: {fileID: 21300000, guid: 444c4db6f161e9c4692365777eb4f6cb, type: 2}

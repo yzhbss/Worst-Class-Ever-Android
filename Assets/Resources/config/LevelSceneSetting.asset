@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b1024859de2a789967da523762f0d0d, type: 3}
+  m_Name: LevelSceneSetting
+  m_EditorClassIdentifier:
+  hotPotDriftDistance: 0.15
+  hotPotDriftSpeed: 0.4
+  hotPotBobHeight: 0.01
+  cabbagePortions: 3
+  beefPortions: 3
+  meatballPortions: 2
+  lotusPortions: 3
+  luncheonMeatPortions: 1
+  mushroomPortions: 3
+  drawerCapacity: 3
+  bedDrawerCapacity: 1
+  toiletDrawerCapacity: 1
+  artDrawerCapacity: 2
+  iceBoxCapacity: 3
+  elevatorDoorDuration: 0.5
+  elevatorStartDuration: 0.6
+  elevatorRunningDuration: 1.7
+  elevatorStopDuration: 0.7
+  elevatorCameraHeight: 0.02
+  elevatorShakeDistance: 0.003
+  elevatorShakeAngle: 0.2
+  surveillanceAlarmSoundDuration: 3
+  surveillanceBeamFadeFraction: 0.25
+  surveillanceBeamOpacity: 0.24

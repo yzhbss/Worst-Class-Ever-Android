@@ -1,0 +1,11 @@
+namespace YouMe
+{
+	public enum ChannelState
+	{
+		CHANNEL_STATE_JOINING = 0,
+		CHANNEL_STATE_JOINED = 1,
+		CHANNEL_STATE_LEAVING_ONE = 2,
+		CHANNEL_STATE_LEAVING_ALL = 3,
+		CHANNEL_STATE_LEAVED = 4
+	}
+}

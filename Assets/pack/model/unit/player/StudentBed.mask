@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: StudentBed
+  m_Mask: 01000000010000000000000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path:
+    m_Weight: 1
+  - m_Path: Body1
+    m_Weight: 0
+  - m_Path: Body2
+    m_Weight: 0
+  - m_Path: Body3
+    m_Weight: 0
+  - m_Path: Body4
+    m_Weight: 0
+  - m_Path: Cloth1
+    m_Weight: 0
+  - m_Path: Cloth2
+    m_Weight: 0
+  - m_Path: Hair1
+    m_Weight: 0
+  - m_Path: Hair2
+    m_Weight: 0
+  - m_Path: Hair3
+    m_Weight: 0
+  - m_Path: Hair4
+    m_Weight: 0
+  - m_Path: Hand1
+    m_Weight: 0
+  - m_Path: Hand2
+    m_Weight: 0
+  - m_Path: Hand3
+    m_Weight: 0
+  - m_Path: Hand4
+    m_Weight: 0
+  - m_Path: Role00
+    m_Weight: 0
+  - m_Path: Role00/Chair
+    m_Weight: 0
+  - m_Path: Role00/Chair/Chair_end
+    m_Weight: 0
+  - m_Path: Role00/Desk
+    m_Weight: 0
+  - m_Path: Role00/Desk/book
+    m_Weight: 0
+  - m_Path: Role00/Desk/book/page1
+    m_Weight: 0
+  - m_Path: Role00/Desk/book/page1/page1_end
+    m_Weight: 0
+  - m_Path: Role00/Desk/book/page2
+    m_Weight: 0
+  - m_Path: Role00/Desk/book/page2/page2_end
+    m_Weight: 0
+  - m_Path: Role00/Desk/pen
+    m_Weight: 0
+  - m_Path: Role00/Desk/pen/pen_end
+    m_Weight: 0
+  - m_Path: Role00/Drawer
+    m_Weight: 1
+  - m_Path: Role00/Drawer/snake
+    m_Weight: 1
+  - m_Path: Role00/Drawer/snake/snake_end
+    m_Weight: 1
+  - m_Path: Role00/Root
+    m_Weight: 1
+  - m_Path: Role00/Root/armIK.L
+    m_Weight: 1
+  - m_Path: Role00/Root/armIK.L/armIK.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/armIK.R
+    m_Weight: 1
+  - m_Path: Role00/Root/armIK.R/armIK.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/Controller
+    m_Weight: 1
+  - m_Path: Role00/Root/Controller/Controller_end
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.L
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.L/toe.L
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.L/toe.L/toe.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.R
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.R/toe.R
+    m_Weight: 1
+  - m_Path: Role00/Root/foot.R/toe.R/toe.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/pelvis.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/pelvis.L/pelvis.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/pelvis.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/pelvis.R/pelvis.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/eye.L
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/eye.L/eye.L_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/eye.R
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/eye.R/eye.R_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi1.L
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi1.L/yanpi1.L_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi1.R
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi1.R/yanpi1.R_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi2.L
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi2.L/yanpi2.L_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi2.R
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/neck/head/yanpi2.R/yanpi2.R_end
+    m_Weight: 0
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.L/upper_arm.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.L/upper_arm.L/forearm.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.L/upper_arm.L/forearm.L/forearm.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.R/upper_arm.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.R/upper_arm.R/forearm.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/spine1/spine2/shoulder.R/upper_arm.R/forearm.R/forearm.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.L/shin.L
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.L/shin.L/shin.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.R/shin.R
+    m_Weight: 1
+  - m_Path: Role00/Root/gupen/thigh.R/shin.R/shin.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/ik.L
+    m_Weight: 1
+  - m_Path: Role00/Root/ik.L/ik.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/ik.R
+    m_Weight: 1
+  - m_Path: Role00/Root/ik.R/ik.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang1.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang1.L/shizhi1.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang1.L/shizhi1.L/shizhi2.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang1.L/shizhi1.L/shizhi2.L/shizhi2.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang3.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang3.L/xiaozhi1.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang3.L/xiaozhi1.L/xiaozhi2.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang3.L/xiaozhi1.L/xiaozhi2.L/xiaozhi2.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang4.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang4.L/muzhi.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/shouzhang4.L/muzhi.L/muzhi.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/zhongzhi1.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/zhongzhi1.L/zhongzhi2.L
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.L/zhongzhi1.L/zhongzhi2.L/zhongzhi2.L_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang1.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang1.R/shizhi1.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang1.R/shizhi1.R/shizhi2.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang1.R/shizhi1.R/shizhi2.R/shizhi2.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang3.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang3.R/xiaozhi1.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang3.R/xiaozhi1.R/xiaozhi2.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang3.R/xiaozhi1.R/xiaozhi2.R/xiaozhi2.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang4.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang4.R/muzhi.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/shouzhang4.R/muzhi.R/muzhi.R_end
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/zhongzhi1.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/zhongzhi1.R/zhongzhi2.R
+    m_Weight: 1
+  - m_Path: Role00/Root/shouzhang2.R/zhongzhi1.R/zhongzhi2.R/zhongzhi2.R_end
+    m_Weight: 1

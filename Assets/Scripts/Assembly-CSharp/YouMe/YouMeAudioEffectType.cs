@@ -1,0 +1,13 @@
+namespace YouMe
+{
+	public enum YouMeAudioEffectType
+	{
+		AUDIO_EFFECT_NONE = 0,
+		AUDIO_EFFECT_CLARITY = 1,
+		AUDIO_EFFECT_POP = 2,
+		AUDIO_EFFECT_HALL = 3,
+		AUDIO_EFFECT_DANCE = 4,
+		AUDIO_EFFECT_ROOM = 5,
+		AUDIO_EFFECT_COMPRESS = 6
+	}
+}
