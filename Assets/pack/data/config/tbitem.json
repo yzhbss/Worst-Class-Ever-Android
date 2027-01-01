@@ -1,0 +1,3580 @@
+[
+  {
+    "Id": 100000,
+    "Name": "item_name100000",
+    "IconPath": "",
+    "UseType1": false,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 0,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5001,
+    "Name": "item_name5001",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 2.05,
+    "UseType2Duration": 0,
+    "Durability": 5,
+    "Effect": [
+      3
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5002,
+    "Name": "item_name5002",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 2.05,
+    "UseType2Duration": 0,
+    "Durability": 5,
+    "Effect": [
+      3
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5003,
+    "Name": "item_name5003",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 2.05,
+    "UseType2Duration": 0,
+    "Durability": 5,
+    "Effect": [
+      3
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5004,
+    "Name": "item_name5004",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 2.05,
+    "UseType2Duration": 0,
+    "Durability": 5,
+    "Effect": [
+      3
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5007,
+    "Name": "item_name5007",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": -1,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 5008,
+    "Name": "item_name5008",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6001,
+    "Name": "item_name6001",
+    "IconPath": "icon_6001",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6002,
+    "Name": "item_name6002",
+    "IconPath": "icon_6002",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      2,
+      2
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6003,
+    "Name": "item_name6003",
+    "IconPath": "icon_6003",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6004,
+    "Name": "item_name6004",
+    "IconPath": "icon_6004",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6005,
+    "Name": "item_name6005",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": -1,
+    "UseType2Duration": -1,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6006,
+    "Name": "item_name6006",
+    "IconPath": "",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": -1,
+    "UseType2Duration": -1,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6007,
+    "Name": "item_name6007",
+    "IconPath": "icon_6007",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6008,
+    "Name": "item_name6008",
+    "IconPath": "icon_6008",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6009,
+    "Name": "item_name6009",
+    "IconPath": "icon_6009",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6010,
+    "Name": "item_name6010",
+    "IconPath": "icon_6010",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6011,
+    "Name": "item_name6011",
+    "IconPath": "icon_6011",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6012,
+    "Name": "item_name6012",
+    "IconPath": "icon_6012",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": -1,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6013,
+    "Name": "item_name6013",
+    "IconPath": "icon_6013",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      20,
+      2
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6014,
+    "Name": "item_name6014",
+    "IconPath": "icon_6014",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      0,
+      1
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 15,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6015,
+    "Name": "item_name6015",
+    "IconPath": "icon_6015",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      5,
+      15
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6016,
+    "Name": "item_name6016",
+    "IconPath": "icon_6016",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      20,
+      1,
+      0.5
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "UseFastFlightSync": true,
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6018,
+    "Name": "item_name6018",
+    "IconPath": "icon_6018",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      6,
+      1,
+      0.25
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "UseFastFlightSync": true,
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6019,
+    "Name": "item_name6019",
+    "IconPath": "icon_6019",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      8,
+      10,
+      0.05
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "UseFastFlightSync": true,
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6020,
+    "Name": "item_name6020",
+    "IconPath": "icon_6020",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      0.25,
+      0.2,
+      0.35,
+      0.3
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "UseFastFlightSync": true,
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6022,
+    "Name": "item_name6022",
+    "IconPath": "icon_6022",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      3
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6021,
+    "Name": "item_name6021",
+    "IconPath": "icon_6021",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6023,
+    "Name": "item_name6023",
+    "IconPath": "icon_6023",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 3014,
+    "Name": "item_name3014",
+    "IconPath": "icon_3014",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 3,
+    "UseType2Duration": 0,
+    "Durability": 999999,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "UI_GuideKey_UnclogToilet"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6024,
+    "Name": "item_name6023",
+    "IconPath": "icon_6024",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6025,
+    "Name": "item_name6025",
+    "IconPath": "icon_6025",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6026,
+    "Name": "item_name6026",
+    "IconPath": "icon_6026",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6027,
+    "Name": "item_name6027",
+    "IconPath": "icon_6027",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6028,
+    "Name": "item_name6028",
+    "IconPath": "icon_6028",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6029,
+    "Name": "item_name6029",
+    "IconPath": "icon_6029",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6030,
+    "Name": "item_name6030",
+    "IconPath": "icon_6030",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6031,
+    "Name": "item_name6031",
+    "IconPath": "icon_6031",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6032,
+    "Name": "item_name6032",
+    "IconPath": "icon_6032",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6033,
+    "Name": "item_name6033",
+    "IconPath": "icon_6033",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6034,
+    "Name": "item_name6034",
+    "IconPath": "icon_6034",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6035,
+    "Name": "item_name6035",
+    "IconPath": "icon_6035",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6036,
+    "Name": "item_name6036",
+    "IconPath": "icon_6036",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      1.5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6037,
+    "Name": "item_name6037",
+    "IconPath": "icon_6037",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6038,
+    "Name": "item_name6038",
+    "IconPath": "icon_6038",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6039,
+    "Name": "item_name6039",
+    "IconPath": "icon_6039",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6040,
+    "Name": "item_name6040",
+    "IconPath": "icon_6040",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6041,
+    "Name": "item_name6041",
+    "IconPath": "icon_6041",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      2,
+      2
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6042,
+    "Name": "item_name6042",
+    "IconPath": "icon_6042",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      3,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6043,
+    "Name": "item_name6043",
+    "IconPath": "icon_6043",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      3,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6044,
+    "Name": "item_name6044",
+    "IconPath": "icon_6044",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      0.25,
+      0.2,
+      0.35,
+      0.3
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "UseFastFlightSync": true
+  },
+  {
+    "Id": 6050,
+    "Name": "item_name6050",
+    "IconPath": "icon_6050",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6051,
+    "Name": "item_name6051",
+    "IconPath": "icon_6051",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      2,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6052,
+    "Name": "item_name6052",
+    "IconPath": "icon_6052",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6053,
+    "Name": "item_name6053",
+    "IconPath": "icon_6053",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      4,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6054,
+    "Name": "item_name6054",
+    "IconPath": "icon_6054",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      5,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6055,
+    "Name": "item_name6055",
+    "IconPath": "icon_6055",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      6,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6056,
+    "Name": "item_name6056",
+    "IconPath": "icon_6056",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      7,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6057,
+    "Name": "item_name6057",
+    "IconPath": "icon_6057",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      8,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6058,
+    "Name": "item_name6058",
+    "IconPath": "icon_6058",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      9,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6059,
+    "Name": "item_name6059",
+    "IconPath": "icon_6059",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6060,
+    "Name": "item_name6060",
+    "IconPath": "icon_6060",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      11,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6061,
+    "Name": "item_name6061",
+    "IconPath": "icon_6061",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      12,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6062,
+    "Name": "item_name6062",
+    "IconPath": "icon_6062",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      13,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6063,
+    "Name": "item_name6063",
+    "IconPath": "icon_6063",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      14,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6064,
+    "Name": "item_name6064",
+    "IconPath": "icon_6064",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      15,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6065,
+    "Name": "item_name6065",
+    "IconPath": "icon_6065",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      16,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6066,
+    "Name": "item_name6066",
+    "IconPath": "icon_6066",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      17,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6067,
+    "Name": "item_name6067",
+    "IconPath": "icon_6067",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      18,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6068,
+    "Name": "item_name6068",
+    "IconPath": "icon_6068",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      19,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6069,
+    "Name": "item_name6069",
+    "IconPath": "icon_6069",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      20,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6070,
+    "Name": "item_name6070",
+    "IconPath": "icon_6070",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      21,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6071,
+    "Name": "item_name6071",
+    "IconPath": "icon_6071",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      22,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6072,
+    "Name": "item_name6072",
+    "IconPath": "icon_6072",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      23,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6073,
+    "Name": "item_name6073",
+    "IconPath": "icon_6073",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      24,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6074,
+    "Name": "item_name6074",
+    "IconPath": "icon_6074",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      25,
+      10
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6075,
+    "Name": "item_name6075",
+    "IconPath": "icon_6075",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6076,
+    "Name": "item_name6076",
+    "IconPath": "icon_6076",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      2,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6077,
+    "Name": "item_name6077",
+    "IconPath": "icon_6077",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6078,
+    "Name": "item_name6078",
+    "IconPath": "icon_6078",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      4,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6079,
+    "Name": "item_name6079",
+    "IconPath": "icon_6079",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      5,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6080,
+    "Name": "item_name6080",
+    "IconPath": "icon_6080",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      6,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6081,
+    "Name": "item_name6081",
+    "IconPath": "icon_6081",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      7,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6082,
+    "Name": "item_name6082",
+    "IconPath": "icon_6082",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      8,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6083,
+    "Name": "item_name6083",
+    "IconPath": "icon_6083",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      9,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6084,
+    "Name": "item_name6084",
+    "IconPath": "icon_6084",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6085,
+    "Name": "item_name6085",
+    "IconPath": "icon_6085",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      11,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6086,
+    "Name": "item_name6086",
+    "IconPath": "icon_6086",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      12,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6087,
+    "Name": "item_name6087",
+    "IconPath": "icon_6087",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      13,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6088,
+    "Name": "item_name6088",
+    "IconPath": "icon_6088",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      14,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6089,
+    "Name": "item_name6089",
+    "IconPath": "icon_6089",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      15,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6090,
+    "Name": "item_name6090",
+    "IconPath": "icon_6090",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      16,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6091,
+    "Name": "item_name6091",
+    "IconPath": "icon_6091",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      17,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6092,
+    "Name": "item_name6092",
+    "IconPath": "icon_6092",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      18,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6093,
+    "Name": "item_name6093",
+    "IconPath": "icon_6093",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      19,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6094,
+    "Name": "item_name6094",
+    "IconPath": "icon_6094",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      20,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6095,
+    "Name": "item_name6095",
+    "IconPath": "icon_6095",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      21,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6096,
+    "Name": "item_name6096",
+    "IconPath": "icon_6096",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      22,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6097,
+    "Name": "item_name6097",
+    "IconPath": "icon_6097",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      23,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6098,
+    "Name": "item_name6098",
+    "IconPath": "icon_6098",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      24,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6099,
+    "Name": "item_name6099",
+    "IconPath": "icon_6099",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      25,
+      10,
+      5
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6100,
+    "Name": "item_name6100",
+    "IconPath": "icon_6100",
+    "UseType1": true,
+    "UseType2": true,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      5,
+      18,
+      40,
+      0.05
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 15,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "Taser_Fire"
+      ],
+      [
+        "UseItem2",
+        "1",
+        "Taser_Aim"
+      ]
+    ]
+  },
+  {
+    "Id": 6101,
+    "Name": "item_name6101",
+    "IconPath": "icon_6101",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      30
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6103,
+    "Name": "item_name6103",
+    "IconPath": "icon_6103",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      1,
+      30,
+      0.38
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6104,
+    "Name": "item_name6104",
+    "IconPath": "icon_6104",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      0.6
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "FakeBell_Ring"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6105,
+    "Name": "item_name6105",
+    "IconPath": "icon_6105",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      30,
+      999,
+      2.2,
+      1.5,
+      2.2
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "1",
+        "Drone_Deploy"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6106,
+    "Name": "item_name6106",
+    "IconPath": "icon_6106",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "1",
+        "Drone_Deploy"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6107,
+    "Name": "item_name6107",
+    "IconPath": "icon_6107",
+    "UseType1": false,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 3,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6110,
+    "Name": "item_name6050",
+    "IconPath": "icon_6110",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      1,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6111,
+    "Name": "item_name6051",
+    "IconPath": "icon_6111",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      2,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6112,
+    "Name": "item_name6052",
+    "IconPath": "icon_6112",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      3,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6113,
+    "Name": "item_name6053",
+    "IconPath": "icon_6113",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      4,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6114,
+    "Name": "item_name6054",
+    "IconPath": "icon_6114",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      5,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6115,
+    "Name": "item_name6055",
+    "IconPath": "icon_6115",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      6,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6116,
+    "Name": "item_name6056",
+    "IconPath": "icon_6116",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      7,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6117,
+    "Name": "item_name6057",
+    "IconPath": "icon_6117",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      8,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6118,
+    "Name": "item_name6058",
+    "IconPath": "icon_6118",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      9,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6119,
+    "Name": "item_name6059",
+    "IconPath": "icon_6119",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      10,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6120,
+    "Name": "item_name6060",
+    "IconPath": "icon_6120",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      11,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6121,
+    "Name": "item_name6061",
+    "IconPath": "icon_6121",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 1.6,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      12,
+      120
+    ],
+    "NeedLookToTarget": true,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6108,
+    "Name": "item_name6061",
+    "IconPath": "icon_6108",
+    "UseType1": true,
+    "UseType2": false,
+    "UseType1Duration": 5,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [
+      0.5
+    ],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": true,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "UseItem",
+        "0",
+        "item_OperationCmds2"
+      ],
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6122,
+    "Name": "item_name6122",
+    "IconPath": "icon_6122",
+    "UseType1": false,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 0,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ]
+  },
+  {
+    "Id": 6123,
+    "Name": "item_name6123",
+    "IconPath": "icon_6123",
+    "UseType1": false,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 0,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  },
+  {
+    "Id": 6124,
+    "Name": "item_name6124",
+    "IconPath": "icon_6124",
+    "UseType1": false,
+    "UseType2": false,
+    "UseType1Duration": 0,
+    "UseType2Duration": 0,
+    "Durability": 1,
+    "Effect": [],
+    "NeedLookToTarget": false,
+    "LockCameraOnUsing": false,
+    "MountPos": 1,
+    "OperationCmds": [
+      [
+        "ThrowItem",
+        "0",
+        "item_OperationCmds0"
+      ]
+    ],
+    "CanStoreInBackpack": true
+  }
+]
