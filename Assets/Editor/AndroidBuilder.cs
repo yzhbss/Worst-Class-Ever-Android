@@ -111,6 +111,25 @@ public static class AndroidBuilder
         }
     }
 
+    /// <summary>
+    /// CI 第一轮预热：完整同步导入 1.5.1 新增资源，避免第二轮 -executeMethod 在初始导入/编译
+    /// 尚未收尾时进入，导致域句柄失效（GUI.DoSetSkin / AndroidBuildPostprocessor 空引用）。
+    /// </summary>
+    public static void Warmup()
+    {
+        Directory.CreateDirectory(OutputDir);
+        try
+        {
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            Debug.Log("[Port] Warmup 完成：资源导入已同步，isCompiling=" + EditorApplication.isCompiling
+                + " isUpdating=" + EditorApplication.isUpdating);
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning("[Port] Warmup 刷新失败: " + e.Message);
+        }
+    }
+
     [MenuItem("移植/2. 构建 APK", false, 2)]
     public static void BuildApk()
     {

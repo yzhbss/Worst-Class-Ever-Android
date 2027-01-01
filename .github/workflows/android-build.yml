@@ -75,9 +75,26 @@ jobs:
             Library-Android-2022.3.62f3-
             Library-Android-70733490199fa57dfd2443884273537c8ee47c7876a8b76bba4e35fffa5edb37-
 
+      # 1.5.x 工程首次打开时资源导入与脚本编译量很大；若 -executeMethod 直接开始打包，
+      # Unity 可能在缺少域重载的状态下执行 BuildPipeline，出现上一域 GC 句柄失效与
+      # AndroidBuildPostprocessor 空引用。先用一次轻量 Unity 启动把 Library 完全预热。
+      - name: Warm up Unity Library
+        timeout-minutes: 120
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          unityVersion: ${{ github.event.inputs.unity_version || '2022.3.62f3' }}
+          targetPlatform: Android
+          buildMethod: AndroidBuilder.Warmup
+          versioning: None
+          allowDirtyBuild: true
+
       - name: Build APK with GameCI
-        # 比 job 上限 (300 分钟) 提前 30 分钟超时，保证后面的「杀 Unity 进程 + 保存 Library 缓存」步骤还有时间跑完
-        timeout-minutes: 270
+        # 与 Warmup 合计不超过 job 上限 (300 分钟)，并留出缓存保存时间
+        timeout-minutes: 150
         uses: game-ci/unity-builder@v4
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
