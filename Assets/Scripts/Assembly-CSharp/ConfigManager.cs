@@ -111,7 +111,10 @@ public class ConfigManager : SingletonT<ConfigManager>
 			DoodleBrushSettings doodleBrushSettings = (DoodleBrushSettings)(await request);
 			if (doodleBrushSettings == null)
 			{
-				throw new InvalidOperationException("Missing setting: Resources/Config/DoodleBrushSettings");
+				// 资源缺失时退回类型默认值并记录错误，避免加载流程被异常中断导致「进入场景失败」
+				doodleBrushSettings = ScriptableObject.CreateInstance<DoodleBrushSettings>();
+				doodleBrushSettings.hideFlags = HideFlags.HideAndDontSave;
+				Debug.LogError("[Port] 缺少配置资源 Resources/Config/DoodleBrushSettings，已使用默认值");
 			}
 			settingCache[type] = doodleBrushSettings;
 		}
@@ -144,9 +147,16 @@ public class ConfigManager : SingletonT<ConfigManager>
 		{
 			if (required)
 			{
-				throw new InvalidOperationException("Missing setting: Resources/" + path);
+				// 移植版：配置资源缺失时退回类型默认值（与代码内字段初始值一致）并记录错误，
+				// 不再抛异常中断场景加载（原版会直接「进入场景失败」）。
+				val = ScriptableObject.CreateInstance<T>();
+				val.hideFlags = HideFlags.HideAndDontSave;
+				Debug.LogError("[Port] 缺少配置资源 Resources/" + path + "，已使用默认值");
 			}
-			return null;
+			else
+			{
+				return null;
+			}
 		}
 		settingCache[typeof(T)] = val;
 		return val;

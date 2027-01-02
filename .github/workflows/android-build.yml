@@ -151,6 +151,17 @@ jobs:
               print("FATAL: APK manifest missing", missing)
               sys.exit(1)
           print("APK manifest OK")
+          # Resources 里的配置（Resources/Config/*.asset）必须随包打进构建，
+          # 否则运行时 Resources.Load 取不到会触发「Missing setting / 场景失败」。
+          gg = z.read("assets/bin/Data/globalgamemanagers").lower()
+          keys = [b"config/sprintsetting", b"config/movementsetting", b"config/playersetting",
+                  b"config/teachersetting", b"config/roomruleconfig", b"config/doodlebrushsettings",
+                  b"config/throwtrajectorysettings", b"config/weaponeffectsetting"]
+          lack = [k.decode() for k in keys if k not in gg]
+          if lack:
+              print("WARN: built Resources missing config keys:", lack)
+          else:
+              print("APK Resources config keys OK (%d/%d)" % (len(keys), len(keys)))
           PY
 
       - name: Upload APK artifact

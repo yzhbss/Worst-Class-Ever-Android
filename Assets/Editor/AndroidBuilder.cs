@@ -26,7 +26,7 @@ public static class AndroidBuilder
         PlayerSettings.companyName = "Funcore Games";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageName);
         PlayerSettings.bundleVersion = "1.5.0";
-        PlayerSettings.Android.bundleVersionCode = 151;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
+        PlayerSettings.Android.bundleVersionCode = 152;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
@@ -76,6 +76,81 @@ public static class AndroidBuilder
     }
 
     /// <summary>
+    /// 1.5.x 移植后出现过 Resources/config 下的 ScriptableObject 配置（SprintSetting / MovementSetting 等）
+    /// 没被打进构建的问题：运行期 Resources.Load 返回 null，配置加载抛「Missing setting」导致场景加载失败。
+    /// 成因是 AssetRipper 导出时存在大小写重复目录（Assets/resources 与 Assets/Resources），
+    /// 去重后 Library 里部分资产仍缓存着旧的（已删除的）小写路径，构建枚举 Resources 时把它们漏掉。
+    /// 这里在构建前对这些配置文件逐个强制重导（不改 GUID），并校验它们确实以 Resources 路径存在于
+    /// AssetDatabase 且没有被误标为 AssetBundle。
+    /// </summary>
+    private static void EnsureResourceSettingsImported()
+    {
+        const string dir = "Assets/Resources/Config";
+        try
+        {
+            if (!Directory.Exists(dir))
+            {
+                Debug.LogError("[Port] 找不到配置资源目录 " + dir);
+                return;
+            }
+            var expected = new List<string>();
+            foreach (string f in Directory.GetFiles(dir))
+            {
+                if (f.EndsWith(".meta", StringComparison.OrdinalIgnoreCase)) continue;
+                expected.Add(f.Replace('\\', '/'));
+            }
+            expected.Sort(StringComparer.Ordinal);
+            int reimported = 0;
+            foreach (string rel in expected)
+            {
+                try
+                {
+                    AssetDatabase.ImportAsset(rel, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+                    reimported++;
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("[Port] 重导配置资源失败 " + rel + ": " + e.Message);
+                }
+            }
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+            var all = new HashSet<string>(AssetDatabase.GetAllAssetPaths(), StringComparer.Ordinal);
+            var notInDb = new List<string>();
+            var bundled = new List<string>();
+            var unloaded = new List<string>();
+            foreach (string rel in expected)
+            {
+                if (!all.Contains(rel)) { notInDb.Add(rel); continue; }
+                string implicitBundle = AssetDatabase.GetImplicitAssetBundleName(rel);
+                if (!string.IsNullOrEmpty(implicitBundle)) bundled.Add(rel + " -> " + implicitBundle);
+                UnityEngine.Object obj = AssetDatabase.LoadMainAssetAtPath(rel);
+                if (obj == null) unloaded.Add(rel);
+            }
+            Debug.Log("[Port] 配置资源强制重导完成：总数=" + expected.Count + "，重导=" + reimported
+                + "，AssetDatabase 未登记=" + notInDb.Count + "，被标入 AssetBundle=" + bundled.Count
+                + "，加载为空=" + unloaded.Count);
+            if (notInDb.Count > 0)
+            {
+                Debug.LogError("[Port] 以下配置资源未登记到 AssetDatabase（会被 Resources 构建漏掉）：" + string.Join(", ", notInDb.ToArray()));
+            }
+            if (bundled.Count > 0)
+            {
+                Debug.LogError("[Port] 以下配置资源被标进 AssetBundle（Resources.Load 会拿不到）：" + string.Join(", ", bundled.ToArray()));
+            }
+            if (unloaded.Count > 0)
+            {
+                Debug.LogError("[Port] 以下配置资源导入后加载为空：", null);
+                foreach (string u in unloaded) Debug.LogError("    " + u);
+            }
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("[Port] 配置资源强制重导异常: " + e);
+        }
+    }
+
+    /// <summary>
     /// 某些冷启动/批量导入路径下 Unity 2022.3 未初始化 EditorCompilation.outputDirectory，
     /// 导致 BuildAssetBundles / BuildPlayer 报 “Must set an output directory through
     /// SetCompileScriptsOutputDirectory before compiling” 并在取兼容程序集时空引用段错误。
@@ -121,6 +196,7 @@ public static class AndroidBuilder
         try
         {
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            EnsureResourceSettingsImported();
             Debug.Log("[Port] Warmup 完成：资源导入已同步，isCompiling=" + EditorApplication.isCompiling
                 + " isUpdating=" + EditorApplication.isUpdating);
         }
@@ -147,6 +223,7 @@ public static class AndroidBuilder
         }
         Debug.Log("[Port] 启动资源同步完成，用时 " + swImport.Elapsed.TotalSeconds.ToString("F1") + "s，isCompiling=" + EditorApplication.isCompiling + " isUpdating=" + EditorApplication.isUpdating);
         EnsureCompileScriptsOutputDirectory();
+        EnsureResourceSettingsImported();
 
         // 关键：PlayerSettings.Android.* 写入的是「当前激活平台」对应的配置。
         // CI 里工程刚检出时激活平台是 Standalone，直接设置会导致切到 Android 后
