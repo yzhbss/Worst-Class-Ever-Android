@@ -26,7 +26,7 @@ public static class AndroidBuilder
         PlayerSettings.companyName = "Funcore Games";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageName);
         PlayerSettings.bundleVersion = "1.5.0";
-        PlayerSettings.Android.bundleVersionCode = 154;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
+        PlayerSettings.Android.bundleVersionCode = 155;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
