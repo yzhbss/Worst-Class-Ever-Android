@@ -111,6 +111,10 @@ public class ConfigManager : SingletonT<ConfigManager>
 			DoodleBrushSettings doodleBrushSettings = (DoodleBrushSettings)(await request);
 			if (doodleBrushSettings == null)
 			{
+				doodleBrushSettings = PortConfigBundle.Load<DoodleBrushSettings>("DoodleBrushSettings");
+			}
+			if (doodleBrushSettings == null)
+			{
 				// 资源缺失时退回类型默认值并记录错误，避免加载流程被异常中断导致「进入场景失败」
 				doodleBrushSettings = ScriptableObject.CreateInstance<DoodleBrushSettings>();
 				doodleBrushSettings.hideFlags = HideFlags.HideAndDontSave;
@@ -145,9 +149,15 @@ public class ConfigManager : SingletonT<ConfigManager>
 		}
 		if (val == null)
 		{
+			// Android 构建的 Resources 索引会漏掉部分 Config 资产，改从独立配置包按资产名读取
+			string name = path.Substring(path.LastIndexOf('/') + 1);
+			val = PortConfigBundle.Load<T>(name);
+		}
+		if (val == null)
+		{
 			if (required)
 			{
-				// 移植版：配置资源缺失时退回类型默认值（与代码内字段初始值一致）并记录错误，
+				// 移植版：配置资源仍缺失时退回类型默认值（与代码内字段初始值一致）并记录错误，
 				// 不再抛异常中断场景加载（原版会直接「进入场景失败」）。
 				val = ScriptableObject.CreateInstance<T>();
 				val.hideFlags = HideFlags.HideAndDontSave;

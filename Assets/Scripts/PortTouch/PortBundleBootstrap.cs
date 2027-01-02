@@ -15,10 +15,10 @@ using UnityEngine.Networking;
 /// </summary>
 public class PortBundleBootstrap : MonoBehaviour
 {
-    private const string BundleVersion = "v150-android-3";
+    private const string BundleVersion = "v150-android-4";
     private const int Workers = 4;
 
-    // APK 内全部资源包名（782 个）。构建时由 AndroidBuilder 校验必须与本次构建的 StreamingAssets 完全一致，
+    // APK 内全部资源包名（783 个，含独立配置包 portsettings.unity3d）。构建时由 AndroidBuilder 校验必须与本次构建的 StreamingAssets 完全一致，
     // 名单过期会漏解压新资源包（例如 1.5.1 新增的 02fe*d51ab 校园大门包）→ 场景依赖缺失而蓝屏。
     private const string NameList =
         "0039007dcd17d6d80b1ed145999548d1.unity3d 005acca43d3da401ecf5b0883ae8728f.unity3d 007b41c5b1ffd9f4db30d36fa44bfd24.unity3d 009bf0fd1cf3b3a526a2d7705266a779.unity3d 00bfd8183fcedbbf3c7944f2f5fd2175.unity3d 01840d500d464e6700050a92f116fec5.unity3d " +
@@ -151,7 +151,7 @@ public class PortBundleBootstrap : MonoBehaviour
         "f9ca3b31622b75e85672a353df966649.unity3d f9fb82d639b52af38bbd83af560ec748.unity3d fa43768f5e9ad0223fccb384f76fc095.unity3d fafdf1e0806003e98fff0f9fb3e26b90.unity3d fb79cc8367db045dbedc8f2102a1f29a.unity3d fba9de262773681639d195f544f81a14.unity3d " +
         "fbedb70a484cd07731153729cf1df250.unity3d fc94278113a12240616790e548491e7c.unity3d fccce97ae4430e01289bb9477a3ba0db.unity3d fcd449fae392abaf7322a90e458610e1.unity3d fcf1e7cdf013a542caf31f65f1a7efc6.unity3d fd3d02c3254e1124c5ba069e931154d9.unity3d " +
         "fde61ef0c502d4cbea8a0234dec28307.unity3d fdfd0239b123295f7efd73f4083566dc.unity3d fe36ff622542d69feeaea5f62d3079d5.unity3d fed1d88dfbd2b76a33c526ca8d7921ec.unity3d ff256b6173dc52374eaf64b2d96e9b45.unity3d ff27a570e92ba7c343dfd2d2130e8d73.unity3d " +
-        "fff81bc32e0c40589e2c4d16ce457c39.unity3d manifest.unity3d";
+        "fff81bc32e0c40589e2c4d16ce457c39.unity3d manifest.unity3d portsettings.unity3d";
 
     private static string[] s_names;
     private static bool s_created;

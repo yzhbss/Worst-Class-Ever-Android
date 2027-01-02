@@ -151,17 +151,21 @@ jobs:
               print("FATAL: APK manifest missing", missing)
               sys.exit(1)
           print("APK manifest OK")
-          # Resources 里的配置（Resources/Config/*.asset）必须随包打进构建，
-          # 否则运行时 Resources.Load 取不到会触发「Missing setting / 场景失败」。
-          gg = z.read("assets/bin/Data/globalgamemanagers").lower()
-          keys = [b"config/sprintsetting", b"config/movementsetting", b"config/playersetting",
-                  b"config/teachersetting", b"config/roomruleconfig", b"config/doodlebrushsettings",
-                  b"config/throwtrajectorysettings", b"config/weaponeffectsetting"]
-          lack = [k.decode() for k in keys if k not in gg]
+          # Android BuildPlayer 会漏掉 Resources/Config 下多数配置，改由独立配置包 portsettings.unity3d
+          # 提供给 PortConfigBundle 加载；缺包或缺配置则构建失败，避免交付「Missing setting」的 APK。
+          cfg = "assets/portsettings.unity3d"
+          if cfg not in z.namelist():
+              print("FATAL: missing", cfg)
+              sys.exit(1)
+          cdata = z.read(cfg).lower()
+          keys = [b"sprintsetting", b"movementsetting", b"playersetting", b"teachersetting",
+                  b"roomruleconfig", b"doodlebrushsettings", b"throwtrajectorysettings",
+                  b"weaponeffectsetting", b"bedcamerasettings", b"npclooksetting"]
+          lack = [k.decode() for k in keys if k not in cdata]
           if lack:
-              print("WARN: built Resources missing config keys:", lack)
-          else:
-              print("APK Resources config keys OK (%d/%d)" % (len(keys), len(keys)))
+              print("FATAL: config bundle missing", lack)
+              sys.exit(1)
+          print("APK config bundle OK (%d bytes, %d/%d keys)" % (len(cdata), len(keys), len(keys)))
           PY
 
       - name: Upload APK artifact

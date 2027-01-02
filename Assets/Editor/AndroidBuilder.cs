@@ -26,7 +26,7 @@ public static class AndroidBuilder
         PlayerSettings.companyName = "Funcore Games";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageName);
         PlayerSettings.bundleVersion = "1.5.0";
-        PlayerSettings.Android.bundleVersionCode = 152;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
+        PlayerSettings.Android.bundleVersionCode = 153;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
@@ -484,6 +484,32 @@ public static class AndroidBuilder
             throw;
         }
 
+        // Android BuildPlayer 只把 Resources/Config 中极少数资产编进 Resources 索引，
+        // 其余 Resources.Load 返回 null（强制重导/改目录名均无效）。
+        // 把配置资产复制一份到非 Resources 目录，单独打进 portsettings.unity3d，
+        // 运行时由 PortConfigBundle 按资产名加载，彻底绕开 Resources 索引缺失。
+        string cfgSrcDir = "Assets/Resources/Config";
+        string cfgStageDir = "Assets/PortSettingsSource";
+        const string ConfigBundle = "portsettings.unity3d";
+        if (Directory.Exists(cfgSrcDir))
+        {
+            if (AssetDatabase.IsValidFolder(cfgStageDir)) AssetDatabase.DeleteAsset(cfgStageDir);
+            Directory.CreateDirectory(cfgStageDir);
+            if (!bundleAssets.ContainsKey(ConfigBundle)) bundleAssets[ConfigBundle] = new HashSet<string>();
+            int cfgCount = 0;
+            foreach (string f in Directory.GetFiles(cfgSrcDir, "*.asset"))
+            {
+                string dst = Path.Combine(cfgStageDir, Path.GetFileName(f)).Replace('\\', '/');
+                File.Copy(f, dst, true);
+                AssetDatabase.ImportAsset(dst, ImportAssetOptions.ForceSynchronousImport);
+                bundleAssets[ConfigBundle].Add(dst);
+                assetOwner[dst] = ConfigBundle;
+                cfgCount++;
+            }
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            Debug.Log("[Port] 配置资产独立打包：" + cfgCount + " 个 -> " + ConfigBundle);
+        }
+
         string stubDir = "Assets/PortBundleStub";
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         var emptyBundles = bundleAssets.Where(kv => kv.Value.Count == 0).Select(kv => kv.Key).OrderBy(x => x, StringComparer.Ordinal).ToList();
@@ -553,6 +579,7 @@ public static class AndroidBuilder
         RewriteManifestDependencies(abm, mBundles, bundleAssets);
 
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
+        if (AssetDatabase.IsValidFolder(cfgStageDir)) AssetDatabase.DeleteAsset(cfgStageDir);
         // 用同步导入刷新：CI 上异步导入管线在导入数 GB 的 StreamingAssets 包时偶发静默挂死，
         // 强制同步可绕开该问题。
         AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);

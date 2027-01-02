@@ -246,7 +246,9 @@ public class DrawerComponent : UnitComponent, IInterectComponent, IUnitComponent
 	{
 		if (!loadedFootprints)
 		{
-			Resources.Load<DrawerFootprintCatalog>("Config/DrawerFootprints")?.CopyTo(prefabFootprints);
+			DrawerFootprintCatalog catalog = Resources.Load<DrawerFootprintCatalog>("Config/DrawerFootprints")
+				?? PortConfigBundle.Load<DrawerFootprintCatalog>("DrawerFootprints");
+			catalog?.CopyTo(prefabFootprints);
 			loadedFootprints = true;
 		}
 	}
