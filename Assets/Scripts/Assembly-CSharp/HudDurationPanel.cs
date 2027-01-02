@@ -94,6 +94,11 @@ public sealed class HudDurationPanel : UIPanel
 			activeKeys.Add(entry.Key);
 			if (!itemsByKey.TryGetValue(entry.Key, out var value))
 			{
+				if (pool.Count == 0 && itemTemplate == null)
+				{
+					Debug.LogError("[Port] HudDurationPanel.itemTemplate 为空，跳过计时项实例化");
+					continue;
+				}
 				value = ((pool.Count > 0) ? pool.Pop() : UnityEngine.Object.Instantiate(itemTemplate, itemTemplate.transform.parent));
 				items.Add(value);
 				itemsByKey.Add(entry.Key, value);

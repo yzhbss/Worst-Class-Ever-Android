@@ -749,6 +749,11 @@ public class SettingManager : SingletonT<SettingManager>
 		if (!(runtimeURP != null))
 		{
 			UniversalRenderPipelineAsset original = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
+			if (original == null)
+			{
+				Debug.LogError("[Port] GraphicsSettings.currentRenderPipeline 为空，跳过 URP 克隆");
+				return;
+			}
 			runtimeURP = UnityEngine.Object.Instantiate(original);
 			GraphicsSettings.renderPipelineAsset = runtimeURP;
 			QualitySettings.renderPipeline = runtimeURP;

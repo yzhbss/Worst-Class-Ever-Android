@@ -237,6 +237,11 @@ public class RoomRulePanel : UIPanel
 					Debug.LogError($"房间规则配置重复，RuleId:{rule.RuleId}, ItemID:{rule.ItemID}", this);
 					continue;
 				}
+				if (mRuleItemTemplate == null)
+				{
+					Debug.LogError("[Port] RoomRulePanel.mRuleItemTemplate 为空，跳过规则项实例化");
+					break;
+				}
 				RuleItem ruleItem = UnityEngine.Object.Instantiate(mRuleItemTemplate, GetCategoryRoot(rule.Category));
 				ruleItem.name = "RuleItem_" + ((rule.Category == ERoomRuleCategory.Props) ? rule.ItemID.ToString() : rule.RuleId.ToString());
 				ruleItem.ConfigureRuleIdentity(rule);
