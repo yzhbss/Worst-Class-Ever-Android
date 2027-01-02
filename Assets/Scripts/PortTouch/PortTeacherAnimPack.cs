@@ -281,12 +281,13 @@ public static class PortTeacherAnimPack
 
         CollectLoaded();
 
-        // 仅补齐纯动画 clip 包（不被场景直接依赖）；控制器/公共空状态包只复用已加载的，
-        // 绝不主动 LoadFromFile，避免与资源系统重复加载同一 AssetBundle 导致进入场景失败。
+        // 所有老师相关包（含 clip 包）实际都在场景依赖内，由资源系统负责加载。
+        // 这里只复用已加载的包，绝不主动 LoadFromFile：一旦提前加载，资源系统随后加载同名包会被判定
+        // 为重复加载（bundle == null / unable to load assetBundle），直接导致「进入场景失败」。
         bool allPresent = true;
         for (int i = 0; i < ClipBundles.Length; i++)
         {
-            AssetBundle b = FindOrLoadBundle(ClipBundles[i], true);
+            AssetBundle b = FindOrLoadBundle(ClipBundles[i], false);
             if (b == null) { allPresent = false; continue; }
             CollectFrom(b, false);
         }

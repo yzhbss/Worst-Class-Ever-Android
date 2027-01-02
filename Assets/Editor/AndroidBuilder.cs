@@ -26,7 +26,7 @@ public static class AndroidBuilder
         PlayerSettings.companyName = "Funcore Games";
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, PackageName);
         PlayerSettings.bundleVersion = "1.5.0";
-        PlayerSettings.Android.bundleVersionCode = 150;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
+        PlayerSettings.Android.bundleVersionCode = 151;   // 必须为正整数，工程里原为 0 导致 Gradle 配置失败
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.LandscapeLeft;
         PlayerSettings.allowedAutorotateToLandscapeLeft = true;
@@ -472,6 +472,8 @@ public static class AndroidBuilder
         // 运行时解压名单必须与本轮构建出的资源包完全一致：名单少一个包，那次启动就会缺资源，
         // 轻则模型丢失，重则场景依赖加载失败停在蓝屏。不一致时直接让构建失败并打印差异。
         ValidateBundleBootstrapNameList(new HashSet<string>(bundleAssets.Keys, StringComparer.Ordinal));
+        // 真实依赖以本次构建的 AssetBundleManifest 为准，回写 Manifest.asset 并重建 manifest.unity3d
+        RewriteManifestDependencies(abm, mBundles, bundleAssets);
 
         if (AssetDatabase.IsValidFolder(stubDir)) AssetDatabase.DeleteAsset(stubDir);
         // 用同步导入刷新：CI 上异步导入管线在导入数 GB 的 StreamingAssets 包时偶发静默挂死，
@@ -717,6 +719,128 @@ public static class AndroidBuilder
                 + string.Join(", ", extra.Take(8)) + "]，共构建 " + expected.Count + " 个、名单 " + actual.Count + " 个");
         }
         UnityEngine.Debug.Log("[Port] PortBundleBootstrap.NameList 校验通过：" + actual.Count + " 个资源包与构建结果一致");
+    }
+
+
+    /// <summary>
+    /// Android 重新打包后 bundle 的资产归属与原始（Windows）打包不同：例如场景引用的合并网格被编入补充包 a5c。
+    /// 原始 Manifest 的 deps 是 Windows 版的依赖闭包，运行时只按它加载依赖包，因此会漏载（空场景/丢模型）
+    /// 或引用错包（进入场景失败）。这里用本次构建的 AssetBundleManifest 计算每个包的传递依赖闭包（按 id 升序、
+    /// 小端 int32 十六进制拼接），回写 Manifest.asset 的 bundles 区段后单独重建 manifest.unity3d。
+    /// </summary>
+    private static void RewriteManifestDependencies(AssetBundleManifest abm, List<string> mBundles,
+        Dictionary<string, HashSet<string>> bundleAssets)
+    {
+        string manifestPath = "Assets/Manifest.asset";
+        const string ManifestBundle = "manifest.unity3d";
+        var nameToIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (int i = 0; i < mBundles.Count; i++) nameToIndex[mBundles[i]] = i;
+
+        var depHex = new Dictionary<string, string>(StringComparer.Ordinal);
+        int unknownDeps = 0;
+        foreach (string b in mBundles)
+        {
+            string[] deps = abm.GetAllDependencies(b) ?? new string[0];
+            var ids = new List<int>(deps.Length);
+            foreach (string d in deps)
+            {
+                int id;
+                if (nameToIndex.TryGetValue(d, out id)) ids.Add(id);
+                else unknownDeps++;
+            }
+            ids.Sort();
+            var sb = new System.Text.StringBuilder(ids.Count * 8);
+            foreach (int id in ids)
+            {
+                sb.Append((id & 0xFF).ToString("x2"));
+                sb.Append(((id >> 8) & 0xFF).ToString("x2"));
+                sb.Append(((id >> 16) & 0xFF).ToString("x2"));
+                sb.Append(((id >> 24) & 0xFF).ToString("x2"));
+            }
+            depHex[b] = sb.ToString();
+        }
+
+        string[] lines = File.ReadAllLines(manifestPath);
+        var outLines = new List<string>(lines.Length + 4);
+        bool inBundles = false;
+        string curName = null;
+        int written = 0;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            string line = lines[i];
+            string trim = line.Trim();
+            if (trim == "dirs:" || trim == "assets:" || trim == "bundles:")
+            {
+                inBundles = trim == "bundles:";
+                outLines.Add(line);
+                continue;
+            }
+            if (inBundles && line.StartsWith("  - name: "))
+            {
+                curName = line.Substring(10).Trim();
+                outLines.Add(line);
+                continue;
+            }
+            if (inBundles && line.StartsWith("    deps:"))
+            {
+                string hex;
+                if (curName != null && depHex.TryGetValue(curName, out hex))
+                {
+                    outLines.Add(hex.Length == 0 ? "    deps:" : "    deps: " + hex);
+                    written++;
+                }
+                else
+                {
+                    outLines.Add(line);
+                }
+                continue;
+            }
+            outLines.Add(line);
+        }
+        if (written != mBundles.Count)
+        {
+            throw new Exception("[Port] Manifest 依赖回写条数不符：写入 " + written + " / 期望 " + mBundles.Count);
+        }
+        File.WriteAllLines(manifestPath, outLines, new System.Text.UTF8Encoding(false));
+        AssetDatabase.ImportAsset(manifestPath, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
+        AssetDatabase.SaveAssets();
+
+        string mdir = Path.Combine(OutputDir, "AndroidBundlesManifest");
+        if (Directory.Exists(mdir)) Directory.Delete(mdir, true);
+        Directory.CreateDirectory(mdir);
+        var mb = new[]
+        {
+            new AssetBundleBuild
+            {
+                assetBundleName = ManifestBundle,
+                assetNames = new[] { manifestPath.Replace('\\', '/') }
+            }
+        };
+        AssetBundleManifest mabm = BuildPipeline.BuildAssetBundles(mdir, mb, BuildAssetBundleOptions.ChunkBasedCompression, BuildTarget.Android);
+        if (mabm == null) throw new Exception("[Port] 重建 manifest.unity3d 返回 null");
+        string builtManifest = Path.Combine(mdir, ManifestBundle);
+        if (!File.Exists(builtManifest)) throw new Exception("[Port] 未生成 " + builtManifest);
+        string dstManifest = Path.Combine("Assets/StreamingAssets", ManifestBundle);
+        File.Copy(builtManifest, dstManifest, true);
+        Directory.Delete(mdir, true);
+
+        var sceneProbe = new List<string>();
+        foreach (string probe in new[] { "64f43fe701ed56beb2cc6c7cfa0d620e.unity3d", "1f9068b6798afd41edcc349e61d372cf.unity3d", "4ea75241d84df055dfd4e352272fdc82.unity3d" })
+        {
+            string hex;
+            if (depHex.TryGetValue(probe, out hex))
+            {
+                bool hasA5c = false;
+                for (int k = 0; k + 8 <= hex.Length; k += 8)
+                {
+                    if (hex.Substring(k, 8) == "0c030000") { hasA5c = true; break; }
+                }
+                sceneProbe.Add(probe.Substring(0, 8) + "=" + (hex.Length / 8) + (hasA5c ? "(含780)" : ""));
+            }
+        }
+        UnityEngine.Debug.Log("[Port] Manifest 依赖已按本次构建重写：bundle=" + mBundles.Count
+            + "，未识别依赖=" + unknownDeps + "，场景包依赖数 " + string.Join(", ", sceneProbe.ToArray())
+            + "；manifest.unity3d 大小=" + new FileInfo(dstManifest).Length);
     }
 
     private static string ResolveAssetPath(string logical, Dictionary<string, string> actualByLower)

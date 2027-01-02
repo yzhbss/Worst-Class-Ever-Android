@@ -15,7 +15,7 @@ using UnityEngine.Networking;
 /// </summary>
 public class PortBundleBootstrap : MonoBehaviour
 {
-    private const string BundleVersion = "v150-android-2";
+    private const string BundleVersion = "v150-android-3";
     private const int Workers = 4;
 
     // APK 内全部资源包名（782 个）。构建时由 AndroidBuilder 校验必须与本次构建的 StreamingAssets 完全一致，
